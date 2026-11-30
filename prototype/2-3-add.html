@@ -330,7 +330,22 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--primary);outline-of
   </aside>
 </div>
 
-<script src="shared/schedule.js"></script>
+<script src="shared/schedule.js" onerror="window.__sharedFail=true"></script>
+<script>
+/* 공통 파일(shared/schedule.js)을 못 불러오면 멈추지 않고 안내를 보여준다 */
+(function(){
+  if(!window.__sharedFail && window.Schedule && window.QuickAdd) return;
+  var box=document.createElement('div');
+  box.setAttribute('role','alert');
+  box.style.cssText='position:absolute;inset:0;z-index:999;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 24px;gap:10px;font-family:inherit';
+  box.innerHTML='<div style="width:72px;height:72px;border-radius:24px;background:#FEF5F5;color:#E5000F;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;margin-bottom:8px">!</div>'
+    +'<b style="font-size:20px;color:#1B1C1F">공통 파일을 불러오지 못했어요</b>'
+    +'<p style="font-size:14px;line-height:21px;color:#6E6F73;margin:0">이 화면은 <code>prototype/shared/schedule.js</code>가 필요해요.<br>HTML 파일만 따로 옮겼다면 <code>shared</code> 폴더도 같이 옮겨 주세요.</p>'
+    +'<button type="button" onclick="location.reload()" style="margin-top:12px;height:48px;padding:0 24px;border-radius:16px;border:0;background:#4154FF;color:#fff;font-size:15px;font-weight:700;cursor:pointer">다시 불러오기</button>';
+  (document.getElementById('frame')||document.body).appendChild(box);
+  window.__sharedFail=true;
+})();
+</script>
 <script>
 const {fmt,end,durLabel,cascade,markOverlaps,anchorOf}=Schedule;
 const T=t=>Schedule.parse(t);
