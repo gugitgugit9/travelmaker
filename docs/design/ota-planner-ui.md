@@ -167,7 +167,7 @@
 
 ## 6. 트래블메이커 화면 적용안
 
-> 화면 이름과 흐름은 [서비스 플로우](../planning/flowchart.md)를 따른다. 색상·글꼴·간격 같은 시각 기준은 `docs/design/design-system.md`를 따른다.
+> 화면 이름과 흐름은 [서비스 플로우](../planning/flowchart.md)를 따른다. 색상·글꼴·간격 같은 시각 기준은 `docs/design/nol.md`를 따르되, 예외는 `CLAUDE.md`의 "디자인 규칙"이 우선한다.
 
 ### 6-0. 화면 ↔ 플로우 대응표
 
