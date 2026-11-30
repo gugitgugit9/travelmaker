@@ -689,7 +689,8 @@ document.addEventListener('click',e=>{
   if(t.closest('[data-back]')){
     const cur=location.hash.slice(1);
     if(cur==='terms'){ location.replace('#'+S.from); setTimeout(()=>openLogin(S.saved),60); return; }   // 약관 → 로그인 시트로
-    if(cur==='dest'||!location.hash) location.href='1-onboarding.html#ex3'; else history.back();
+    if(cur==='dest'||!location.hash){ if(location.search.includes('from=onb')) history.back(); else location.href='index.html'; }
+    else history.back();
     return;
   }
   const g=t.closest('[data-go]'); if(g&&!g.disabled){ go(g.dataset.go); return; }

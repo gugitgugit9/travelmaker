@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>진입 · 온보딩</title>
+<title>앱 소개 · 기능 소개</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* 시각 기준: docs/design/nol.md (모바일 값만) + CLAUDE.md 디자인 규칙 */
@@ -144,6 +144,24 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--primary);outline-of
 .others{display:flex;gap:6px;margin:8px 12px 0}
 .others div{flex:1;height:44px;border-radius:10px;background:var(--n-weak1);font-size:9px;color:var(--n-strong1);display:flex;align-items:flex-end;padding:6px;font-weight:600}
 
+
+/* ---------- 앱 소개 ---------- */
+#intro .copy{padding-top:56px}
+#intro .foot{display:flex;flex-direction:column;gap:8px}
+
+/* ---------- 기능 소개 캐러셀 ---------- */
+#tour{overflow:hidden}
+.viewport{flex:1;overflow:hidden;position:relative;touch-action:pan-y;min-height:0}
+.track{display:flex;height:100%;transition:transform .35s var(--ease);will-change:transform}
+.track.dragging{transition:none}
+.slide{flex:0 0 100%;height:100%;display:flex;flex-direction:column;min-width:0}
+@media (prefers-reduced-motion:reduce){.track{transition:none}}
+.bar .back{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;margin-left:-12px}
+.bar .back svg{width:24px;height:24px}
+.day-tabs{display:flex;gap:4px;padding:8px 12px 0}
+.day-tabs span{font-size:10px;font-weight:600;color:var(--n-strong1);background:var(--n-weak);border-radius:9999px;padding:3px 8px}
+.day-tabs span.on{background:var(--n-main);color:var(--white);font-weight:700}
+
 /* 토스트 */
 .toast{position:absolute;left:50%;top:64px;transform:translate(-50%,-8px);background:rgba(27,28,31,.92);color:var(--white);font-size:13px;line-height:19px;
   padding:10px 14px;border-radius:12px;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s var(--ease);width:max-content;max-width:calc(100% - 40px);text-align:center}
@@ -164,34 +182,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--primary);outline-of
         <div class="splash-foot">가제 · 화면을 누르면 바로 넘어가요</div>
       </section>
 
-      <!-- 2. 온보딩 1 -->
-      <section class="screen" id="ob1" data-tag="1 · 온보딩 1/2" data-sub="첫 실행">
-        <div class="bar"><span></span><button class="skip" data-go="create">건너뛰기</button></div>
-        <div class="copy"><h1>여행 일정, 어디서 짰든<br>한곳에 담아요</h1></div>
-        <div class="art">
-          <svg width="300" height="300" viewBox="0 0 300 300" fill="none" aria-hidden="true">
-            <!-- 흩어진 정보: 캡처 · 메일 · 메모 · 링크 -->
-            <g transform="rotate(-10 62 70)"><rect x="22" y="30" width="80" height="96" rx="12" fill="#F2F3F7" stroke="#DADBDF"/><rect x="34" y="46" width="56" height="34" rx="6" fill="#DADBDF"/><rect x="34" y="88" width="44" height="6" rx="3" fill="#DADBDF"/><rect x="34" y="100" width="30" height="6" rx="3" fill="#DADBDF"/><text x="62" y="122" font-size="10" text-anchor="middle" fill="#8B8D92" font-weight="700">캡처</text></g>
-            <g transform="rotate(8 236 64)"><rect x="196" y="28" width="84" height="66" rx="12" fill="#F2F3F7" stroke="#DADBDF"/><path d="M206 42l32 22 32-22" stroke="#B6B7BB" stroke-width="3" stroke-linecap="round"/><text x="238" y="86" font-size="10" text-anchor="middle" fill="#8B8D92" font-weight="700">예약 메일</text></g>
-            <g transform="rotate(6 52 214)"><rect x="14" y="184" width="78" height="62" rx="12" fill="#F2F3F7" stroke="#DADBDF"/><rect x="26" y="198" width="52" height="6" rx="3" fill="#DADBDF"/><rect x="26" y="210" width="40" height="6" rx="3" fill="#DADBDF"/><text x="52" y="236" font-size="10" text-anchor="middle" fill="#8B8D92" font-weight="700">메모</text></g>
-            <g transform="rotate(-8 246 222)"><rect x="210" y="196" width="74" height="52" rx="12" fill="#F2F3F7" stroke="#DADBDF"/><path d="M226 208h40a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6h-30l-8 6v-6h-2a6 6 0 0 1-6-6v-8a6 6 0 0 1 6-6z" fill="#DADBDF"/><text x="247" y="242" font-size="10" text-anchor="middle" fill="#8B8D92" font-weight="700">단톡방</text></g>
-            <!-- 모이는 화살표 -->
-            <g stroke="#B2BAFF" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"><path d="M104 96 128 120"/><path d="M196 86 172 116"/><path d="M94 206 126 186"/><path d="M210 214 176 188"/></g>
-            <!-- 하나로 정리된 폰 -->
-            <rect x="110" y="96" width="80" height="120" rx="18" fill="#fff" stroke="#1B1C1F" stroke-width="4"/>
-            <rect x="122" y="116" width="56" height="18" rx="6" fill="#4154FF"/><rect x="122" y="140" width="56" height="14" rx="5" fill="#DFE2FF"/><rect x="122" y="160" width="56" height="14" rx="5" fill="#DFE2FF"/><rect x="122" y="180" width="40" height="14" rx="5" fill="#DFE2FF"/>
-          </svg>
-        </div>
-        <div class="foot">
-          <div class="dots"><span class="on"></span><span></span></div>
-          <button class="btn-primary" data-go="ob2">다음</button>
-        </div>
-      </section>
-
-      <!-- 2. 온보딩 2 -->
-      <section class="screen" id="ob2" data-tag="1 · 온보딩 2/2" data-sub="첫 실행">
-        <div class="bar"><span></span><button class="skip" data-go="create">건너뛰기</button></div>
-        <div class="copy"><h1>여행 당일엔<br>휴대폰 하나로 같이 써요</h1></div>
+      <!-- 2. 앱 소개 -->
+      <section class="screen" id="intro" data-tag="1 · 앱 소개" data-sub="첫 실행">
+        <div class="copy"><h1>어디서 짰든, 여행 당일엔<br>휴대폰 하나로</h1></div>
         <div class="art">
           <svg width="300" height="300" viewBox="0 0 300 300" fill="none" aria-hidden="true">
             <rect x="100" y="40" width="100" height="190" rx="22" fill="#fff" stroke="#1B1C1F" stroke-width="4"/>
@@ -211,16 +204,39 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--primary);outline-of
           </svg>
         </div>
         <div class="foot">
-          <div class="dots"><span></span><span class="on"></span></div>
-          <button class="btn-primary" data-go="ex1">다음</button>
+          <button class="btn-primary" data-go="tour-1">둘러보기</button>
+          <button class="btn-ghost" data-go="create">바로 여행 만들기</button>
         </div>
       </section>
 
-      <!-- 3. 예시 ① 담기 -->
-      <section class="screen" id="ex1" data-tag="1 · 서비스 예시 ① 담기" data-sub="비로그인 · 여행 전">
-        <div class="bar"><span class="step">예시 1/3</span><button class="skip" data-go="create">건너뛰기</button></div>
-        <div class="copy"><span class="eyebrow">담기</span><h1>캡처 한 장이면<br>일정으로 정리돼요</h1></div>
-        <div class="art">
+      <!-- 3. 기능 소개 캐러셀 (담기 · 정리 · 공유 · 현장) -->
+      <section class="screen" id="tour" data-tag="1 · 기능 소개" data-sub="비로그인 · 여행 전">
+        <div class="bar">
+          <button class="back" id="tourBack" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+          <button class="skip" data-go="create">건너뛰기</button>
+        </div>
+        <div class="viewport" id="viewport">
+          <div class="track" id="track">
+          <div class="slide" data-n="1" aria-roledescription="slide" aria-label="1 / 4">
+            <div class="copy"><span class="eyebrow">담기</span><h1>캡처도 예약 메일도<br>한곳에 담아요</h1></div>
+            <div class="art">
+          <svg width="300" height="300" viewBox="0 0 300 300" fill="none" aria-hidden="true">
+            <!-- 흩어진 정보: 캡처 · 메일 · 메모 · 링크 -->
+            <g transform="rotate(-10 62 70)"><rect x="22" y="30" width="80" height="96" rx="12" fill="#F2F3F7" stroke="#DADBDF"/><rect x="34" y="46" width="56" height="34" rx="6" fill="#DADBDF"/><rect x="34" y="88" width="44" height="6" rx="3" fill="#DADBDF"/><rect x="34" y="100" width="30" height="6" rx="3" fill="#DADBDF"/><text x="62" y="122" font-size="10" text-anchor="middle" fill="#8B8D92" font-weight="700">캡처</text></g>
+            <g transform="rotate(8 236 64)"><rect x="196" y="28" width="84" height="66" rx="12" fill="#F2F3F7" stroke="#DADBDF"/><path d="M206 42l32 22 32-22" stroke="#B6B7BB" stroke-width="3" stroke-linecap="round"/><text x="238" y="86" font-size="10" text-anchor="middle" fill="#8B8D92" font-weight="700">예약 메일</text></g>
+            <g transform="rotate(6 52 214)"><rect x="14" y="184" width="78" height="62" rx="12" fill="#F2F3F7" stroke="#DADBDF"/><rect x="26" y="198" width="52" height="6" rx="3" fill="#DADBDF"/><rect x="26" y="210" width="40" height="6" rx="3" fill="#DADBDF"/><text x="52" y="236" font-size="10" text-anchor="middle" fill="#8B8D92" font-weight="700">메모</text></g>
+            <g transform="rotate(-8 246 222)"><rect x="210" y="196" width="74" height="52" rx="12" fill="#F2F3F7" stroke="#DADBDF"/><path d="M226 208h40a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6h-30l-8 6v-6h-2a6 6 0 0 1-6-6v-8a6 6 0 0 1 6-6z" fill="#DADBDF"/><text x="247" y="242" font-size="10" text-anchor="middle" fill="#8B8D92" font-weight="700">단톡방</text></g>
+            <!-- 모이는 화살표 -->
+            <g stroke="#B2BAFF" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"><path d="M104 96 128 120"/><path d="M196 86 172 116"/><path d="M94 206 126 186"/><path d="M210 214 176 188"/></g>
+            <!-- 하나로 정리된 폰 -->
+            <rect x="110" y="96" width="80" height="120" rx="18" fill="#fff" stroke="#1B1C1F" stroke-width="4"/>
+            <rect x="122" y="116" width="56" height="18" rx="6" fill="#4154FF"/><rect x="122" y="140" width="56" height="14" rx="5" fill="#DFE2FF"/><rect x="122" y="160" width="56" height="14" rx="5" fill="#DFE2FF"/><rect x="122" y="180" width="40" height="14" rx="5" fill="#DFE2FF"/>
+          </svg>
+        </div>
+          </div>
+          <div class="slide" data-n="2" aria-roledescription="slide" aria-label="2 / 4">
+            <div class="copy"><span class="eyebrow">정리</span><h1>담기만 하면<br>날짜별 일정으로 정리돼요</h1></div>
+            <div class="art">
           <div class="ex1">
             <div class="shot">
               <div class="s-top"><span>캡처 · 3월 2일</span><span>예약 확정</span></div>
@@ -234,7 +250,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--primary);outline-of
               자동으로 읽었어요
             </div>
             <div class="result anim-2">
-              <div class="r-head">오사카 3박 4일 · 2일차 3/16(월)</div>
+              <div class="r-head">오사카 3박 4일</div><div class="day-tabs"><span>1일차 3/15</span><span class="on">2일차 3/16(월)</span><span>3일차</span></div>
               <div class="m-card">
                 <div class="t">09:00</div>
                 <div class="p">유니버설 스튜디오 재팬</div>
@@ -248,17 +264,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--primary);outline-of
             </div>
           </div>
         </div>
-        <div class="foot">
-          <div class="dots"><span class="on"></span><span></span><span></span></div>
-          <button class="btn-ghost" data-go="ex2">다음</button>
-        </div>
-      </section>
-
-      <!-- 3. 예시 ② 공유 -->
-      <section class="screen" id="ex2" data-tag="1 · 서비스 예시 ② 공유" data-sub="비로그인 · 여행 전">
-        <div class="bar"><span class="step">예시 2/3</span><button class="skip" data-go="create">건너뛰기</button></div>
-        <div class="copy"><span class="eyebrow">공유</span><h1>단톡방에 링크 하나<br>일행은 설치 없이 봐요</h1></div>
-        <div class="art">
+          </div>
+          <div class="slide" data-n="3" aria-roledescription="slide" aria-label="3 / 4">
+            <div class="copy"><span class="eyebrow">공유</span><h1>단톡방에 링크 하나<br>일행은 설치 없이 봐요</h1></div>
+            <div class="art">
           <div class="ex2">
             <div class="chat">
               <div class="room">우리 가족 (4)</div>
@@ -283,17 +292,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--primary);outline-of
             </div>
           </div>
         </div>
-        <div class="foot">
-          <div class="dots"><span></span><span class="on"></span><span></span></div>
-          <button class="btn-ghost" data-go="ex3">다음</button>
-        </div>
-      </section>
-
-      <!-- 3. 예시 ③ 현장 -->
-      <section class="screen" id="ex3" data-tag="1 · 서비스 예시 ③ 현장" data-sub="비로그인 · 여행 전">
-        <div class="bar"><span class="step">예시 3/3</span><button class="skip" data-go="create">건너뛰기</button></div>
-        <div class="copy"><span class="eyebrow">현장</span><h1>공항에서 내 서류<br>바로 꺼내요</h1></div>
-        <div class="art ex3">
+          </div>
+          <div class="slide" data-n="4" aria-roledescription="slide" aria-label="4 / 4">
+            <div class="copy"><span class="eyebrow">현장</span><h1>공항에서 내 서류<br>바로 꺼내요</h1></div>
+            <div class="art"><div class="ex3" style="display:flex;justify-content:center;width:100%">
           <div class="mini anim-1">
             <div class="gate">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M21 15.5v-1.8l-8-4.9V3.5a1.5 1.5 0 0 0-3 0v5.3l-8 4.9v1.8l8-2.4v5.3l-2 1.5V21l3.5-1 3.5 1v-1.1l-2-1.5v-5.3z"/></svg>
@@ -315,10 +317,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--primary);outline-of
             </div>
             <div class="others"><div>항공권</div><div>호텔 확인서</div></div>
           </div>
+        </div></div>
+          </div>
+          </div>
         </div>
         <div class="foot">
-          <div class="dots"><span></span><span></span><span class="on"></span></div>
-          <button class="btn-primary" data-go="create">여행 만들기</button>
+          <div class="dots" id="dots"><span></span><span></span><span></span><span></span></div>
+          <button class="btn-primary" id="tourNext">다음</button>
         </div>
       </section>
 
@@ -328,65 +333,99 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--primary);outline-of
 
   <aside class="notes">
     <h2>프로토타입 메모</h2>
-    <p>플로우 <b>1장 진입</b>의 첫 실행 경로: 스플래시 → 온보딩 2장 → 서비스 예시 화면 3장 → 여행 만들기</p>
+    <p>플로우 <b>1장 진입</b>의 첫 실행 경로: 스플래시 → 앱 소개 → 기능 소개 4장 → 여행 만들기</p>
     <h3>화면 순서 (지금 화면은 굵게)</h3>
     <ul id="order">
       <li data-s="splash">스플래시 (1.5초 뒤 자동, 누르면 바로)</li>
-      <li data-s="ob1">온보딩 1/2</li>
-      <li data-s="ob2">온보딩 2/2</li>
-      <li data-s="ex1">예시 ① 담기</li>
-      <li data-s="ex2">예시 ② 공유</li>
-      <li data-s="ex3">예시 ③ 현장 → 여행 만들기</li>
+      <li data-s="intro">앱 소개 — 둘러보기 / 바로 여행 만들기</li>
+      <li data-s="tour-1">기능 소개 ① 담기</li>
+      <li data-s="tour-2">기능 소개 ② 정리</li>
+      <li data-s="tour-3">기능 소개 ③ 공유</li>
+      <li data-s="tour-4">기능 소개 ④ 현장 → 여행 만들기</li>
     </ul>
     <h3>갈림길</h3>
     <ul>
-      <li>모든 온보딩 · 예시 화면의 <b>건너뛰기</b> → 여행 만들기</li>
-      <li>브라우저 뒤로 가기로 이전 화면에 돌아갈 수 있어요.</li>
+      <li>기능 소개는 <b>좌우로 밀어서</b> 넘길 수 있어요.</li>
+      <li>뒤로 가기: ①은 앱 소개로, ②~④는 이전 장으로</li>
+      <li>모든 기능 소개의 <b>건너뛰기</b> → 여행 만들기</li>
+      <li>홈 "여행 없음"의 "예시 다시 보기"로 들어오면 ①부터 시작하고, ①의 뒤로 가기는 홈으로 가요. <a href="1-onboarding.html?from=home#tour-1" style="color:#4154FF">이 경우로 열어보기</a></li>
     </ul>
   </aside>
 </div>
 
 <script>
-const screens = [...document.querySelectorAll('.screen')];
-function show(id){
-  const el = document.getElementById(id) || document.getElementById('splash');
-  screens.forEach(s=>s.classList.toggle('on', s===el));
-  document.getElementById('tag').textContent = el.dataset.tag;
-  document.getElementById('tagSub').textContent = el.dataset.sub || '';
-  document.querySelectorAll('#order li').forEach(li=>li.classList.toggle('cur', li.dataset.s===el.id));
-  // 애니메이션 다시 재생
-  el.querySelectorAll('.anim-1,.anim-2,.anim-3').forEach(a=>{a.style.animation='none';a.offsetHeight;a.style.animation='';});
+const FROM_HOME = new URLSearchParams(location.search).get('from')==='home';
+const screens=[...document.querySelectorAll('.screen')];
+const TAGS=['','① 담기','② 정리','③ 공유','④ 현장'];
+let cur=1;
+
+function route(){
+  const h=location.hash.slice(1)||'splash';
+  const m=h.match(/^tour-([1-4])$/);
+  const id = m ? 'tour' : (document.getElementById(h)?h:'splash');
+  const el=document.getElementById(id);
+  screens.forEach(s=>s.classList.toggle('on',s===el));
+  if(m){ setSlide(+m[1], false); }
+  document.getElementById('tag').textContent = m ? `1 · 기능 소개 ${TAGS[+m[1]]}` : el.dataset.tag;
+  document.getElementById('tagSub').textContent = FROM_HOME&&m ? '홈에서 다시 보기' : (el.dataset.sub||'');
+  document.querySelectorAll('#order li').forEach(li=>li.classList.toggle('cur',li.dataset.s===h));
   clearTimeout(window._splashT);
-  if(el.id==='splash') window._splashT = setTimeout(()=>go('ob1'), 1500);
+  if(id==='splash') window._splashT=setTimeout(()=>location.replace('#intro'),1500);
+}
+function setSlide(n, push=true){
+  cur=n;
+  document.getElementById('track').style.transform=`translateX(${-(n-1)*100}%)`;
+  document.querySelectorAll('#dots span').forEach((d,i)=>d.classList.toggle('on',i===n-1));
+  document.getElementById('tourNext').textContent = n===4 ? '여행 만들기' : '다음';
+  document.querySelectorAll('.slide').forEach((s,i)=>{
+    s.setAttribute('aria-hidden', i!==n-1);
+    if(i===n-1) s.querySelectorAll('.anim-1,.anim-2,.anim-3').forEach(a=>{a.style.animation='none';a.offsetHeight;a.style.animation='';});
+  });
+  if(push) location.replace('#tour-'+n);   // 장 이동은 기록에 쌓지 않음 → 뒤로 가기 버튼으로 이전 장
 }
 function go(id){
-  if(id==='create'){ location.href='1-create-trip.html#dest'; return; }
-  location.hash = id;
+  if(id==='create'){ location.href='1-create-trip.html?from=onb#dest'; return; }
+  location.hash=id;
 }
-window.addEventListener('hashchange', ()=>show(location.hash.slice(1)));
-document.addEventListener('click', e=>{
-  const b = e.target.closest('[data-go]'); if(b){ go(b.dataset.go); return; }
-  if(e.target.closest('#splash')) go('ob1');
+window.addEventListener('hashchange',route);
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-go]'); if(b){ go(b.dataset.go); return; }
+  if(e.target.closest('#splash')) location.replace('#intro');
 });
+document.getElementById('tourNext').onclick=()=>{ if(cur<4) setSlide(cur+1); else go('create'); };
+document.getElementById('tourBack').onclick=()=>{
+  if(cur>1) return setSlide(cur-1);
+  if(FROM_HOME) return toast('홈 · 여행 없음으로 돌아가요 (아직 만들지 않은 화면이에요)');
+  location.replace('#intro');
+};
 
-// 좌우로 밀어서 넘기기 (온보딩 · 예시)
-const order = ['ob1','ob2','ex1','ex2','ex3'];
-let sx = null;
-document.getElementById('frame').addEventListener('pointerdown', e=>{ sx = e.clientX; });
-document.getElementById('frame').addEventListener('pointerup', e=>{
-  if(sx===null) return; const dx = e.clientX - sx; sx = null;
-  const i = order.indexOf(location.hash.slice(1)); if(i<0 || Math.abs(dx)<60) return;
-  if(dx<0 && i<order.length-1) go(order[i+1]);
-  if(dx>0 && i>0) history.back();
-});
+// 좌우로 밀어서 넘기기 — 손가락을 따라 움직임
+(function swipe(){
+  const vp=document.getElementById('viewport'), tr=document.getElementById('track');
+  let x0=null, dx=0, w=1;
+  vp.addEventListener('pointerdown',e=>{ x0=e.clientX; dx=0; w=vp.clientWidth; tr.classList.add('dragging'); vp.setPointerCapture(e.pointerId); });
+  vp.addEventListener('pointermove',e=>{
+    if(x0===null) return; dx=e.clientX-x0;
+    if((cur===1&&dx>0)||(cur===4&&dx<0)) dx/=3;          // 양 끝은 살짝만 끌림
+    tr.style.transform=`translateX(calc(${-(cur-1)*100}% + ${dx}px))`;
+  });
+  const end=()=>{
+    if(x0===null) return; x0=null; tr.classList.remove('dragging');
+    if(dx<-w*0.2&&cur<4) setSlide(cur+1);
+    else if(dx>w*0.2&&cur>1) setSlide(cur-1);
+    else setSlide(cur,false);
+  };
+  vp.addEventListener('pointerup',end); vp.addEventListener('pointercancel',end);
+  document.addEventListener('keydown',e=>{
+    if(!document.getElementById('tour').classList.contains('on')) return;
+    if(e.key==='ArrowRight'&&cur<4) setSlide(cur+1);
+    if(e.key==='ArrowLeft'&&cur>1) setSlide(cur-1);
+  });
+})();
 
 let tt;
-function toast(msg){
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.add('show');
-  clearTimeout(tt); tt = setTimeout(()=>t.classList.remove('show'), 2200);
-}
-show(location.hash.slice(1) || 'splash');
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),2400); }
+route();
 </script>
 </body>
 </html>
