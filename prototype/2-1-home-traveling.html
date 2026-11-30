@@ -115,6 +115,7 @@ section{padding:16px 20px 0}
 .row .tag{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:6px;font-size:11px;font-weight:700;margin-left:6px;vertical-align:2px}
 .row .tag.doc-tag{background:var(--n-weak1);color:var(--n-strong1)}
 .row .tag.now-tag{background:var(--primary);color:var(--white)}
+.row .tag.over-tag{background:#FEF5F5;color:#E5000F;margin-left:4px;vertical-align:0}
 .row .tag.skip-tag{background:var(--n-weak1);color:var(--n-medium)}
 .row .handle{width:44px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--n-weak4);cursor:grab;touch-action:none}
 .row .handle:active{cursor:grabbing}
@@ -127,12 +128,12 @@ section{padding:16px 20px 0}
 .reorder-hint{font-size:12px;color:var(--n-strong1);margin-top:-4px}
 
 /* 하단 내비 */
-.nav{position:absolute;left:0;right:0;bottom:0;background:var(--white);border-top:1px solid var(--line5);box-shadow:var(--shadow-2);
+.nav{display:grid!important;grid-template-columns:repeat(5,1fr);position:absolute;left:0;right:0;bottom:0;background:var(--white);border-top:1px solid var(--line5);box-shadow:var(--shadow-2);
   display:flex;justify-content:space-around;align-items:flex-start;padding:6px 8px calc(22px + env(safe-area-inset-bottom));z-index:10}
-.nav button{min-width:64px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;color:var(--n-strong1)}
+.nav button{min-width:0;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;color:var(--n-strong1)}
 .nav button.on{color:var(--n-main);font-weight:700}
 .nav svg{width:24px;height:24px}
-.nav .add .plus{width:48px;height:48px;border-radius:16px;background:var(--primary);color:var(--white);display:flex;align-items:center;justify-content:center;margin-top:-14px;box-shadow:0 4px 12px rgba(65,84,255,.3)}
+.nav .add .plus{width:52px;height:52px;border-radius:18px;background:var(--primary);color:var(--white);display:flex;align-items:center;justify-content:center;margin-top:-14px;box-shadow:0 4px 12px rgba(65,84,255,.3)}
 .nav .add .plus svg{width:26px;height:26px}
 .nav .add span{color:var(--n-main);font-weight:600}
 
@@ -154,7 +155,7 @@ section{padding:16px 20px 0}
 <body>
 <div class="stage">
   <div class="frame-wrap">
-    <div class="screen-tag"><b>2-1 홈 · 여행 중</b> 현장 모드 · 담당자(A) 앱</div>
+    <div class="screen-tag"><b>2-1 홈 · 여행 중</b> 현장 모드 · 담당자(A) 앱 <a href="index.html" style="color:#4154FF">목차</a></div>
     <div class="frame">
       <div class="statusbar"><span id="clock">8:52</span><span class="dots"><i></i></span></div>
 
@@ -207,20 +208,13 @@ section{padding:16px 20px 0}
 
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-      <!-- 하단 내비: 홈 · 내 여행 · 담기(+) · 마이 -->
+      <!-- 하단 내비: 홈 · 내 여행 · (+) · 서류 · 마이 -->
       <nav class="nav" aria-label="하단 메뉴">
-        <button class="on" type="button" aria-current="page">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 10.2V21h6.5v-6h5v6H21V10.2z"/></svg>홈
-        </button>
-        <button type="button" data-todo="내 여행 (2-2)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="6" width="16" height="14" rx="3"/><path d="M9 6V4h6v2M4 11h16"/></svg>내 여행
-        </button>
-        <button class="add" type="button" data-todo="담기 (+) (2-3)">
-          <span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span>담기</span>
-        </button>
-        <button type="button" data-todo="마이 (2-4)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg>마이
-        </button>
+        <button class="on" type="button" aria-current="page"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 10.2V21h6.5v-6h5v6H21V10.2z"/></svg>홈</button>
+        <button type="button" data-todo="내 여행 (2-2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="6" width="16" height="14" rx="3"/><path d="M9 6V4h6v2M4 11h16"/></svg>내 여행</button>
+        <button class="add" type="button" onclick="location.href='2-3-add.html'" aria-label="담기"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <button type="button" data-todo="서류 탭 (2-5)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>서류</button>
+        <button type="button" data-todo="마이 (2-4)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg>마이</button>
       </nav>
     </div>
   </div>
@@ -232,46 +226,45 @@ section{padding:16px 20px 0}
     <h3>눌러볼 수 있는 것</h3>
     <ul>
       <li><b>건너뛰기</b>: 지금 일정을 건너뛰고 다음 일정이 "지금"이 돼요</li>
-      <li><b>미루기</b>: 지금 일정을 다음 일정 뒤로 한 칸 옮겨요</li>
+      <li><b>미루기</b>: 지금 일정을 다음 일정 뒤로 한 칸 옮겨요. 시간은 <b>정의서 8-2 시간 규칙</b>대로 따라가기 일정만 이어 붙고, 📌 일정(USJ)은 시간을 지켜요. 겹치면 "시간 겹침"이 떠요.</li>
       <li><b>순서 바꾸기</b>: 오늘 일정에서 ≡ 을 끌어서 옮겨요</li>
       <li>변경 직후 스낵바: <b>되돌리기</b> + <b>카톡으로 알리기(선택)</b></li>
     </ul>
 
     <h3>아직 안 만든 화면 (누르면 안내만 떠요)</h3>
     <ul>
-      <li>서류 뷰어 (6-5), 여행 상세 문서·일정 탭 (2-2)</li>
-      <li>담기 (2-3), 내 여행, 마이, 카톡 공유</li>
+      <li>서류 뷰어 (6-5), 서류 탭 (2-5), 여행 상세 문서·일정 탭 (2-2)</li>
+      <li>내 여행, 마이, 카톡 공유 · 가운데 (+)는 2-3 담기로 가요</li>
     </ul>
 
     <h3>확인 필요</h3>
     <ul>
-      <li><span class="need">확인 필요</span><b>미루기</b>가 얼마나 미루는 건지 문서에 없어요. 임시로 "다음 일정 뒤로 한 칸"으로 만들었어요. (30분 단위로 미루기 / 시간 직접 고르기 등 다른 방식도 가능)</li>
-      <li><span class="need">확인 필요</span>순서를 바꿀 때 <b>시각이 자리에 남는지, 일정을 따라가는지</b> 문서에 없어요. 임시로 시각은 자리에 남게 했어요.</li>
+      <li><span class="need">확인 필요</span><b>미루기</b>가 얼마나 미루는 건지(한 칸 뒤로 / 30분 / 시간 고르기)는 아직 정하지 않았어요. 임시로 "다음 일정 뒤로 한 칸"이에요. 미룬 뒤의 시간 계산은 정의서 8-2 규칙을 따라요.</li>
       <li><span class="need">확인 필요</span>건너뛴 일정을 목록에서 <b>지울지, 줄 그어 남길지</b>. 임시로 줄 그어 남겼어요.</li>
-      <li><span class="need">확인 필요</span>6-2는 담기(+)를 "가운데 강조 버튼"이라 했지만 메뉴가 4개라 정가운데가 없어요. 문서 순서(홈 · 내 여행 · 담기 · 마이)대로 두고 강조만 했어요.</li>
       <li>홈 화면의 "내 서류"에 <b>일행(엄마·아빠·민지) 서류도 함께</b> 보여줄지 정해지지 않았어요. 지금은 "나"의 서류만 보이고, 전체는 문서 탭에서 봐요.</li>
     </ul>
   </aside>
 </div>
 
+<script src="shared/schedule.js"></script>
 <script>
 /* ---------- 예시 데이터 (CLAUDE.md: 오사카 3박 4일 · 나/엄마/아빠/민지) ---------- */
 const DOCS = [
   {id:'vjw',  name:'비짓재팬 QR',            sub:'입국 심사용',          icon:'qr'},
-  {id:'usj',  name:'유니버설 스튜디오 입장권', sub:'3/16 · 1일권',         icon:'ticket'},
+  {id:'usj',  name:'유니버설 스튜디오 입장권', sub:'3/16 · 1일권 · 4매',    icon:'ticket', owner:'모두'},
   {id:'air',  name:'항공권',                 sub:'귀국편 3/18 · 간사이 → 인천', icon:'plane'},
   {id:'hotel',name:'호텔 예약 확인서',         sub:'난바 · 3/15–3/18',     icon:'hotel'},
 ];
 
-// 자리(시각)는 고정, 일정이 자리를 옮겨 다님 → 메모 "확인 필요" 참고
-const SLOTS = ['08:20','09:00','17:30','19:30','21:30'];
+// 일정 시간 규칙(정의서 8-2): 시작+소요, 📌 고정 / 따라가기. 바꾸면 따라가기 일정만 이어 붙음
+const {fmt:F, cascade, anchorOf} = Schedule; const P = Schedule.parse;
 let state = {
   items:[
-    {id:'a', place:'호텔 출발 · 난바역',             memo:'',                                       status:'done'},
-    {id:'b', place:'유니버설 스튜디오 재팬',         memo:'입장 게이트 앞에서 모이기. 입장권은 사람별로 따로 보여줘야 해요.', status:'todo', doc:'usj'},
-    {id:'c', place:'도톤보리 저녁',                 memo:'구리코 간판 앞에서 사진 찍기',              status:'todo'},
-    {id:'d', place:'우메다 스카이 빌딩 전망대',      memo:'',                                       status:'todo'},
-    {id:'e', place:'호텔 복귀',                     memo:'',                                       status:'todo', doc:'hotel'},
+    {id:'a', place:'호텔 출발 · 난바역', start:P('08:20'), dur:40, fixed:false, memo:'', status:'done'},
+    {id:'b', place:'유니버설 스튜디오 재팬', start:P('09:00'), dur:510, fixed:true,         memo:'입장 게이트 앞에서 모이기. 입장권은 사람별로 따로 보여줘야 해요.', status:'todo', doc:'usj'},
+    {id:'c', place:'도톤보리 저녁', start:P('17:30'), dur:120, fixed:false, memo:'구리코 간판 앞에서 사진 찍기',              status:'todo'},
+    {id:'d', place:'우메다 스카이 빌딩 전망대', start:P('19:30'), dur:120, fixed:false, memo:'',                                       status:'todo'},
+    {id:'e', place:'호텔 복귀', start:P('21:30'), dur:30, fixed:false, memo:'',                                       status:'todo', doc:'hotel'},
   ]
 };
 let undoState = null;
@@ -303,7 +296,7 @@ function render(){
   }else{
     const it = state.items[n], d = it.doc && docById(it.doc);
     nowEl.innerHTML = `
-      <div class="now-top"><span class="chip-now">지금</span><span class="now-time">${SLOTS[n]}</span></div>
+      <div class="now-top"><span class="chip-now">지금</span><span class="now-time">${it.fixed?'📌 ':''}${F(it.start)}</span></div>
       <h3>${it.place}</h3>
       ${it.memo ? `<p class="memo">${it.memo}</p>` : ''}
       ${d ? `<button class="btn-primary" type="button" data-todo="서류 뷰어 (6-5) · 나 · ${d.name}">
@@ -321,7 +314,7 @@ function render(){
   if(nx<0){ nextEl.style.display='none'; }
   else{
     nextEl.style.display='';
-    nextEl.innerHTML = `<span class="lbl">다음</span><span class="t">${SLOTS[nx]}</span><span class="p">${state.items[nx].place}</span>`;
+    nextEl.innerHTML = `<span class="lbl">다음</span><span class="t">${F(state.items[nx].start)}</span><span class="p">${state.items[nx].place}</span>`;
     nextEl.dataset.todo = '여행 상세 · 일정 항목 상세 (2-2)';
   }
 
@@ -333,7 +326,7 @@ function render(){
     const movable = it.status!=='done';
     return `<li class="row ${cls}" data-id="${it.id}">
       <div class="rail"><span class="num">${k+1}</span><span class="line"></span></div>
-      <div class="body"><div class="time">${SLOTS[k]}</div><div class="place">${it.place}${tag}</div></div>
+      <div class="body"><div class="time">${it.fixed?'📌 ':''}${F(it.start)}${it.overlap&&it.status!=='skipped'?' <span class="tag over-tag">시간 겹침</span>':''}</div><div class="place">${it.place}${tag}</div></div>
       ${movable ? `<span class="handle" aria-label="${it.place} 순서 옮기기" role="button" tabindex="0">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 8h14M5 12h14M5 16h14"/></svg></span>`
         : '<span class="handle" style="visibility:hidden"></span>'}
@@ -346,16 +339,20 @@ function render(){
 function renderDocs(){
   document.getElementById('docs').innerHTML = DOCS.map(d=>`
     <button class="doc" type="button" data-todo="서류 뷰어 (6-5) · 나 · ${d.name}">
-      <div class="thumb"><span class="owner">나</span>${ICONS[d.icon]}</div>
+      <div class="thumb"><span class="owner">${d.owner||'나'}</span>${ICONS[d.icon]}</div>
       <div class="name">${d.name}</div><div class="sub">${d.sub}</div>
     </button>`).join('');
 }
 
 /* ---------- 일정 변경 ---------- */
 const snapshot = () => JSON.parse(JSON.stringify(state));
+function retime(){ cascade(state.items, anchorOf(state.items)); }
 function change(fn, msg){
   undoState = snapshot();
-  fn();
+  const before = Object.fromEntries(state.items.map(i=>[i.id,i.start]));
+  fn(); retime();
+  const moved = state.items.filter(i=>before[i.id]!==i.start).length;
+  if(moved) msg += `\n뒤 일정 ${moved}개 시간이 바뀌었어요` + (state.items.some(i=>i.overlap)?' · 📌 일정과 겹쳐요':'');
   render();
   showSnack(msg);
 }
@@ -375,7 +372,7 @@ function bindNow(){
 
 let snackTimer;
 function showSnack(msg){
-  document.getElementById('snackMsg').textContent = msg + '\n일행 화면에도 바로 바뀌어요';
+  document.getElementById('snackMsg').textContent = msg + (msg.includes('\n')?' · ':'\n') + '일행 화면에도 바로 바뀌어요';
   const s = document.getElementById('snack');
   s.classList.add('show');
   clearTimeout(snackTimer);
@@ -425,8 +422,8 @@ document.getElementById('kakaoBtn').onclick = ()=>{
     if(to!==from){
       undoState = drag.before;
       state.items.splice(from,1); state.items.splice(to,0,it);
-      render();
-      showSnack(`순서를 옮겼어요 · ${it.place}`);
+      retime(); render();
+      showSnack(`순서를 옮겼어요 · ${it.place}` + (state.items.some(i=>i.overlap)?'\n📌 일정과 시간이 겹쳐요':''));
     }
     drag = null;
   };
@@ -459,6 +456,7 @@ document.addEventListener('click', e=>{
 });
 
 renderDocs();
+retime();
 render();
 </script>
 </body>
