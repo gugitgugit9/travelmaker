@@ -258,7 +258,7 @@ section{padding:16px 20px 0}
 /* ---------- 예시 데이터 (CLAUDE.md: 오사카 3박 4일 · 나/엄마/아빠/민지) ---------- */
 const DOCS = [
   {id:'vjw',  name:'비짓재팬 QR',            sub:'입국 심사용',          icon:'qr'},
-  {id:'usj',  name:'유니버설 스튜디오 입장권', sub:'3/16 · 1일권',         icon:'ticket'},
+  {id:'usj',  name:'유니버설 스튜디오 입장권', sub:'3/16 · 1일권 · 4매',    icon:'ticket', owner:'모두'},
   {id:'air',  name:'항공권',                 sub:'귀국편 3/18 · 간사이 → 인천', icon:'plane'},
   {id:'hotel',name:'호텔 예약 확인서',         sub:'난바 · 3/15–3/18',     icon:'hotel'},
 ];
@@ -346,7 +346,7 @@ function render(){
 function renderDocs(){
   document.getElementById('docs').innerHTML = DOCS.map(d=>`
     <button class="doc" type="button" data-todo="서류 뷰어 (6-5) · 나 · ${d.name}">
-      <div class="thumb"><span class="owner">나</span>${ICONS[d.icon]}</div>
+      <div class="thumb"><span class="owner">${d.owner||'나'}</span>${ICONS[d.icon]}</div>
       <div class="name">${d.name}</div><div class="sub">${d.sub}</div>
     </button>`).join('');
 }
