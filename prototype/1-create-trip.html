@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>여행 만들기 · 첫 정보 담기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 시각 기준: docs/design/nol.md (모바일 값만) + CLAUDE.md 디자인 규칙 */
+:root{
+  --primary:#4154FF; --primary-press:#2432AD; --primary-weak:#F5F6FF; --primary-weak1:#DFE2FF; --primary-weak2:#B2BAFF;
+  --n-main:#1B1C1F; --n-strong1:#6E6F73; --n-medium:#8B8D92; --n-weak4:#B6B7BB; --n-weak3:#DADBDF;
+  --n-weak2:#E9EAEF; --n-weak1:#F2F3F7; --n-weak:#F7F8FB; --white:#FFFFFF;
+  --accent:#E5000F; --accent-weak:#FEF5F5;
+  --scrim:rgba(0,0,0,.5);
+  --ease:cubic-bezier(.33,1,.68,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  color:var(--n-main);background:#E9EAEF;-webkit-font-smoothing:antialiased}
+button,a,input,textarea{font:inherit;color:inherit}
+button,a{background:none;border:0;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+button:disabled{cursor:default}
+
+/* ---------- 프로토타입 바깥 틀 ---------- */
+.stage{min-height:100%;display:flex;gap:32px;justify-content:center;align-items:flex-start;padding:32px 16px}
+.frame-wrap{display:flex;flex-direction:column;gap:12px;align-items:center}
+.top-row{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;color:var(--n-strong1)}
+.top-row b{background:var(--n-main);color:var(--white);border-radius:9999px;padding:4px 10px;font-size:12px}
+.top-row a{color:var(--primary)}
+.frame{position:relative;width:390px;height:844px;background:var(--white);border-radius:44px;overflow:hidden;
+  box-shadow:0 0 0 10px #1B1C1F, 0 20px 60px rgba(0,0,0,.25)}
+.notes{width:320px;background:var(--white);border-radius:16px;padding:20px;font-size:13px;line-height:20px;color:var(--n-strong1)}
+.notes h2{font-size:16px;line-height:24px;color:var(--n-main);margin-bottom:8px}
+.notes h3{font-size:13px;color:var(--n-main);margin:16px 0 6px}
+.notes ul{padding-left:18px}
+.notes li{margin-bottom:4px}
+.notes li.cur{color:var(--n-main);font-weight:700}
+.notes .need{display:inline-block;font-size:11px;font-weight:700;color:var(--primary);background:var(--primary-weak);border:1px solid var(--primary-weak2);border-radius:9999px;padding:1px 6px;margin-right:4px}
+.switch{display:flex;background:var(--n-weak1);border-radius:12px;padding:4px;gap:4px}
+.switch button{flex:1;min-height:40px;border-radius:9px;font-size:13px;font-weight:700;color:var(--n-strong1)}
+.switch button.on{background:var(--white);color:var(--n-main);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+@media (max-width:760px){.notes{display:none}}
+@media (max-width:520px){
+  body{background:var(--white)}
+  .stage{padding:0}
+  .frame-wrap{width:100%;gap:0}
+  .top-row{display:none}
+  .frame{width:100%;height:100dvh;border-radius:0;box-shadow:none}
+}
+
+/* ---------- 화면 공통 ---------- */
+.statusbar{position:absolute;top:0;left:0;right:0;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-size:15px;font-weight:600;z-index:5;background:var(--white)}
+.statusbar i{display:block;width:16px;height:10px;border:1.5px solid currentColor;border-radius:3px}
+@media (max-width:520px){.statusbar{display:none}}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;padding-top:44px}
+@media (max-width:520px){.screen{padding-top:0}}
+.screen.on{display:flex;animation:fade .25s var(--ease)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.screen.on{animation:none}}
+
+.bar{height:56px;flex:none;display:flex;align-items:center;gap:4px;padding:0 8px}
+.back{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px}
+.back svg{width:24px;height:24px}
+.progress{flex:1;display:flex;gap:4px;padding:0 12px 0 4px}
+.progress span{flex:1;height:4px;border-radius:9999px;background:var(--n-weak2)}
+.progress span.on{background:var(--n-main)}
+.bar .step{font-size:13px;font-weight:600;color:var(--n-strong1);padding-right:12px}
+
+.body{flex:1;overflow-y:auto;padding:8px 20px 24px;scrollbar-width:none}
+.body::-webkit-scrollbar{display:none}
+.q{font-size:24px;line-height:32px;font-weight:700;word-break:keep-all}
+.q-sub{margin-top:8px;font-size:15px;line-height:22px;color:var(--n-strong1);word-break:keep-all}
+
+.foot{flex:none;padding:12px 20px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;background:var(--white)}
+.btn-primary{width:100%;height:52px;border-radius:16px;background:var(--primary);color:var(--white);font-size:16px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;gap:6px;transition:background-color .15s}
+.btn-primary:active{background:var(--primary-press)}
+.btn-primary:disabled{background:var(--n-weak3);color:var(--white)}
+.btn-ghost{width:100%;height:52px;border-radius:16px;background:var(--n-weak);border:1px solid var(--n-weak2);font-size:16px;font-weight:700;
+  display:flex;align-items:center;justify-content:center}
+.btn-text{min-height:44px;font-size:15px;font-weight:600;color:var(--n-strong1);align-self:center;padding:0 12px;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- 4-1 목적지 ---------- */
+.search{margin-top:24px;height:56px;border-radius:16px;border:2px solid var(--n-main);display:flex;align-items:center;gap:10px;padding:0 14px}
+.search:focus-within{border-color:var(--primary)}
+.search svg{flex:none;width:22px;height:22px;color:var(--n-strong1)}
+.search input{flex:1;min-width:0;border:0;outline:0;font-size:17px;font-weight:600;background:none}
+.search input::placeholder{color:var(--n-weak4);font-weight:500}
+.search .clear{width:32px;height:32px;border-radius:50%;display:none;align-items:center;justify-content:center;color:var(--n-medium)}
+.search.has .clear{display:flex}
+.results{list-style:none;margin-top:8px}
+.results button{width:100%;min-height:56px;display:flex;align-items:center;gap:12px;padding:0 4px;text-align:left;border-bottom:1px solid var(--n-weak1)}
+.results .pin{width:36px;height:36px;border-radius:12px;background:var(--n-weak);display:flex;align-items:center;justify-content:center;color:var(--n-strong1);flex:none}
+.results .city{font-size:16px;font-weight:600}
+.results .city mark{background:none;color:var(--primary)}
+.results .country{font-size:13px;color:var(--n-strong1);margin-left:auto}
+.popular h3{font-size:15px;font-weight:700;margin:28px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:9999px;background:var(--n-weak);border:1px solid var(--n-weak2);font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.chip:active{background:var(--n-weak1)}
+.chip small{font-size:12px;color:var(--n-strong1);font-weight:500}
+
+/* ---------- 4-2 날짜 ---------- */
+.picked{margin-top:20px;display:flex;align-items:stretch;border:1px solid var(--n-weak3);border-radius:16px;overflow:hidden}
+.picked div{flex:1;padding:12px 14px}
+.picked div+div{border-left:1px solid var(--n-weak3)}
+.picked small{display:block;font-size:12px;color:var(--n-strong1);font-weight:600}
+.picked b{display:block;font-size:16px;margin-top:4px}
+.picked b.empty{color:var(--n-weak4);font-weight:500}
+.nights{margin-top:10px;font-size:14px;font-weight:700;color:var(--primary);min-height:20px}
+.cal{margin-top:16px}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal-h b{font-size:17px}
+.cal-h button{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.cal-h button:disabled{color:var(--n-weak3)}
+.week,.days{display:grid;grid-template-columns:repeat(7,1fr)}
+.week span{text-align:center;font-size:12px;color:var(--n-strong1);padding:6px 0;font-weight:600}
+.days button{height:46px;position:relative;font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:center}
+.days button span{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.days button.past{color:var(--n-weak4)}
+.days button.today span{box-shadow:inset 0 0 0 1px var(--n-weak3)}
+.days button.in::before{content:"";position:absolute;inset:3px 0;background:var(--primary-weak)}
+.days button.start::before{left:50%}
+.days button.end::before{right:50%}
+.days button.start.end::before{display:none}
+.days button.start span,.days button.end span{background:var(--primary);color:var(--white);font-weight:700}
+.days .sun{color:var(--n-strong1)}
+
+/* ---------- 4-3 일행 ---------- */
+.add-row{margin-top:24px;display:flex;gap:8px}
+.add-row .field{flex:1;height:52px;border-radius:16px;border:1px solid var(--n-weak3);display:flex;align-items:center;padding:0 14px}
+.add-row .field:focus-within{border:2px solid var(--primary);padding:0 13px}
+.add-row input{flex:1;min-width:0;border:0;outline:0;font-size:16px;background:none}
+.add-row input::placeholder{color:var(--n-weak4)}
+.add-row button{flex:none;height:52px;padding:0 18px;border-radius:16px;background:var(--n-main);color:var(--white);font-size:15px;font-weight:700}
+.add-row button:disabled{background:var(--n-weak3)}
+.members{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.member{min-height:44px;padding:0 6px 0 16px;border-radius:9999px;background:var(--primary-weak);border:1px solid var(--primary-weak2);font-size:15px;font-weight:700;color:var(--primary);display:inline-flex;align-items:center;gap:2px}
+.member.me{padding-right:16px}
+.member button{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--primary)}
+.count{margin-top:12px;font-size:14px;color:var(--n-strong1)}
+.hint{margin-top:24px;display:flex;gap:8px;padding:14px;border-radius:12px;background:var(--n-weak);font-size:13px;line-height:19px;color:var(--n-strong1)}
+.hint svg{flex:none;width:18px;height:18px;margin-top:1px}
+
+/* ---------- 5 첫 정보 담기 ---------- */
+.trip-pill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:9999px;background:var(--n-weak);border:1px solid var(--n-weak2);font-size:13px;font-weight:600;color:var(--n-strong1);margin-bottom:16px}
+.trip-pill b{color:var(--n-main)}
+.ways{margin-top:24px;display:flex;flex-direction:column;gap:12px}
+.way{width:100%;display:flex;align-items:center;gap:16px;padding:20px;border-radius:20px;border:1px solid var(--n-weak3);text-align:left;min-height:96px}
+.way:active{background:var(--n-weak)}
+.way .ic{width:52px;height:52px;border-radius:16px;background:var(--primary-weak);color:var(--primary);display:flex;align-items:center;justify-content:center;flex:none}
+.way .ic svg{width:26px;height:26px}
+.way b{display:block;font-size:17px}
+.way small{display:block;font-size:13px;line-height:19px;color:var(--n-strong1);margin-top:4px;word-break:keep-all}
+.way .chev{margin-left:auto;color:var(--n-weak4);flex:none}
+
+/* 바텀시트 */
+.dim{position:absolute;inset:0;background:var(--scrim);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.dim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--white);border-radius:28px 28px 0 0;z-index:41;padding:8px 20px calc(24px + env(safe-area-inset-bottom));
+  transform:translateY(100%);transition:transform .28s var(--ease);max-height:86%;display:flex;flex-direction:column}
+.sheet.on{transform:none}
+.sheet .grab{width:40px;height:4px;border-radius:9999px;background:var(--n-weak3);margin:4px auto 16px}
+.sheet h2{font-size:20px;line-height:26px;font-weight:700}
+.sheet p.s{font-size:14px;color:var(--n-strong1);margin-top:6px;line-height:20px}
+.paste-box{margin-top:16px;flex:1;min-height:200px;border-radius:16px;border:1px solid var(--n-weak3);padding:14px;font-size:13px;line-height:20px;color:var(--n-strong1);resize:none;outline:0;background:var(--n-weak)}
+.gallery{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ph{aspect-ratio:1;border-radius:10px;background:var(--n-weak1);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--n-medium);font-weight:600;text-align:center;padding:6px}
+.ph.sel{outline:3px solid var(--primary);outline-offset:-3px}
+.ph .tick{position:absolute;right:6px;top:6px;width:22px;height:22px;border-radius:50%;background:var(--primary);color:var(--white);display:none;align-items:center;justify-content:center}
+.ph.sel .tick{display:flex}
+.ph.usj{background:#fff;border:1px solid var(--n-weak2);flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left;padding:8px;gap:4px;color:var(--n-strong1)}
+.ph.usj b{font-size:10px;color:var(--n-main);line-height:13px}
+.ph.usj i{display:block;height:5px;border-radius:3px;background:var(--n-weak3)}
+.sheet .btn-primary{margin-top:16px;flex:none}
+
+/* ---------- 6 AI 인식 중 ---------- */
+#loading .body{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.scan{width:150px;height:180px;border-radius:20px;background:var(--n-weak);border:1px solid var(--n-weak2);position:relative;overflow:hidden;padding:20px 18px}
+.scan i{display:block;height:8px;border-radius:4px;background:var(--n-weak3);margin-bottom:12px}
+.scan::after{content:"";position:absolute;left:0;right:0;height:40px;top:-40px;background:linear-gradient(180deg,rgba(65,84,255,0),rgba(65,84,255,.18));border-bottom:2px solid var(--primary);animation:scan 1.4s var(--ease) infinite}
+@keyframes scan{to{top:100%}}
+@media (prefers-reduced-motion:reduce){.scan::after{animation:none;top:50%}}
+.load-msg{margin-top:28px;font-size:20px;font-weight:700}
+.load-steps{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--n-weak4);text-align:left}
+.load-steps li{display:flex;gap:8px;align-items:center}
+.load-steps li::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid currentColor;flex:none}
+.load-steps li.done{color:var(--n-strong1)}
+.load-steps li.done::before{background:var(--primary);border-color:var(--primary)}
+.load-steps li.now{color:var(--n-main);font-weight:600}
+
+/* ---------- 7-1 결과 ---------- */
+.src{margin-top:16px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--n-weak);font-size:13px;color:var(--n-strong1)}
+.src b{color:var(--n-main);font-weight:600}
+.rcards{margin-top:16px;display:flex;flex-direction:column;gap:12px}
+.rcard{border:1px solid var(--n-weak3);border-radius:20px;padding:16px}
+.rc-top{display:flex;align-items:center;gap:8px}
+.type{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:700}
+.type.plan{background:var(--primary-weak);color:var(--primary)}
+.type.stay{background:#EEF7F3;color:#1E6B52}
+.type.doc{background:var(--n-weak1);color:var(--n-strong1)}
+.edit{margin-left:auto;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--n-weak3);font-size:13px;font-weight:600;position:relative}
+.edit::after{content:"";position:absolute;inset:-4px}
+.rcard h3{font-size:18px;line-height:24px;margin-top:12px;word-break:keep-all}
+.rcard .meta{font-size:14px;color:var(--n-strong1);margin-top:4px;line-height:20px}
+.inout{margin-top:12px;display:flex;border:1px solid var(--n-weak2);border-radius:12px;overflow:hidden}
+.inout div{flex:1;padding:10px 12px}
+.inout div+div{border-left:1px solid var(--n-weak2)}
+.inout small{display:block;font-size:12px;color:var(--n-strong1)}
+.inout b{display:block;font-size:15px;margin-top:2px}
+.owner-q{margin-top:14px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px}
+.owner-q span{font-weight:500;color:var(--n-strong1)}
+.owners{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.own{min-height:44px;padding:0 14px;border-radius:9999px;border:1px solid var(--n-weak3);background:var(--white);font-size:14px;font-weight:600;color:var(--n-strong1);display:inline-flex;align-items:center;gap:4px}
+.own.on{background:var(--n-main);border-color:var(--n-main);color:var(--white)}
+.own.all.on{background:var(--primary);border-color:var(--primary)}
+.own-note{margin-top:8px;font-size:12px;color:var(--primary);font-weight:600}
+.confirm-note{margin-top:16px;font-size:13px;line-height:19px;color:var(--n-strong1);display:flex;gap:6px}
+
+/* ---------- 7-2 실패 ---------- */
+.fail-ill{margin:12px auto 0;width:88px;height:88px;border-radius:28px;background:var(--n-weak);display:flex;align-items:center;justify-content:center;color:var(--n-strong1)}
+#fail .q,#fail .q-sub{text-align:center}
+.kept{margin-top:24px;border:1px dashed var(--n-weak3);border-radius:16px;padding:14px}
+.kept small{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--n-strong1)}
+.kept p{margin-top:8px;font-size:13px;line-height:19px;color:var(--n-strong1);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.kept .kept-img{margin-top:8px;height:96px;border-radius:10px;background:var(--n-weak1);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--n-medium)}
+
+/* 토스트 */
+.toast{position:absolute;left:50%;top:64px;transform:translate(-50%,-8px);background:rgba(27,28,31,.92);color:var(--white);font-size:13px;line-height:19px;
+  padding:10px 14px;border-radius:12px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s var(--ease);width:max-content;max-width:calc(100% - 40px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="frame-wrap">
+    <div class="top-row"><b id="tag">1 · 여행 만들기</b><a href="index.html">목차</a></div>
+    <div class="frame" id="frame">
+      <div class="statusbar"><span>9:41</span><i></i></div>
+
+      <!-- 4-1 목적지 -->
+      <section class="screen" id="dest" data-tag="1 · 여행 만들기 · 목적지">
+        <div class="bar">
+          <button class="back" data-back aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+          <div class="progress"><span class="on"></span><span></span><span></span></div><span class="step">1/3</span>
+        </div>
+        <div class="body">
+          <h1 class="q">어디로 떠나세요?</h1>
+          <label class="search" id="searchBox">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input id="destInput" type="text" placeholder="도시나 나라 이름" autocomplete="off" aria-label="목적지 검색">
+            <button class="clear" id="clearBtn" type="button" aria-label="지우기"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm3.5 12.1-1.4 1.4L12 13.4l-2.1 2.1-1.4-1.4 2.1-2.1-2.1-2.1 1.4-1.4 2.1 2.1 2.1-2.1 1.4 1.4-2.1 2.1z"/></svg></button>
+          </label>
+          <ul class="results" id="results"></ul>
+          <div class="popular" id="popular">
+            <h3>인기 여행지</h3>
+            <div class="chips" id="popChips"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4-2 날짜 -->
+      <section class="screen" id="date" data-tag="1 · 여행 만들기 · 날짜">
+        <div class="bar">
+          <button class="back" data-back aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+          <div class="progress"><span class="on"></span><span class="on"></span><span></span></div><span class="step">2/3</span>
+        </div>
+        <div class="body">
+          <h1 class="q"><span class="dest-name">오사카</span>, 언제 가세요?</h1>
+          <div class="picked">
+            <div><small>가는 날</small><b id="startLbl" class="empty">날짜 선택</b></div>
+            <div><small>오는 날</small><b id="endLbl" class="empty">날짜 선택</b></div>
+          </div>
+          <div class="nights" id="nights"></div>
+          <div class="cal">
+            <div class="cal-h">
+              <button id="prevM" aria-label="이전 달"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg></button>
+              <b id="monthLbl"></b>
+              <button id="nextM" aria-label="다음 달"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></button>
+            </div>
+            <div class="week"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+            <div class="days" id="days"></div>
+          </div>
+        </div>
+        <div class="foot"><button class="btn-primary" id="dateNext" disabled data-go="members">다음</button></div>
+      </section>
+
+      <!-- 4-3 일행 -->
+      <section class="screen" id="members" data-tag="1 · 일행 등록 · 이름 입력">
+        <div class="bar">
+          <button class="back" data-back aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+          <div class="progress"><span class="on"></span><span class="on"></span><span class="on"></span></div><span class="step">3/3</span>
+        </div>
+        <div class="body">
+          <h1 class="q">누구와 함께 가세요?</h1>
+          <p class="q-sub">이름만 적으면 돼요. 일행은 가입하지 않고 링크로 일정을 봐요.</p>
+          <form class="add-row" id="addForm">
+            <label class="field"><input id="nameInput" placeholder="예: 엄마, 민지" maxlength="10" autocomplete="off" aria-label="일행 이름"></label>
+            <button id="addBtn" type="submit" disabled>추가</button>
+          </form>
+          <div class="members" id="memberChips"></div>
+          <p class="count" id="memberCount"></p>
+          <div class="hint">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+            <span>일행은 나중에 여행 상세의 '일행 관리'에서 추가하거나 바꿀 수 있어요. 서류마다 누구 것인지 고를 때 이 이름을 써요.</span>
+          </div>
+        </div>
+        <div class="foot">
+          <button class="btn-primary" data-go="first">다음</button>
+          <button class="btn-text" data-solo>혼자 가요</button>
+        </div>
+      </section>
+
+      <!-- 5 첫 정보 담기 -->
+      <section class="screen" id="first" data-tag="1 · 첫 정보 담기">
+        <div class="bar">
+          <button class="back" data-back aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+        </div>
+        <div class="body">
+          <span class="trip-pill"><b class="trip-title">오사카 3박 4일</b> · <span class="member-sum">4명</span></span>
+          <h1 class="q">첫 정보를 담아볼까요?</h1>
+          <p class="q-sub">예약 메일이나 캡처를 넣으면 일정 · 항공 · 숙소 · 서류로 나눠서 정리해 드려요.</p>
+          <div class="ways">
+            <button class="way" data-sheet="pasteSheet">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></span>
+              <span><b>붙여넣기</b><small>예약 확인 메일, 메모, 단톡방 글을 복사해서 붙여넣어요</small></span>
+              <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg>
+            </button>
+            <button class="way" data-sheet="shotSheet">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="9" cy="11" r="2"/><path d="m21 17-5-5-9 8"/></svg></span>
+              <span><b>캡처</b><small>예약 화면이나 입장권 캡처를 앨범에서 골라요</small></span>
+              <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="foot">
+          <button class="btn-text" data-c="저장하기 → 로그인 (빈 여행으로 저장)">나중에 담기</button>
+        </div>
+
+        <div class="dim" id="dim"></div>
+        <div class="sheet" id="pasteSheet" role="dialog" aria-label="붙여넣기">
+          <div class="grab"></div>
+          <h2>붙여넣기</h2>
+          <p class="s">복사한 내용을 붙여넣었어요. (프로토타입 예시: 호텔 예약 확인 메일)</p>
+          <textarea class="paste-box" id="pasteText" aria-label="붙여넣은 내용">[예약 확정] 호텔 난바 그랜드 (예시)
+예약번호: HN-20260315-0412
+투숙객: 나 외 3명
+체크인: 2026년 3월 15일(일) 15:00
+체크아웃: 2026년 3월 18일(수) 11:00
+객실: 패밀리룸 1실 · 3박
+주소: 오사카시 주오구 난바 (예시)</textarea>
+          <button class="btn-primary" data-read="paste">이 내용 읽기</button>
+        </div>
+        <div class="sheet" id="shotSheet" role="dialog" aria-label="캡처 고르기">
+          <div class="grab"></div>
+          <h2>캡처 고르기</h2>
+          <p class="s">앨범에서 고른 것처럼 보여요. (프로토타입 예시: 입장권 캡처)</p>
+          <div class="gallery">
+            <div class="ph usj sel"><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><b>유니버설 스튜디오 재팬 1일권</b><i style="width:80%"></i><i style="width:60%"></i><b>2026.03.16 · 4매</b></div>
+            <div class="ph">풍경 사진</div><div class="ph">음식 사진</div>
+            <div class="ph">메모 캡처</div><div class="ph">지도 캡처</div><div class="ph">셀카</div>
+          </div>
+          <button class="btn-primary" data-read="shot">이 사진 담기</button>
+        </div>
+      </section>
+
+      <!-- 6 AI 인식 중 -->
+      <section class="screen" id="loading" data-tag="1 · AI 자동 인식">
+        <div class="bar"></div>
+        <div class="body">
+          <div class="scan"><i style="width:70%"></i><i></i><i style="width:85%"></i><i style="width:50%"></i><i></i><i style="width:65%"></i></div>
+          <p class="load-msg" id="loadMsg">내용을 읽고 있어요</p>
+          <ul class="load-steps" id="loadSteps">
+            <li>글자 읽기</li><li>날짜 · 시간 찾기</li><li>일정 · 숙소 · 서류로 나누기</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 7-1 인식 결과 미리보기 -->
+      <section class="screen" id="result" data-tag="1 · 인식 결과 미리보기">
+        <div class="bar">
+          <button class="back" data-back aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+        </div>
+        <div class="body">
+          <h1 class="q">이렇게 읽었어요.<br>맞는지 확인해 주세요</h1>
+          <div class="src" id="srcLine"></div>
+          <div class="rcards" id="rcards"></div>
+          <p class="confirm-note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+            자동으로 읽은 내용은 틀릴 수 있어요. 저장하기 전에 한 번 확인해 주세요.
+          </p>
+        </div>
+        <div class="foot"><button class="btn-primary" data-c="저장하기 → 로그인">저장하기</button></div>
+      </section>
+
+      <!-- 7-2 원본만 저장 · 직접 입력 유도 -->
+      <section class="screen" id="fail" data-tag="1 · 인식 실패 · 원본만 저장">
+        <div class="bar">
+          <button class="back" data-back aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+        </div>
+        <div class="body">
+          <div class="fail-ill"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h3"/><circle cx="16.5" cy="16.5" r="3.5" fill="#fff"/><path d="M15.3 15.3l2.4 2.4M17.7 15.3l-2.4 2.4"/></svg></div>
+          <h1 class="q" style="margin-top:20px">자동으로 읽지 못했어요</h1>
+          <p class="q-sub">넣어주신 원본은 그대로 남겨둘게요.<br>일정은 직접 적어주시면 돼요.</p>
+          <div class="kept" id="kept"></div>
+        </div>
+        <div class="foot">
+          <button class="btn-primary" data-c="직접 입력 → 저장하기 → 로그인">직접 입력하기</button>
+          <button class="btn-ghost" data-c="원본만 저장 → 저장하기 → 로그인">원본만 저장하기</button>
+        </div>
+      </section>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <aside class="notes">
+    <h2>프로토타입 메모</h2>
+    <p>플로우 <b>1장</b>: 여행 만들기 → 목적지 · 날짜 → 일행 등록 → 첫 정보 담기 → AI 자동 인식 → 결과 미리보기 / 원본만 저장</p>
+
+    <h3>인식 결과 (프로토타입 전용 스위치)</h3>
+    <div class="switch" id="aiSwitch">
+      <button class="on" data-ai="ok">인식 성공</button>
+      <button data-ai="fail">인식 실패</button>
+    </div>
+
+    <h3>화면 순서 (지금 화면은 굵게)</h3>
+    <ul id="order">
+      <li data-s="dest">목적지 — 검색 또는 인기 여행지 칩</li>
+      <li data-s="date">날짜</li>
+      <li data-s="members">일행 등록 — 혼자 가요로 건너뛰기</li>
+      <li data-s="first">첫 정보 담기 — 나중에 담기</li>
+      <li data-s="loading">AI 자동 인식 (2초)</li>
+      <li data-s="result">인식 결과 미리보기</li>
+      <li data-s="fail">원본만 저장 · 직접 입력 유도</li>
+    </ul>
+
+    <h3>예시 내용</h3>
+    <ul>
+      <li><b>붙여넣기</b>: 호텔 예약 메일 → 항공·숙소 + 서류(호텔 예약 확인서)</li>
+      <li><b>캡처</b>: 유니버설 스튜디오 입장권(4매) → 장소·일정 + 서류(입장권)</li>
+      <li>서류 주인: <b>여러 명</b> 고를 수 있고, <b>'모두'</b>를 누르면 일행 전원이 주인이 돼요. 4매짜리 입장권은 '모두'로 미리 골라둬요.</li>
+    </ul>
+
+    <h3>아직 안 만든 화면</h3>
+    <ul><li>저장하기 → 로그인 · 약관 · 가입 완료 · 여행 상세 (묶음 C). 지금은 안내만 떠요.</li><li>카드의 "수정" 화면</li></ul>
+
+    <h3>확인 필요</h3>
+    <ul>
+      <li><span class="need">확인 필요</span>호텔 예약 확인서의 주인 기본값. 지금은 올린 사람("나")으로 골라둬요.</li>
+      <li><span class="need">확인 필요</span>인기 여행지 칩의 도시 목록과 순서.</li>
+    </ul>
+  </aside>
+</div>
+
+<script>
+/* ---------- 상태 ---------- */
+const S = {
+  dest:null, start:null, end:null,
+  members:['나'], solo:false,
+  source:null,          // 'paste' | 'shot'
+  ai:'ok',
+  owners:{},            // 카드 id → Set(이름)
+};
+const TODAY = new Date(2026,2,2);   // 프로토타입 기준 '오늘' 2026-03-02 (예시 데이터와 맞춤)
+const CITIES = [
+  ['오사카','일본'],['도쿄','일본'],['후쿠오카','일본'],['삿포로','일본'],['오키나와','일본'],['교토','일본'],
+  ['다낭','베트남'],['나트랑','베트남'],['방콕','태국'],['치앙마이','태국'],['타이베이','대만'],['홍콩','홍콩'],
+  ['세부','필리핀'],['싱가포르','싱가포르'],['괌','미국'],['파리','프랑스'],['바르셀로나','스페인'],['시드니','호주'],
+];
+const POPULAR = [['도쿄','일본'],['오사카','일본'],['후쿠오카','일본'],['다낭','베트남'],['방콕','태국'],['타이베이','대만']];
+
+/* ---------- 화면 이동 ---------- */
+const screens=[...document.querySelectorAll('.screen')];
+function show(id){
+  const el=document.getElementById(id)||document.getElementById('dest');
+  screens.forEach(s=>s.classList.toggle('on',s===el));
+  document.getElementById('tag').textContent=el.dataset.tag;
+  document.querySelectorAll('#order li').forEach(li=>li.classList.toggle('cur',li.dataset.s===el.id));
+  closeSheets();
+  if(el.id==='date') renderCal();
+  if(el.id==='members') renderMembers();
+  if(el.id==='first') fillTrip();
+  if(el.id==='loading') runLoading();
+  if(el.id==='result') renderResult();
+  if(el.id==='fail') renderFail();
+}
+function go(id){ location.hash=id; }
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+document.addEventListener('click',e=>{
+  const t=e.target;
+  if(t.closest('[data-back]')){
+    if(location.hash.slice(1)==='dest'||!location.hash) location.href='1-onboarding.html#ex3'; else history.back();
+    return;
+  }
+  const g=t.closest('[data-go]'); if(g&&!g.disabled){ go(g.dataset.go); return; }
+  const c=t.closest('[data-c]'); if(c){ toast(`${c.dataset.c} — 묶음 C에서 만들 화면이에요`); return; }
+  const sh=t.closest('[data-sheet]'); if(sh){ openSheet(sh.dataset.sheet); return; }
+  if(t.id==='dim') closeSheets();
+  const rd=t.closest('[data-read]'); if(rd){ S.source=rd.dataset.read; S.owners={}; closeSheets(); go('loading'); return; }
+  if(t.closest('[data-solo]')){ S.members=['나']; S.solo=true; go('first'); return; }
+  const ai=t.closest('[data-ai]'); if(ai){ S.ai=ai.dataset.ai; document.querySelectorAll('#aiSwitch button').forEach(b=>b.classList.toggle('on',b===ai)); toast(ai.dataset.ai==='ok'?'다음 인식은 성공으로 보여요':'다음 인식은 실패로 보여요'); return; }
+  if(t.closest('.edit')){ toast('수정 화면은 프로토타입에서 생략했어요'); return; }
+});
+
+/* ---------- 4-1 목적지 ---------- */
+const destInput=document.getElementById('destInput');
+function pickDest(city){ S.dest=city; document.querySelectorAll('.dest-name').forEach(e=>e.textContent=city); go('date'); }
+document.getElementById('popChips').innerHTML=POPULAR.map(([c,n])=>`<button class="chip" data-city="${c}">${c} <small>${n}</small></button>`).join('');
+document.getElementById('popChips').addEventListener('click',e=>{ const b=e.target.closest('[data-city]'); if(b) pickDest(b.dataset.city); });
+function renderResults(){
+  const q=destInput.value.trim();
+  document.getElementById('searchBox').classList.toggle('has',!!q);
+  document.getElementById('popular').style.display=q?'none':'';
+  const ul=document.getElementById('results');
+  if(!q){ ul.innerHTML=''; return; }
+  const hit=CITIES.filter(([c,n])=>c.includes(q)||n.includes(q));
+  const pin='<span class="pin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>';
+  ul.innerHTML = hit.map(([c,n])=>`<li><button data-city="${c}">${pin}<span class="city">${c.replace(q,`<mark>${q}</mark>`)}</span><span class="country">${n}</span></button></li>`).join('')
+    + (hit.some(([c])=>c===q)?'':`<li><button data-city="${q}">${pin}<span class="city">'${q}'(으)로 정하기</span><span class="country">직접 입력</span></button></li>`);
+}
+destInput.addEventListener('input',renderResults);
+document.getElementById('clearBtn').addEventListener('click',e=>{ e.preventDefault(); destInput.value=''; renderResults(); destInput.focus(); });
+document.getElementById('results').addEventListener('click',e=>{ const b=e.target.closest('[data-city]'); if(b) pickDest(b.dataset.city); });
+
+/* ---------- 4-2 날짜 ---------- */
+let viewY=2026, viewM=2;
+const W='일월화수목금토';
+const fmt=d=>`${d.getMonth()+1}/${d.getDate()}(${W[d.getDay()]})`;
+const same=(a,b)=>a&&b&&a.getTime()===b.getTime();
+function renderCal(){
+  document.getElementById('monthLbl').textContent=`${viewY}년 ${viewM+1}월`;
+  document.getElementById('prevM').disabled = viewY===TODAY.getFullYear() && viewM<=TODAY.getMonth();
+  const first=new Date(viewY,viewM,1), n=new Date(viewY,viewM+1,0).getDate();
+  let h=''; for(let i=0;i<first.getDay();i++) h+='<span></span>';
+  for(let d=1;d<=n;d++){
+    const dt=new Date(viewY,viewM,d), past=dt<TODAY;
+    const cls=[past?'past':'', same(dt,TODAY)?'today':'', same(dt,S.start)?'start':'', same(dt,S.end)?'end':'',
+      (S.start&&S.end&&dt>=S.start&&dt<=S.end)?'in':'', dt.getDay()===0?'sun':''].join(' ');
+    h+=`<button class="${cls}" ${past?'disabled':''} data-d="${d}" aria-label="${viewM+1}월 ${d}일"><span>${d}</span></button>`;
+  }
+  document.getElementById('days').innerHTML=h;
+  const sL=document.getElementById('startLbl'), eL=document.getElementById('endLbl');
+  sL.textContent=S.start?fmt(S.start):'날짜 선택'; sL.classList.toggle('empty',!S.start);
+  eL.textContent=S.end?fmt(S.end):'날짜 선택'; eL.classList.toggle('empty',!S.end);
+  const nights=S.start&&S.end?Math.round((S.end-S.start)/864e5):null;
+  document.getElementById('nights').textContent = nights===null ? (S.start?'오는 날을 골라주세요':'') : nights===0?'당일치기':`${nights}박 ${nights+1}일`;
+  document.getElementById('dateNext').disabled=!(S.start&&S.end);
+}
+document.getElementById('days').addEventListener('click',e=>{
+  const b=e.target.closest('[data-d]'); if(!b||b.disabled) return;
+  const dt=new Date(viewY,viewM,+b.dataset.d);
+  if(!S.start||S.end||dt<S.start){ S.start=dt; S.end=null; } else { S.end=dt; }
+  renderCal();
+});
+document.getElementById('prevM').onclick=()=>{ viewM--; if(viewM<0){viewM=11;viewY--;} renderCal(); };
+document.getElementById('nextM').onclick=()=>{ viewM++; if(viewM>11){viewM=0;viewY++;} renderCal(); };
+
+/* ---------- 4-3 일행 ---------- */
+const nameInput=document.getElementById('nameInput'), addBtn=document.getElementById('addBtn');
+nameInput.addEventListener('input',()=>addBtn.disabled=!nameInput.value.trim());
+document.getElementById('addForm').addEventListener('submit',e=>{
+  e.preventDefault(); const v=nameInput.value.trim(); if(!v) return;
+  if(S.members.includes(v)){ toast(`'${v}'은(는) 이미 있어요`); return; }
+  S.members.push(v); S.solo=false; nameInput.value=''; addBtn.disabled=true; renderMembers(); nameInput.focus();
+});
+function renderMembers(){
+  document.getElementById('memberChips').innerHTML=S.members.map((m,i)=> i===0
+    ? `<span class="member me">나</span>`
+    : `<span class="member">${m}<button data-rm="${i}" aria-label="${m} 빼기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span>`).join('');
+  document.getElementById('memberCount').textContent = S.members.length===1 ? '지금은 나 혼자예요' : `나 포함 ${S.members.length}명`;
+}
+document.getElementById('memberChips').addEventListener('click',e=>{ const b=e.target.closest('[data-rm]'); if(b){ S.members.splice(+b.dataset.rm,1); renderMembers(); } });
+
+/* ---------- 5 첫 정보 담기 ---------- */
+function tripTitle(){
+  const d=S.dest||'오사카';
+  if(S.start&&S.end){ const n=Math.round((S.end-S.start)/864e5); return n===0?`${d} 당일치기`:`${d} ${n}박 ${n+1}일`; }
+  return `${d} 여행`;
+}
+function fillTrip(){
+  document.querySelectorAll('.trip-title').forEach(e=>e.textContent=tripTitle());
+  document.querySelectorAll('.member-sum').forEach(e=>e.textContent=S.members.length===1?'혼자':`${S.members.length}명`);
+}
+function openSheet(id){ document.getElementById('dim').classList.add('on'); document.getElementById(id).classList.add('on'); }
+function closeSheets(){ document.querySelectorAll('.sheet,.dim').forEach(x=>x.classList.remove('on')); }
+
+/* ---------- 6 AI 인식 중 ---------- */
+let loadT=[];
+function runLoading(){
+  loadT.forEach(clearTimeout); loadT=[];
+  if(!S.source){ go('first'); return; }
+  const lis=[...document.querySelectorAll('#loadSteps li')];
+  const msgs=['글자를 읽고 있어요','날짜와 시간을 찾고 있어요','일정 · 숙소 · 서류로 나누고 있어요'];
+  lis.forEach(l=>l.className='');
+  const step=i=>{ lis.forEach((l,k)=>l.className=k<i?'done':k===i?'now':''); document.getElementById('loadMsg').textContent=msgs[i]||msgs[2]; };
+  step(0);
+  loadT.push(setTimeout(()=>step(1),700), setTimeout(()=>step(2),1400),
+    setTimeout(()=>{ location.replace('#'+(S.ai==='ok'?'result':'fail')); },2200));
+}
+
+/* ---------- 7-1 결과 ---------- */
+function ownerSet(id, def){ if(!S.owners[id]) S.owners[id]=new Set(def); return S.owners[id]; }
+function ownersHTML(id){
+  const set=S.owners[id], all=S.members.every(m=>set.has(m));
+  const chips = S.members.length>1 ? [`<button class="own all ${all?'on':''}" data-own="${id}" data-who="*">모두</button>`] : [];
+  S.members.forEach(m=>chips.push(`<button class="own ${(!all||S.members.length===1)&&set.has(m)?'on':''}" data-own="${id}" data-who="${m}">${m}</button>`));
+  return chips.join('');
+}
+function renderResult(){
+  if(!S.source){ go('first'); return; }
+  const d=S.dest||'오사카';
+  const src=S.source==='paste'
+    ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 10h6M9 14h6"/></svg><span>붙여넣은 글 · <b>호텔 예약 확인 메일</b></span>`
+    : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="9" cy="11" r="2"/></svg><span>캡처 1장 · <b>유니버설 스튜디오 입장권</b></span>`;
+  document.getElementById('srcLine').innerHTML=src;
+  const many=S.members.length>1;
+  let cards='';
+  if(S.source==='paste'){
+    ownerSet('hotelDoc',['나']);
+    cards=`
+      <div class="rcard"><div class="rc-top"><span class="type stay">항공·숙소</span><button class="edit">수정</button></div>
+        <h3>호텔 난바 그랜드 (예시)</h3><div class="meta">패밀리룸 1실 · 3박 · 예약번호 HN-20260315-0412</div>
+        <div class="inout"><div><small>체크인</small><b>3/15(일) 15:00</b></div><div><small>체크아웃</small><b>3/18(수) 11:00</b></div></div>
+      </div>
+      <div class="rcard"><div class="rc-top"><span class="type doc">서류</span><button class="edit">수정</button></div>
+        <h3>호텔 예약 확인서</h3><div class="meta">문서 탭에 원본과 함께 저장돼요</div>
+        ${many?`<div class="owner-q">누구 서류인가요? <span>여러 명 고를 수 있어요</span></div><div class="owners" id="own-hotelDoc">${ownersHTML('hotelDoc')}</div>`:''}
+      </div>`;
+  }else{
+    ownerSet('usjDoc', many?S.members:['나']);
+    cards=`
+      <div class="rcard"><div class="rc-top"><span class="type plan">장소·일정</span><button class="edit">수정</button></div>
+        <h3>유니버설 스튜디오 재팬</h3><div class="meta">${S.start?'2일차 · ':''}3/16(월) · 시간은 캡처에 없어요</div>
+      </div>
+      <div class="rcard"><div class="rc-top"><span class="type doc">서류</span><button class="edit">수정</button></div>
+        <h3>유니버설 스튜디오 입장권</h3><div class="meta">1일권 · 4매</div>
+        ${many?`<div class="owner-q">누구 서류인가요? <span>여러 명 고를 수 있어요</span></div><div class="owners" id="own-usjDoc">${ownersHTML('usjDoc')}</div>
+        <p class="own-note">4매라서 '모두'로 골라뒀어요</p>`:''}
+      </div>`;
+  }
+  document.getElementById('rcards').innerHTML=cards;
+}
+document.getElementById('rcards').addEventListener('click',e=>{
+  const b=e.target.closest('[data-own]'); if(!b) return;
+  const id=b.dataset.own, set=S.owners[id], who=b.dataset.who;
+  const all=S.members.every(m=>set.has(m));
+  if(who==='*'){ if(all){ set.clear(); set.add('나'); } else S.members.forEach(m=>set.add(m)); }
+  else if(all){ set.clear(); set.add(who); }              // '모두' 상태에서 이름을 누르면 그 사람만
+  else if(set.has(who)){ if(set.size>1) set.delete(who); else toast('주인은 한 명 이상 골라주세요'); }
+  else set.add(who);
+  document.getElementById('own-'+id).innerHTML=ownersHTML(id);
+  const note=document.querySelector('.own-note'); if(note && id==='usjDoc') note.style.visibility='hidden';
+});
+
+/* ---------- 7-2 실패 ---------- */
+function renderFail(){
+  if(!S.source){ go('first'); return; }
+  document.getElementById('kept').innerHTML = S.source==='paste'
+    ? `<small><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>원본을 남겨뒀어요 · 붙여넣은 글</small><p>${document.getElementById('pasteText').value.replace(/\n/g,'<br>')}</p>`
+    : `<small><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>원본을 남겨뒀어요 · 캡처 1장</small><div class="kept-img">유니버설 스튜디오 입장권 캡처</div>`;
+}
+
+/* ---------- 토스트 ---------- */
+let tt;
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),2400); }
+
+show(location.hash.slice(1)||'dest');
+</script>
+</body>
+</html>

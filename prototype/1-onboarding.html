@@ -341,7 +341,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--primary);outline-of
     <h3>갈림길</h3>
     <ul>
       <li>모든 온보딩 · 예시 화면의 <b>건너뛰기</b> → 여행 만들기</li>
-      <li>여행 만들기는 다음 묶음(B)에서 만들어요. 지금은 안내만 떠요.</li>
       <li>브라우저 뒤로 가기로 이전 화면에 돌아갈 수 있어요.</li>
     </ul>
   </aside>
@@ -361,7 +360,7 @@ function show(id){
   if(el.id==='splash') window._splashT = setTimeout(()=>go('ob1'), 1500);
 }
 function go(id){
-  if(id==='create'){ toast('여행 만들기 → 묶음 B에서 만들 화면이에요'); return; }
+  if(id==='create'){ location.href='1-create-trip.html#dest'; return; }
   location.hash = id;
 }
 window.addEventListener('hashchange', ()=>show(location.hash.slice(1)));
