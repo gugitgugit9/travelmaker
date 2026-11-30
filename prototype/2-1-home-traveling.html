@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>홈 · 여행 중</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 시각 기준: docs/design/nol.md (모바일 값만) + CLAUDE.md 디자인 규칙 */
+:root{
+  --primary:#4154FF; --primary-press:#2432AD; --primary-weak:#F5F6FF; --primary-weak1:#DFE2FF; --primary-weak2:#B2BAFF;
+  --n-main:#1B1C1F; --n-strong1:#6E6F73; --n-medium:#8B8D92; --n-weak4:#B6B7BB; --n-weak3:#DADBDF;
+  --n-weak2:#E9EAEF; --n-weak1:#F2F3F7; --n-weak:#F7F8FB; --white:#FFFFFF;
+  --scrim:rgba(0,0,0,.5); --line5:rgba(0,0,0,.05);
+  --shadow-2:0 0 8px rgba(0,0,0,.1);
+  --ease:cubic-bezier(.33,1,.68,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  color:var(--n-main);background:#E9EAEF;-webkit-font-smoothing:antialiased;letter-spacing:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+
+/* ---------- 프로토타입 바깥 틀 ---------- */
+.stage{min-height:100%;display:flex;gap:32px;justify-content:center;align-items:flex-start;padding:32px 16px}
+.frame-wrap{display:flex;flex-direction:column;gap:12px;align-items:center}
+.screen-tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--n-strong1)}
+.screen-tag b{background:var(--n-main);color:var(--white);border-radius:9999px;padding:4px 10px;font-size:12px}
+.frame{position:relative;width:390px;height:844px;background:var(--white);border-radius:44px;overflow:hidden;
+  box-shadow:0 0 0 10px #1B1C1F, 0 20px 60px rgba(0,0,0,.25)}
+.notes{width:320px;background:var(--white);border-radius:16px;padding:20px;font-size:13px;line-height:20px;color:var(--n-strong1)}
+.notes h2{font-size:16px;line-height:24px;color:var(--n-main);margin-bottom:8px}
+.notes h3{font-size:13px;color:var(--n-main);margin:16px 0 4px}
+.notes ul{padding-left:18px}
+.notes li{margin-bottom:4px}
+.notes .need{display:inline-block;font-size:11px;font-weight:700;color:var(--primary);background:var(--primary-weak);border:1px solid var(--primary-weak2);border-radius:9999px;padding:1px 6px;margin-right:4px}
+@media (max-width:760px){
+  .notes{display:none}
+}
+@media (max-width:520px){
+  body{background:var(--white)}
+  .stage{padding:0}
+  .frame-wrap{width:100%;gap:0}
+  .screen-tag{display:none}
+  .frame{width:100%;height:100dvh;border-radius:0;box-shadow:none}
+}
+
+/* ---------- 앱 화면 ---------- */
+.statusbar{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-size:15px;font-weight:600}
+.statusbar .dots{display:flex;gap:4px;align-items:center}
+.statusbar .dots i{display:block;width:16px;height:10px;border:1.5px solid var(--n-main);border-radius:3px}
+@media (max-width:520px){.statusbar{display:none}}
+
+.app{position:absolute;inset:44px 0 0 0;overflow-y:auto;padding-bottom:120px;scrollbar-width:none}
+@media (max-width:520px){.app{inset:0}}
+.app::-webkit-scrollbar{display:none}
+
+.head{padding:16px 20px 4px}
+.head .day{font-size:14px;line-height:17px;font-weight:600;color:var(--primary)}
+.head h1{font-size:24px;line-height:29px;font-weight:700;margin-top:6px}
+
+section{padding:16px 20px 0}
+.sec-title{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.sec-title h2{font-size:18px;line-height:22px;font-weight:700}
+.sec-title .more{min-height:44px;padding:0 4px;font-size:14px;color:var(--n-strong1)}
+
+/* 지금 카드 */
+.now{border:1px solid var(--n-weak3);border-radius:20px;padding:20px;margin-top:12px}
+.now-top{display:flex;align-items:center;gap:8px}
+.chip-now{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:9999px;background:var(--primary);color:var(--white);font-size:12px;font-weight:700}
+.chip-now::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--white);animation:pulse 1.6s var(--ease) infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.chip-now::before{animation:none}}
+.now-time{font-size:16px;font-weight:600;color:var(--n-strong1)}
+.now h3{font-size:24px;line-height:29px;font-weight:700;margin-top:12px;word-break:keep-all}
+.now .memo{margin-top:8px;font-size:14px;line-height:21px;color:var(--n-strong1);word-break:keep-all}
+.btn-primary{width:100%;height:52px;border-radius:16px;background:var(--primary);color:var(--white);font-size:16px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;transition:background-color .15s}
+.btn-primary:active{background:var(--primary-press)}
+.now-actions{display:flex;gap:8px;margin-top:8px}
+.btn-sub{flex:1;height:44px;border-radius:12px;background:var(--n-weak);border:1px solid var(--n-weak2);font-size:14px;font-weight:600;color:var(--n-main);
+  display:flex;align-items:center;justify-content:center;gap:6px}
+.btn-sub:active{background:var(--n-weak1)}
+.now-empty{padding:8px 0 4px;font-size:16px;line-height:24px;color:var(--n-strong1)}
+
+/* 다음 카드 */
+.next{width:100%;text-align:left;display:flex;align-items:center;gap:12px;background:var(--n-weak);border-radius:16px;padding:14px 16px;margin-top:8px;min-height:56px}
+.next .lbl{font-size:12px;font-weight:700;color:var(--n-strong1);flex:none}
+.next .t{font-size:14px;font-weight:600;color:var(--n-strong1);flex:none}
+.next .p{font-size:15px;font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 내 서류 */
+.docs-cap{font-size:12px;color:var(--n-strong1);margin-top:-4px;display:flex;align-items:center;gap:4px}
+.docs{display:flex;gap:12px;overflow-x:auto;margin:12px -20px 0;padding:0 20px 4px;scroll-snap-type:x mandatory;scroll-padding-left:20px;scrollbar-width:none}
+.docs::-webkit-scrollbar{display:none}
+.doc{flex:none;width:128px;text-align:left;display:flex;flex-direction:column;justify-content:flex-start;align-self:flex-start;scroll-snap-align:start}
+.doc .thumb{height:128px;border-radius:16px;background:var(--n-weak);border:1px solid var(--n-weak2);display:flex;align-items:center;justify-content:center;position:relative}
+.doc .owner{position:absolute;left:8px;top:8px;height:22px;padding:0 8px;border-radius:9999px;background:var(--white);border:1px solid var(--n-weak2);font-size:11px;font-weight:700;display:flex;align-items:center}
+.doc .name{font-size:14px;line-height:19px;font-weight:600;margin-top:8px;word-break:keep-all}
+.doc .sub{font-size:12px;color:var(--n-strong1);margin-top:2px}
+
+/* 오늘 일정 */
+.timeline{list-style:none;margin-top:4px}
+.row{display:flex;align-items:stretch;gap:12px;position:relative;background:var(--white);touch-action:pan-y}
+.row .rail{width:28px;flex:none;display:flex;flex-direction:column;align-items:center}
+.row .num{width:24px;height:24px;border-radius:50%;margin-top:14px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  background:var(--white);border:1.5px solid var(--n-weak3);color:var(--n-strong1)}
+.row .line{flex:1;width:2px;background:var(--n-weak2);margin-top:2px}
+.row:last-child .line{visibility:hidden}
+.row .body{flex:1;min-width:0;padding:12px 0;border-bottom:1px solid var(--n-weak1)}
+.row:last-child .body{border-bottom:0}
+.row .time{font-size:13px;font-weight:600;color:var(--n-strong1)}
+.row .place{font-size:16px;line-height:22px;font-weight:600;margin-top:2px;word-break:keep-all}
+.row .tag{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:6px;font-size:11px;font-weight:700;margin-left:6px;vertical-align:2px}
+.row .tag.doc-tag{background:var(--n-weak1);color:var(--n-strong1)}
+.row .tag.now-tag{background:var(--primary);color:var(--white)}
+.row .tag.skip-tag{background:var(--n-weak1);color:var(--n-medium)}
+.row .handle{width:44px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--n-weak4);cursor:grab;touch-action:none}
+.row .handle:active{cursor:grabbing}
+.row.is-now .num{background:var(--primary);border-color:var(--primary);color:var(--white)}
+.row.is-done .num{background:var(--n-weak1);border-color:var(--n-weak1);color:var(--n-weak4)}
+.row.is-done .place,.row.is-done .time{color:var(--n-weak4)}
+.row.is-skip .place{color:var(--n-medium);text-decoration:line-through}
+.row.is-skip .num{border-style:dashed;color:var(--n-medium)}
+.row.dragging{z-index:5;box-shadow:0 4px 16px rgba(0,0,0,.12);border-radius:12px}
+.reorder-hint{font-size:12px;color:var(--n-strong1);margin-top:-4px}
+
+/* 하단 내비 */
+.nav{position:absolute;left:0;right:0;bottom:0;background:var(--white);border-top:1px solid var(--line5);box-shadow:var(--shadow-2);
+  display:flex;justify-content:space-around;align-items:flex-start;padding:6px 8px calc(22px + env(safe-area-inset-bottom));z-index:10}
+.nav button{min-width:64px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;color:var(--n-strong1)}
+.nav button.on{color:var(--n-main);font-weight:700}
+.nav svg{width:24px;height:24px}
+.nav .add .plus{width:48px;height:48px;border-radius:16px;background:var(--primary);color:var(--white);display:flex;align-items:center;justify-content:center;margin-top:-14px;box-shadow:0 4px 12px rgba(65,84,255,.3)}
+.nav .add .plus svg{width:26px;height:26px}
+.nav .add span{color:var(--n-main);font-weight:600}
+
+/* 스낵바 · 토스트 */
+.snack{position:absolute;left:12px;right:12px;bottom:96px;background:var(--n-main);color:var(--white);border-radius:16px;padding:14px 8px 10px 16px;z-index:20;
+  transform:translateY(16px);opacity:0;pointer-events:none;transition:transform .25s var(--ease),opacity .2s}
+.snack.show{transform:none;opacity:1;pointer-events:auto}
+.snack .msg-row{display:flex;align-items:center;gap:8px}
+.snack .msg{flex:1;white-space:pre-line;font-size:14px;line-height:20px;word-break:keep-all}
+.snack .undo{min-height:44px;padding:0 12px;font-size:14px;font-weight:700;color:var(--primary-weak2)}
+.snack .kakao{margin-top:6px;height:44px;width:calc(100% - 8px);border-radius:12px;background:rgba(255,255,255,.12);font-size:14px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;gap:6px}
+.snack .kakao small{font-size:12px;font-weight:400;color:var(--n-weak4)}
+.toast{position:absolute;left:50%;top:60px;transform:translate(-50%,-8px);background:rgba(27,28,31,.92);color:var(--white);font-size:13px;line-height:19px;
+  padding:10px 14px;border-radius:12px;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s var(--ease);width:max-content;max-width:calc(100% - 40px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="frame-wrap">
+    <div class="screen-tag"><b>2-1 홈 · 여행 중</b> 현장 모드 · 담당자(A) 앱</div>
+    <div class="frame">
+      <div class="statusbar"><span id="clock">8:52</span><span class="dots"><i></i></span></div>
+
+      <main class="app" id="app">
+        <header class="head">
+          <p class="day">여행 중 · 2일차 · 3/16(월)</p>
+          <h1>오사카 3박 4일</h1>
+        </header>
+
+        <!-- 지금 · 다음 -->
+        <section aria-label="지금 일정">
+          <div class="now" id="nowCard"></div>
+          <button class="next" id="nextCard" type="button"></button>
+        </section>
+
+        <!-- 내 서류 -->
+        <section aria-label="내 서류">
+          <div class="sec-title">
+            <h2>내 서류</h2>
+            <button class="more" type="button" data-todo="여행 상세 · 문서 탭 (2-2)">전체 보기</button>
+          </div>
+          <p class="docs-cap">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+            인터넷이 안 돼도 열려요
+          </p>
+          <div class="docs" id="docs"></div>
+        </section>
+
+        <!-- 오늘 일정 -->
+        <section aria-label="오늘 일정">
+          <div class="sec-title">
+            <h2>오늘 일정</h2>
+            <button class="more" type="button" data-todo="여행 상세 · 일정 탭 (2-2)">전체 일정</button>
+          </div>
+          <p class="reorder-hint">오른쪽 ≡ 을 끌어서 순서를 바꿀 수 있어요</p>
+          <ol class="timeline" id="timeline"></ol>
+        </section>
+      </main>
+
+      <!-- 변경 직후 스낵바 -->
+      <div class="snack" id="snack" role="status" aria-live="polite">
+        <div class="msg-row">
+          <p class="msg" id="snackMsg"></p>
+          <button class="undo" id="undoBtn" type="button">되돌리기</button>
+        </div>
+        <button class="kakao" id="kakaoBtn" type="button">
+          카톡으로 일행에게 알리기 <small>선택</small>
+        </button>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+      <!-- 하단 내비: 홈 · 내 여행 · 담기(+) · 마이 -->
+      <nav class="nav" aria-label="하단 메뉴">
+        <button class="on" type="button" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 10.2V21h6.5v-6h5v6H21V10.2z"/></svg>홈
+        </button>
+        <button type="button" data-todo="내 여행 (2-2)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="6" width="16" height="14" rx="3"/><path d="M9 6V4h6v2M4 11h16"/></svg>내 여행
+        </button>
+        <button class="add" type="button" data-todo="담기 (+) (2-3)">
+          <span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span>담기</span>
+        </button>
+        <button type="button" data-todo="마이 (2-4)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg>마이
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <aside class="notes">
+    <h2>프로토타입 메모</h2>
+    <p>플로우 <b>2-1 홈 → 여행 중</b> 분기. 배치는 <code>ota-planner-ui.md</code> 6-3을 따랐어요.</p>
+
+    <h3>눌러볼 수 있는 것</h3>
+    <ul>
+      <li><b>건너뛰기</b>: 지금 일정을 건너뛰고 다음 일정이 "지금"이 돼요</li>
+      <li><b>미루기</b>: 지금 일정을 다음 일정 뒤로 한 칸 옮겨요</li>
+      <li><b>순서 바꾸기</b>: 오늘 일정에서 ≡ 을 끌어서 옮겨요</li>
+      <li>변경 직후 스낵바: <b>되돌리기</b> + <b>카톡으로 알리기(선택)</b></li>
+    </ul>
+
+    <h3>아직 안 만든 화면 (누르면 안내만 떠요)</h3>
+    <ul>
+      <li>서류 뷰어 (6-5), 여행 상세 문서·일정 탭 (2-2)</li>
+      <li>담기 (2-3), 내 여행, 마이, 카톡 공유</li>
+    </ul>
+
+    <h3>확인 필요</h3>
+    <ul>
+      <li><span class="need">확인 필요</span><b>미루기</b>가 얼마나 미루는 건지 문서에 없어요. 임시로 "다음 일정 뒤로 한 칸"으로 만들었어요. (30분 단위로 미루기 / 시간 직접 고르기 등 다른 방식도 가능)</li>
+      <li><span class="need">확인 필요</span>순서를 바꿀 때 <b>시각이 자리에 남는지, 일정을 따라가는지</b> 문서에 없어요. 임시로 시각은 자리에 남게 했어요.</li>
+      <li><span class="need">확인 필요</span>건너뛴 일정을 목록에서 <b>지울지, 줄 그어 남길지</b>. 임시로 줄 그어 남겼어요.</li>
+      <li><span class="need">확인 필요</span>6-2는 담기(+)를 "가운데 강조 버튼"이라 했지만 메뉴가 4개라 정가운데가 없어요. 문서 순서(홈 · 내 여행 · 담기 · 마이)대로 두고 강조만 했어요.</li>
+      <li>홈 화면의 "내 서류"에 <b>일행(엄마·아빠·민지) 서류도 함께</b> 보여줄지 정해지지 않았어요. 지금은 "나"의 서류만 보이고, 전체는 문서 탭에서 봐요.</li>
+    </ul>
+  </aside>
+</div>
+
+<script>
+/* ---------- 예시 데이터 (CLAUDE.md: 오사카 3박 4일 · 나/엄마/아빠/민지) ---------- */
+const DOCS = [
+  {id:'vjw',  name:'비짓재팬 QR',            sub:'입국 심사용',          icon:'qr'},
+  {id:'usj',  name:'유니버설 스튜디오 입장권', sub:'3/16 · 1일권',         icon:'ticket'},
+  {id:'air',  name:'항공권',                 sub:'귀국편 3/18 · 간사이 → 인천', icon:'plane'},
+  {id:'hotel',name:'호텔 예약 확인서',         sub:'난바 · 3/15–3/18',     icon:'hotel'},
+];
+
+// 자리(시각)는 고정, 일정이 자리를 옮겨 다님 → 메모 "확인 필요" 참고
+const SLOTS = ['08:20','09:00','17:30','19:30','21:30'];
+let state = {
+  items:[
+    {id:'a', place:'호텔 출발 · 난바역',             memo:'',                                       status:'done'},
+    {id:'b', place:'유니버설 스튜디오 재팬',         memo:'입장 게이트 앞에서 모이기. 입장권은 사람별로 따로 보여줘야 해요.', status:'todo', doc:'usj'},
+    {id:'c', place:'도톤보리 저녁',                 memo:'구리코 간판 앞에서 사진 찍기',              status:'todo'},
+    {id:'d', place:'우메다 스카이 빌딩 전망대',      memo:'',                                       status:'todo'},
+    {id:'e', place:'호텔 복귀',                     memo:'',                                       status:'todo', doc:'hotel'},
+  ]
+};
+let undoState = null;
+
+const ICONS = {
+  qr:`<svg width="56" height="56" viewBox="0 0 28 28"><g fill="#1B1C1F">
+      <path d="M2 2h8v8H2zM4 4v4h4V4zM18 2h8v8h-8zm2 2v4h4V4zM2 18h8v8H2zm2 2v4h4v-4z"/>
+      <rect x="5" y="5" width="2" height="2"/><rect x="21" y="5" width="2" height="2"/><rect x="5" y="21" width="2" height="2"/>
+      <rect x="12" y="2" width="2" height="2"/><rect x="14" y="6" width="2" height="2"/><rect x="12" y="10" width="4" height="2"/>
+      <rect x="18" y="12" width="2" height="2"/><rect x="22" y="12" width="4" height="2"/><rect x="12" y="14" width="2" height="4"/>
+      <rect x="16" y="16" width="4" height="2"/><rect x="2" y="12" width="4" height="2"/><rect x="8" y="14" width="2" height="2"/>
+      <rect x="12" y="20" width="2" height="2"/><rect x="16" y="20" width="2" height="6"/><rect x="20" y="18" width="2" height="2"/>
+      <rect x="22" y="22" width="4" height="2"/><rect x="20" y="24" width="2" height="2"/><rect x="12" y="24" width="2" height="2"/></g></svg>`,
+  ticket:`<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#4154FF" stroke-width="1.6"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>`,
+  plane:`<svg width="52" height="52" viewBox="0 0 24 24" fill="#6E6F73"><path d="M21 15.5v-1.8l-8-4.9V3.5a1.5 1.5 0 0 0-3 0v5.3l-8 4.9v1.8l8-2.4v5.3l-2 1.5V21l3.5-1 3.5 1v-1.1l-2-1.5v-5.3z"/></svg>`,
+  hotel:`<svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#6E6F73" stroke-width="1.6"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/></svg>`,
+};
+const docById = id => DOCS.find(d=>d.id===id);
+
+/* ---------- 그리기 ---------- */
+function nowIndex(){ return state.items.findIndex(i=>i.status==='todo'); }
+function nextIndex(from){ return state.items.findIndex((i,k)=>k>from && i.status==='todo'); }
+
+function render(){
+  const n = nowIndex(), nx = n<0 ? -1 : nextIndex(n);
+  const nowEl = document.getElementById('nowCard');
+  if(n<0){
+    nowEl.innerHTML = `<div class="now-empty">오늘 일정을 모두 마쳤어요.<br>내일 일정은 '전체 일정'에서 볼 수 있어요.</div>`;
+  }else{
+    const it = state.items[n], d = it.doc && docById(it.doc);
+    nowEl.innerHTML = `
+      <div class="now-top"><span class="chip-now">지금</span><span class="now-time">${SLOTS[n]}</span></div>
+      <h3>${it.place}</h3>
+      ${it.memo ? `<p class="memo">${it.memo}</p>` : ''}
+      ${d ? `<button class="btn-primary" type="button" data-todo="서류 뷰어 (6-5) · 나 · ${d.name}">
+               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6"/></svg>
+               서류 열기 · ${d.name}</button>` : ''}
+      <div class="now-actions">
+        <button class="btn-sub" type="button" id="skipBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 5 9 7-9 7zM18 5v14"/></svg>건너뛰기</button>
+        <button class="btn-sub" type="button" id="delayBtn" ${nx<0?'disabled style="opacity:.4"':''}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>미루기</button>
+      </div>`;
+  }
+
+  const nextEl = document.getElementById('nextCard');
+  if(nx<0){ nextEl.style.display='none'; }
+  else{
+    nextEl.style.display='';
+    nextEl.innerHTML = `<span class="lbl">다음</span><span class="t">${SLOTS[nx]}</span><span class="p">${state.items[nx].place}</span>`;
+    nextEl.dataset.todo = '여행 상세 · 일정 항목 상세 (2-2)';
+  }
+
+  document.getElementById('timeline').innerHTML = state.items.map((it,k)=>{
+    const cls = k===n ? 'is-now' : it.status==='done' ? 'is-done' : it.status==='skipped' ? 'is-skip' : '';
+    const tag = k===n ? '<span class="tag now-tag">지금</span>'
+              : it.status==='skipped' ? '<span class="tag skip-tag">건너뜀</span>'
+              : it.doc ? '<span class="tag doc-tag">서류</span>' : '';
+    const movable = it.status!=='done';
+    return `<li class="row ${cls}" data-id="${it.id}">
+      <div class="rail"><span class="num">${k+1}</span><span class="line"></span></div>
+      <div class="body"><div class="time">${SLOTS[k]}</div><div class="place">${it.place}${tag}</div></div>
+      ${movable ? `<span class="handle" aria-label="${it.place} 순서 옮기기" role="button" tabindex="0">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 8h14M5 12h14M5 16h14"/></svg></span>`
+        : '<span class="handle" style="visibility:hidden"></span>'}
+    </li>`;
+  }).join('');
+
+  bindNow();
+}
+
+function renderDocs(){
+  document.getElementById('docs').innerHTML = DOCS.map(d=>`
+    <button class="doc" type="button" data-todo="서류 뷰어 (6-5) · 나 · ${d.name}">
+      <div class="thumb"><span class="owner">나</span>${ICONS[d.icon]}</div>
+      <div class="name">${d.name}</div><div class="sub">${d.sub}</div>
+    </button>`).join('');
+}
+
+/* ---------- 일정 변경 ---------- */
+const snapshot = () => JSON.parse(JSON.stringify(state));
+function change(fn, msg){
+  undoState = snapshot();
+  fn();
+  render();
+  showSnack(msg);
+}
+function bindNow(){
+  const skip = document.getElementById('skipBtn'), delay = document.getElementById('delayBtn');
+  if(skip) skip.onclick = ()=>{
+    const n = nowIndex(), it = state.items[n];
+    change(()=>{ it.status='skipped'; }, `건너뛰었어요 · ${it.place}`);
+  };
+  if(delay) delay.onclick = ()=>{
+    const n = nowIndex(), nx = nextIndex(n);
+    if(nx<0) return;
+    const it = state.items[n];
+    change(()=>{ state.items.splice(n,1); state.items.splice(nx,0,it); }, `다음 일정 뒤로 미뤘어요 · ${it.place}`);
+  };
+}
+
+let snackTimer;
+function showSnack(msg){
+  document.getElementById('snackMsg').textContent = msg + '\n일행 화면에도 바로 바뀌어요';
+  const s = document.getElementById('snack');
+  s.classList.add('show');
+  clearTimeout(snackTimer);
+  snackTimer = setTimeout(()=>s.classList.remove('show'), 7000);
+}
+document.getElementById('undoBtn').onclick = ()=>{
+  if(undoState){ state = undoState; undoState = null; render(); }
+  document.getElementById('snack').classList.remove('show');
+  toast('되돌렸어요');
+};
+document.getElementById('kakaoBtn').onclick = ()=>{
+  document.getElementById('snack').classList.remove('show');
+  toast('카톡 공유 창으로 넘어가요 (프로토타입에서는 생략)');
+};
+
+/* ---------- 끌어서 순서 바꾸기 ---------- */
+(function dragReorder(){
+  const list = document.getElementById('timeline');
+  let drag = null;
+  list.addEventListener('pointerdown', e=>{
+    const h = e.target.closest('.handle'); if(!h || h.style.visibility==='hidden') return;
+    const row = h.closest('.row');
+    e.preventDefault();
+    h.setPointerCapture(e.pointerId);
+    drag = {row, id:row.dataset.id, startY:e.clientY, before:snapshot()};
+    row.classList.add('dragging');
+  });
+  list.addEventListener('pointermove', e=>{
+    if(!drag) return;
+    drag.row.style.transform = `translateY(${e.clientY - drag.startY}px)`;
+    const rows = [...list.children].filter(r=>r!==drag.row);
+    // 끝난 일정(맨 위) 위로는 못 올라감
+    const firstMovable = state.items.findIndex(i=>i.status!=='done');
+    let target = rows.length;
+    for(let k=0;k<rows.length;k++){
+      const r = rows[k].getBoundingClientRect();
+      if(e.clientY < r.top + r.height/2){ target = k; break; }
+    }
+    drag.target = Math.max(target, firstMovable);
+  });
+  const end = ()=>{
+    if(!drag) return;
+    const from = state.items.findIndex(i=>i.id===drag.id);
+    const to = drag.target ?? from;
+    const it = state.items[from];
+    drag.row.classList.remove('dragging'); drag.row.style.transform='';
+    if(to!==from){
+      undoState = drag.before;
+      state.items.splice(from,1); state.items.splice(to,0,it);
+      render();
+      showSnack(`순서를 옮겼어요 · ${it.place}`);
+    }
+    drag = null;
+  };
+  list.addEventListener('pointerup', end);
+  list.addEventListener('pointercancel', end);
+  // 키보드: 위/아래 화살표로 옮기기
+  list.addEventListener('keydown', e=>{
+    const h = e.target.closest('.handle'); if(!h) return;
+    if(e.key!=='ArrowUp' && e.key!=='ArrowDown') return;
+    e.preventDefault();
+    const from = state.items.findIndex(i=>i.id===h.closest('.row').dataset.id);
+    const to = from + (e.key==='ArrowUp'?-1:1);
+    if(to<0 || to>=state.items.length || state.items[to].status==='done') return;
+    const it = state.items[from];
+    change(()=>{ state.items.splice(from,1); state.items.splice(to,0,it); }, `순서를 옮겼어요 · ${it.place}`);
+    list.querySelector(`[data-id="${it.id}"] .handle`)?.focus();
+  });
+})();
+
+/* ---------- 아직 안 만든 화면 ---------- */
+let toastTimer;
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+document.addEventListener('click', e=>{
+  const el = e.target.closest('[data-todo]');
+  if(el) toast(`아직 만들지 않은 화면이에요 → ${el.dataset.todo}`);
+});
+
+renderDocs();
+render();
+</script>
+</body>
+</html>
