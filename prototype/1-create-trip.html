@@ -129,7 +129,7 @@ button:disabled{cursor:default}
 .days button.start span,.days button.end span{background:var(--primary);color:var(--white);font-weight:700}
 .days .sun{color:var(--n-strong1)}
 
-/* ---------- 3/3 어떻게 시작할까요? ---------- */
+/* ---------- 담기 선택지 (가운데 + 시트) ---------- */
 .trip-pill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:9999px;background:var(--n-weak);border:1px solid var(--n-weak2);font-size:13px;font-weight:600;color:var(--n-strong1);margin-bottom:16px}
 .trip-pill b{color:var(--n-main)}
 .ways{margin-top:24px;display:flex;flex-direction:column;gap:12px}
@@ -178,45 +178,10 @@ button:disabled{cursor:default}
 .load-steps li.done::before{background:var(--primary);border-color:var(--primary)}
 .load-steps li.now{color:var(--n-main);font-weight:600}
 
-/* ---------- 붙여넣기 · 사진 고르기 · 직접 일정 적기 (페이지) ---------- */
+/* ---------- 붙여넣기 · 사진 고르기 (페이지) ---------- */
 .paste-box.big{width:100%;display:block;min-height:280px;margin-top:20px;background:var(--white);color:var(--n-main);font-size:14px}
 .paste-box.big:focus{border:2px solid var(--primary);padding:13px}
 .gallery .ph{cursor:pointer}
-#write{padding-bottom:0}
-.wr-days{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 20px 10px;flex:none;border-bottom:1px solid var(--n-weak2)}
-.wr-days::-webkit-scrollbar{display:none}
-.wr-days button{flex:none;min-height:40px;padding:0 12px;border-radius:9999px;background:var(--n-weak);font-size:13px;font-weight:600;color:var(--n-strong1)}
-.wr-days button.on{background:var(--n-main);color:var(--white)}
-.wr-days button i{font-style:normal;margin-left:4px;font-size:11px;opacity:.8}
-.wr-body{padding-top:12px}
-.wr-orig{border:1px dashed var(--n-weak3);border-radius:14px;padding:0 14px;margin-bottom:12px;font-size:13px;color:var(--n-strong1)}
-.wr-orig summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
-.wr-orig div{padding-bottom:12px;line-height:19px}
-.wr-list{list-style:none;display:flex;flex-direction:column;gap:8px}
-.wr-list button{width:100%;text-align:left;display:flex;gap:12px;align-items:center;border:1px solid var(--n-weak3);border-radius:14px;padding:12px 14px;min-height:56px}
-.wr-list button.nw{border-color:var(--primary-weak2);background:var(--primary-weak);animation:wrIn .3s var(--ease)}
-@keyframes wrIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.wr-list button.nw{animation:none}}
-.wr-list .t{flex:none;width:112px;white-space:nowrap;font-size:13px;font-weight:700;color:var(--n-strong1)}
-.wr-list .p{flex:1;font-size:15px;font-weight:600;word-break:keep-all}
-.wr-list .m{flex:none;color:var(--n-weak4)}
-.wr-empty{padding:28px 8px;text-align:center;font-size:14px;line-height:21px;color:var(--n-strong1)}
-.wr-input{flex:none;border-top:1px solid var(--n-weak2);padding:12px 20px calc(16px + env(safe-area-inset-bottom));background:var(--white);display:flex;flex-direction:column;gap:8px;box-shadow:0 -4px 12px rgba(0,0,0,.04)}
-.wr-place{height:52px;border-radius:14px;border:1px solid var(--n-weak3);display:flex;align-items:center;padding:0 14px}
-.wr-place:focus-within{border:2px solid var(--primary);padding:0 13px}
-.wr-place input{flex:1;min-width:0;border:0;outline:0;font-size:16px;background:none}
-.wr-row{display:flex;flex-direction:column;gap:8px}
-.wr-time{display:flex;align-items:center;gap:8px;font-size:14px}
-.wr-time .auto{font-weight:700;font-size:15px}
-.wr-time small{color:var(--n-strong1);font-size:12px}
-.wr-time input{height:40px;border-radius:10px;border:1px solid var(--n-weak3);padding:0 8px;font-size:15px;font-weight:700}
-.wr-time .chg{min-height:40px;padding:0 8px;font-size:13px;font-weight:700;color:var(--primary)}
-.wr-durs{display:flex;gap:6px;flex-wrap:wrap}
-.wr-durs button{min-height:40px;padding:0 12px;border-radius:9999px;border:1px solid var(--n-weak3);background:var(--white);font-size:13px;font-weight:600;color:var(--n-strong1)}
-.wr-durs button.on{background:var(--n-main);border-color:var(--n-main);color:var(--white)}
-.wr-add{height:48px}
-.wr-add:not(:disabled){border-color:var(--n-main);background:var(--n-main);color:var(--white)}
-.wr-add:disabled{color:var(--n-weak4)}
 
 /* ---------- 7-1 결과 ---------- */
 .src{margin-top:16px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--n-weak);font-size:13px;color:var(--n-strong1)}
@@ -289,6 +254,7 @@ button:disabled{cursor:default}
 .nav.nav5 .plus{width:52px;height:52px;border-radius:18px;margin-top:-16px}
 .empty .btn-row{display:flex;flex-direction:column;gap:8px;margin-top:20px;width:100%;max-width:260px}
 .empty .btn-row button{margin-top:0;width:100%}
+.empty .btn-sub2{display:flex;gap:8px}.empty .btn-sub2 button{flex:1}
 
 /* ---------- 8 로그인 시트 ---------- */
 .login-dim{position:absolute;inset:0;background:var(--scrim);z-index:45;opacity:0;pointer-events:none;transition:opacity .2s}
@@ -412,7 +378,7 @@ button:disabled{cursor:default}
       <section class="screen" id="dest" data-tag="1 · 여행 만들기 · 목적지">
         <div class="bar">
           <button class="back" data-back aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
-          <div class="progress"><span class="on"></span><span></span><span></span></div><span class="step">1/3</span>
+          <div class="progress"><span class="on"></span><span></span></div><span class="step">1/2</span>
         </div>
         <div class="body">
           <h1 class="q">어디로 떠나세요?</h1>
@@ -433,7 +399,7 @@ button:disabled{cursor:default}
       <section class="screen" id="date" data-tag="1 · 여행 만들기 · 날짜">
         <div class="bar">
           <button class="back" data-back aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
-          <div class="progress"><span class="on"></span><span class="on"></span><span></span></div><span class="step">2/3</span>
+          <div class="progress"><span class="on"></span><span class="on"></span></div><span class="step">2/2</span>
         </div>
         <div class="body">
           <h1 class="q"><span class="dest-name">오사카</span>, 언제 가세요?</h1>
@@ -452,40 +418,7 @@ button:disabled{cursor:default}
             <div class="days" id="days"></div>
           </div>
         </div>
-        <div class="foot"><button class="btn-primary" id="dateNext" disabled data-go="first">다음</button></div>
-      </section>
-
-      <!-- 3/3 어떻게 시작할까요? -->
-      <section class="screen" id="first" data-tag="1 · 어떻게 시작할까요? 3/3">
-        <div class="bar">
-          <button class="back" data-back aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
-          <div class="progress"><span class="on"></span><span class="on"></span><span class="on"></span></div><span class="step">3/3</span>
-        </div>
-        <div class="body">
-          <span class="trip-pill"><b class="trip-title">오사카 3박 4일</b></span>
-          <h1 class="q">어떻게 시작할까요?</h1>
-          <p class="q-sub">직접 적거나, 예약 메일 · 캡처를 넣으면 일정 · 항공 · 숙소 · 서류로 나눠서 정리해 드려요.</p>
-          <div class="ways">
-            <button class="way main" data-go="write">
-              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></span>
-              <span><b>직접 입력</b><small>장소와 할 일을 적으면 다음 시간은 이어서 채워져요</small></span>
-              <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg>
-            </button>
-            <button class="way" data-go="paste">
-              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></span>
-              <span><b>붙여넣기</b><small>예약 확인 메일, 메모, 단톡방 글을 복사해서 붙여넣어요</small></span>
-              <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg>
-            </button>
-            <button class="way" data-go="photo">
-              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="9" cy="11" r="2"/><path d="m21 17-5-5-9 8"/></svg></span>
-              <span><b>캡처</b><small>예약 화면이나 입장권 캡처를 앨범에서 골라요</small></span>
-              <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg>
-            </button>
-          </div>
-        </div>
-        <div class="foot">
-          <button class="btn-text" data-save="empty">나중에 할게요</button>
-        </div>
+        <div class="foot"><button class="btn-primary" id="dateNext" disabled>여행 만들기</button></div>
       </section>
 
       <!-- 붙여넣기 (페이지) -->
@@ -515,25 +448,6 @@ button:disabled{cursor:default}
           </div>
         </div>
         <div class="foot"><button class="btn-primary" data-read="shot">이 사진 담기 (1장)</button></div>
-      </section>
-
-      <!-- 직접 일정 적기 (페이지) -->
-      <section class="screen" id="write" data-tag="1 · 직접 일정 적기">
-        <div class="bar"><button class="back" data-back aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><span class="trip-pill" style="margin:0 0 0 4px"><b class="trip-title">오사카 3박 4일</b></span></div>
-        <div class="wr-days" id="wrDays"></div>
-        <div class="body wr-body">
-          <details class="wr-orig" id="wrOrig" hidden><summary>원본 보기 (읽지 못한 내용)</summary><div id="wrOrigBody"></div></details>
-          <ol class="wr-list" id="wrList"></ol>
-        </div>
-        <div class="wr-input">
-          <label class="wr-place"><input id="wrPlace" placeholder="장소 / 할 일 (예: 간사이 공항 도착)" maxlength="30" autocomplete="off" aria-label="장소 / 할 일"></label>
-          <div class="wr-row">
-            <div class="wr-time" id="wrTime"></div>
-            <div class="wr-durs" id="wrDurs"></div>
-          </div>
-          <button class="btn-ghost wr-add" id="wrAdd" disabled>추가</button>
-          <button class="btn-primary" id="wrSave" disabled>저장하고 시작하기</button>
-        </div>
       </section>
 
       <!-- 6 AI 인식 중 -->
@@ -573,11 +487,11 @@ button:disabled{cursor:default}
         <div class="body">
           <div class="fail-ill"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h3"/><circle cx="16.5" cy="16.5" r="3.5" fill="#fff"/><path d="M15.3 15.3l2.4 2.4M17.7 15.3l-2.4 2.4"/></svg></div>
           <h1 class="q" style="margin-top:20px">자동으로 읽지 못했어요</h1>
-          <p class="q-sub">넣어주신 원본은 그대로 남겨둘게요.<br>일정은 직접 적어주시면 돼요. 원본은 적는 화면 위에 접어 둘게요.</p>
+          <p class="q-sub">넣어주신 원본은 그대로 남겨둘게요.<br>여행 상세에 원본 카드로 남겨 두고, 일정은 바로 적을 수 있게 열어 드릴게요.</p>
           <div class="kept" id="kept"></div>
         </div>
         <div class="foot">
-          <button class="btn-primary" data-go-fail-write>직접 적기</button>
+          <button class="btn-primary" data-fail-write>직접 적기</button>
           <button class="btn-ghost" data-save="raw">원본만 저장하기</button>
         </div>
       </section>
@@ -616,7 +530,7 @@ button:disabled{cursor:default}
         <nav class="nav nav5" aria-label="하단 메뉴">
           <button data-todo="2-1 홈 · 출발 전"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 10.2V21h6.5v-6h5v6H21V10.2z"/></svg>홈</button>
           <button class="on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="6" width="16" height="14" rx="3"/><path d="M9 6V4h6v2M4 11h16"/></svg>내 여행</button>
-          <button class="add" onclick="location.href='2-3-add.html'" aria-label="담기"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" width="28" height="28"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <button class="add" id="plusBtn" aria-label="담기"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" width="28" height="28"><path d="M12 5v14M5 12h14"/></svg></span></button>
           <button data-todo="2-5 서류 탭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>서류</button>
           <button data-todo="2-4 마이"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg>마이</button>
         </nav>
@@ -634,6 +548,20 @@ button:disabled{cursor:default}
           <p class="now-members" id="nowMembers"></p>
           <button class="btn-primary" style="margin-top:16px" id="nameAdd" type="submit" disabled>추가</button>
         </form>
+      </div>
+
+      <!-- 담기 시트 (가운데 +, 이 여행 기준) -->
+      <div class="login-dim" id="addDim"></div>
+      <div class="login-sheet" id="addSheet" role="dialog" aria-label="담기">
+        <div class="grab"></div>
+        <button class="x" data-add-close aria-label="닫기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <h2>무엇을 담을까요?</h2>
+        <p class="s"><b class="trip-title">오사카 3박 4일</b>에 담아요</p>
+        <div class="ways" style="margin-top:16px">
+          <button class="way main" data-add-way="direct"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></span><span><b>직접 입력</b><small>장소와 할 일을 적으면 시간이 이어서 채워져요</small></span></button>
+          <button class="way" data-add-way="paste"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/></svg></span><span><b>붙여넣기</b><small>예약 확인 메일, 메모, 단톡방 글</small></span></button>
+          <button class="way" data-add-way="photo"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="9" cy="11" r="2"/><path d="m21 17-5-5-9 8"/></svg></span><span><b>캡처</b><small>예약 화면, 입장권 캡처</small></span></button>
+        </div>
       </div>
 
       <!-- 공유 시트 -->
@@ -668,7 +596,7 @@ button:disabled{cursor:default}
 
   <aside class="notes">
     <h2>프로토타입 메모</h2>
-    <p>플로우 <b>1장</b>: 여행 만들기 → 목적지 1/3 · 날짜 2/3 → 어떻게 시작할까요? 3/3 → (직접 일정 적기 / 붙여넣기 · 사진 고르기 → AI 자동 인식 → 결과 미리보기 / 원본만 저장</p>
+    <p>플로우 <b>1장</b>: 여행 만들기 → 목적지 1/2 · 날짜 2/2 [여행 만들기] → 여행 상세 · 일정 탭(빈 여행) → (일정 직접 추가 시트 / 붙여넣기 · 사진 고르기 → AI 자동 인식 → 결과 미리보기 / 원본만 저장</p>
 
     <h3>인식 결과 (프로토타입 전용 스위치)</h3>
     <div class="switch" id="aiSwitch">
@@ -686,10 +614,8 @@ button:disabled{cursor:default}
     <ul id="order">
       <li data-s="dest">목적지 — 검색 또는 인기 여행지 칩</li>
       <li data-s="date">날짜</li>
-      <li data-s="first">어떻게 시작할까요? 3/3 — 나중에 할게요</li>
-      <li data-s="write">직접 일정 적기 (페이지) — 저장하고 시작하기</li>
-      <li data-s="paste">붙여넣기 (페이지)</li>
-      <li data-s="photo">사진 고르기 (앨범 흉내 페이지)</li>
+      <li data-s="paste">붙여넣기 (페이지, 여행 상세에서)</li>
+      <li data-s="photo">사진 고르기 (앨범 흉내 페이지, 여행 상세에서)</li>
       <li data-s="loading">AI 자동 인식 (2초)</li>
       <li data-s="result">인식 결과 미리보기</li>
       <li data-s="fail">원본만 저장 · 직접 입력 유도</li>
@@ -707,12 +633,19 @@ button:disabled{cursor:default}
       <li>"+ 일행 추가"로 이름을 넣으면 주인 칩(모두 · 나 · 이름 · + 이름 추가)이 나타나요. 이미 있던 서류의 주인은 "나"로 그대로예요.</li>
       <li><b>'모두'</b>는 나중에 추가된 사람도 자동으로 포함해요.</li>
       <li>여행 상세: 처음 들어오면 공유 아이콘 아래 <b>말풍선 툴팁</b>(공유하거나 ✕로 닫으면 다시 안 떠요) · 일행이 처음 생겼으면 <b>"일행이 생겼어요"</b> 카드(한 번)</li>
-      <li>3/3에서 고르면 <b>바텀시트가 아니라 페이지</b>로 넘어가요 (CLAUDE.md "페이지 / 바텀시트"). 직접 일정 적기는 아래 입력부로 연달아 추가하고, 목록을 누르면 일정 상세 시트가 열려요. 읽지 못했어요 → 직접 적기는 원본이 위에 접혀 있어요.</li>
+      <li>날짜 2/2의 <b>[여행 만들기]</b>를 누르면 바로 여행 상세 · 일정 탭(빈 여행)으로 가요. 빈 화면의 <b>일정 직접 추가</b>(이어서 추가 시트) · <b>붙여넣기 · 캡처</b>(페이지)로 일정을 채워요. 가운데 <b>(+)</b>는 이 여행 기준 담기 시트예요.</li>
       <li>문서 탭: 일행이 나뿐이면 목록만, 2명 이상이면 이름별 묶음</li>
     </ul>
 
-    <h3>아직 안 만든 화면</h3>
-    <ul><li>카드의 "수정" 화면, 직접 입력 화면</li><li>여행 상세의 자세한 탭 기능 · 공유 · 일행 관리 (2-2)</li><li>홈 · 출발 전 (2-1)</li></ul>
+    <h3>아직 안 만든 화면 (누르면 안내만 떠요)</h3>
+    <ul>
+      <li>결과 확인 카드의 "수정" 화면</li>
+      <li>여행 상세의 가고 싶은 곳 · 항공·숙소 · 문서 탭 자세한 화면, 일행 관리 (2-2)</li>
+      <li>서류 뷰어 · 서류 탭 (2-5)</li>
+      <li>홈 · 출발 전 / 여행 없음 (2-1)</li>
+      <li>마이 (2-4)</li>
+      <li>카톡 공유 · 링크 복사 실제 연결</li>
+    </ul>
 
     <h3>확인 필요</h3>
     <ul>
@@ -1230,14 +1163,12 @@ function show(id){
   document.querySelectorAll('#order li').forEach(li=>li.classList.toggle('cur',li.dataset.s===el.id));
   closeSheets();
   if(el.id==='date') renderCal();
-  if(el.id==='first'||el.id==='write') fillTrip();
-  if(el.id==='write') renderWrite();
   if(el.id==='paste') updPaste();
   if(el.id==='loading') runLoading();
   if(el.id==='result') renderResult();
   if(el.id==='fail') renderFail();
   if(el.id==='terms') renderTerms();
-  if(el.id==='detail'){ renderDetail(!S.noFirst); S.noFirst=false; }
+  if(el.id==='detail') renderDetail(!!S.detailMsg);
   closeLogin();
 }
 function go(id){ location.hash=id; }
@@ -1246,7 +1177,7 @@ document.addEventListener('click',e=>{
   const t=e.target;
   if(t.closest('[data-back]')){
     const cur=location.hash.slice(1);
-    if(cur==='terms'){ S.noFirst=true; location.replace('#detail'); setTimeout(()=>openLogin(S.loginMode),80); return; }   // 약관 → 로그인 시트로
+    if(cur==='terms'){ location.replace('#detail'); setTimeout(()=>openLogin(S.loginMode),80); return; }   // 약관 → 로그인 시트로
     if(cur==='dest'||!location.hash){ if(location.search.includes('from=onb')) history.back(); else location.href='index.html'; }
     else history.back();
     return;
@@ -1310,10 +1241,11 @@ document.getElementById('days').addEventListener('click',e=>{
   if(!S.start||S.end||dt<S.start){ S.start=dt; S.end=null; } else { S.end=dt; }
   renderCal();
 });
+document.getElementById('dateNext').onclick=()=>{ if(!(S.start&&S.end)) return; S.saved=S.saved||'trip'; S.detailMsg=`${tripTitle()}을 만들었어요 · 이 기기에 저장돼요`; S.tab='plan'; location.replace('#detail'); };
 document.getElementById('prevM').onclick=()=>{ viewM--; if(viewM<0){viewM=11;viewY--;} renderCal(); };
 document.getElementById('nextM').onclick=()=>{ viewM++; if(viewM>11){viewM=0;viewY++;} renderCal(); };
 
-/* ---------- 3/3 어떻게 시작할까요? ---------- */
+/* ---------- 여행 이름 · 담기 시트 ---------- */
 function tripTitle(){
   const d=S.dest||'오사카';
   if(S.start&&S.end){ const n=Math.round((S.end-S.start)/864e5); return n===0?`${d} 당일치기`:`${d} ${n}박 ${n+1}일`; }
@@ -1329,7 +1261,7 @@ function closeSheets(){ document.querySelectorAll('.sheet,.dim').forEach(x=>x.cl
 let loadT=[];
 function runLoading(){
   loadT.forEach(clearTimeout); loadT=[];
-  if(!S.source){ go('first'); return; }
+  if(!S.source){ go('detail'); return; }
   const lis=[...document.querySelectorAll('#loadSteps li')];
   const msgs=['글자를 읽고 있어요','날짜와 시간을 찾고 있어요','일정 · 숙소 · 서류로 나누고 있어요'];
   lis.forEach(l=>l.className='');
@@ -1353,7 +1285,7 @@ function ownerBlock(id){
   return `<div class="owner-q">누구 서류인가요? <span>여러 명 고를 수 있어요</span></div><div class="owners" id="own-${id}">${chips.join('')}</div>`;
 }
 function renderResult(){
-  if(!S.source){ go('first'); return; }
+  if(!S.source){ go('detail'); return; }
   const src=S.source==='paste'
     ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 10h6M9 14h6"/></svg><span>붙여넣은 글 · <b>호텔 예약 확인 메일</b></span>`
     : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="9" cy="11" r="2"/></svg><span>캡처 1장 · <b>유니버설 스튜디오 입장권</b></span>`;
@@ -1433,63 +1365,9 @@ function updPaste(){ document.getElementById('readBtn').disabled=!document.getEl
 document.getElementById('pasteText').addEventListener('input',updPaste);
 document.getElementById('pasteBtn').onclick=()=>{ document.getElementById('pasteText').value=SAMPLE_PASTE; updPaste(); toast('복사한 내용을 붙여넣었어요'); };
 
-/* ---------- 직접 일정 적기 (페이지) — 시간 규칙은 정의서 8-2, 공통 Schedule 그대로 ---------- */
-S.wDay=0; S.wDur=60; S.wManual=null;
-const DURS=[30,60,90,120];
-function wList(){ return (S.manual[S.wDay]=S.manual[S.wDay]||[]); }
-function wNext(){ const live=wList().filter(x=>x.start!=null&&x.status!=='skipped'); return live.length?Math.max(...live.map(Schedule.end)):null; }
-function wCount(){ return Object.values(S.manual).flat().length; }
-function renderWrite(){
-  if(!S.start){ go('dest'); return; }
-  const days=dayLabels();
-  document.getElementById('wrDays').innerHTML=days.map((d,i)=>{ const n=(S.manual[i]||[]).length; return `<button class="${i===S.wDay?'on':''}" data-wday="${i}">${d.label}${n?`<i>${n}</i>`:''}</button>`; }).join('');
-  const orig=document.getElementById('wrOrig'); orig.hidden=!S.fromFail;
-  if(S.fromFail) document.getElementById('wrOrigBody').innerHTML = S.source==='paste' ? document.getElementById('pasteText').value.replace(/\n/g,'<br>') : '유니버설 스튜디오 입장권 캡처 1장';
-  const list=wList(); Schedule.markOverlaps(list);
-  document.getElementById('wrList').innerHTML = list.length ? list.map(x=>`<li><button type="button" class="${x.nw?'nw':''}" data-witem="${x.id}">
-      <span class="t">${x.start==null?'시간 미정':`${x.fixed?'📌':''}${Schedule.fmt(x.start)}–${Schedule.fmt(Schedule.end(x))}`}</span>
-      <span class="p">${x.place}${x.overlap?' <span style="color:var(--accent);font-size:12px;font-weight:700">시간 겹침</span>':''}${(x.links||[]).length?` <span style="color:var(--n-strong1);font-size:12px">🔗${x.links.length}</span>`:''}</span><span class="m">›</span></button></li>`).join('')
-    : `<li class="wr-empty">${days[S.wDay].label}의 첫 일정을 적어 보세요.<br>다음 일정부터 시작 시간이 이어서 채워져요.</li>`;
-  renderWInput();
-  const n=wCount(), save=document.getElementById('wrSave');
-  save.disabled = !(n>0 || S.fromFail);
-  save.textContent = n>0 ? `저장하고 시작하기 · 일정 ${n}개` : (S.fromFail?'원본만 저장하고 시작하기':'저장하고 시작하기');
-}
-function renderWInput(){
-  const ns=wNext(), first=ns===null;
-  const start = S.wManual ?? (first?9*60:ns);
-  document.getElementById('wrTime').innerHTML = (first||S.wManual!=null)
-    ? `<span>시작</span><input type="time" id="wrStart" value="${Schedule.fmt(start)}" step="300" aria-label="시작 시간"><small>${first?'이날 첫 일정이에요':''}</small>${!first?'<button class="chg" data-wauto>자동으로</button>':''}`
-    : `<span>시작</span><span class="auto">${Schedule.fmt(start)}</span><small>앞 일정이 끝나는 시간</small><button class="chg" data-wmanual>바꾸기</button>`;
-  document.getElementById('wrDurs').innerHTML = DURS.map(m=>`<button type="button" class="${S.wDur===m?'on':''}" data-wdur="${m}">${Schedule.durLabel(m)}</button>`).join('');
-  const st=document.getElementById('wrStart'); if(st) st.onchange=()=>{ S.wManual=Schedule.parse(st.value); };
-}
-function wAdd(){
-  const inp=document.getElementById('wrPlace'), v=inp.value.trim(); if(!v) return;
-  const ns=wNext();
-  const start = S.wManual ?? (ns===null?9*60:ns);
-  wList().forEach(x=>x.nw=false);
-  wList().push({id:'w'+Date.now()+Math.random().toString(16).slice(2,5), place:v, start, dur:S.wDur, fixed:S.wManual!=null && !(ns===null&&S.wManual===9*60), memo:'', links:[], nw:true, status:'todo'});
-  S.wManual=null; inp.value=''; document.getElementById('wrAdd').disabled=true;
-  renderWrite(); inp.focus({preventScroll:true});
-  const b=document.querySelector('#write .wr-body'); b.scrollTop=b.scrollHeight;
-}
-document.getElementById('wrPlace').addEventListener('input',e=>document.getElementById('wrAdd').disabled=!e.target.value.trim());
-document.getElementById('wrPlace').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); wAdd(); } });
-document.getElementById('wrAdd').onclick=wAdd;
-document.getElementById('write').addEventListener('click',e=>{
-  const d=e.target.closest('[data-wday]'); if(d){ S.wDay=+d.dataset.wday; S.wManual=null; renderWrite(); return; }
-  const du=e.target.closest('[data-wdur]'); if(du){ S.wDur=+du.dataset.wdur; renderWInput(); return; }
-  if(e.target.closest('[data-wmanual]')){ S.wManual=wNext(); renderWInput(); return; }
-  if(e.target.closest('[data-wauto]')){ S.wManual=null; renderWInput(); return; }
-  const it=e.target.closest('[data-witem]'); if(it){ const x=wList().find(y=>y.id===it.dataset.witem); if(x) ItemSheet.open({ host:document.getElementById('frame'), mode:'edit', days:dayLabels(), day:S.wDay, item:x,
-      getList:k=>(S.manual[k]=S.manual[k]||[]), onChange:ev=>{ if(ev.type==='save') S.wDay=ev.day; renderWrite(); } }); return; }
-});
-document.getElementById('wrSave').onclick=()=>{ const n=wCount(); if(n){ S.source=S.fromFail?S.source:'manual'; save('manual'); } else if(S.fromFail) save('raw'); };
-
 /* ---------- 7-2 실패 ---------- */
 function renderFail(){
-  if(!S.source){ go('first'); return; }
+  if(!S.source){ go('detail'); return; }
   document.getElementById('kept').innerHTML = S.source==='paste'
     ? `<small><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>원본을 남겨뒀어요 · 붙여넣은 글</small><p>${document.getElementById('pasteText').value.replace(/\n/g,'<br>')}</p>`
     : `<small><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>원본을 남겨뒀어요 · 캡처 1장</small><div class="kept-img">유니버설 스튜디오 입장권 캡처</div>`;
@@ -1535,13 +1413,19 @@ function checkNudge(){
   const c=counts();
   if(c.docs>=1) openLogin('nudge-doc'); else if(c.plan>=5) openLogin('nudge-plan');
 }
-function save(kind){ S.saved=kind; seedPlan(); location.replace('#detail'); }
+S.docs=[]; S.stay=[]; S.raws=[];
+function save(kind){
+  const tn=tripTitle();
+  if(kind==='ai'){ seedFrom(S.source); S.detailMsg='저장했어요 · 이 기기에 저장돼요'; S.tab=S.source==='paste'?'stay':'plan'; }
+  if(kind==='raw'){ S.raws.push(S.source); S.detailMsg='원본을 저장했어요 · 일정은 직접 적어 주세요'; S.tab='plan'; S.day=0; }
+  S.saved=S.saved||'trip';
+  if(location.hash==='#detail') renderDetail(true); else location.replace('#detail');
+}
 // 저장한 결과를 실제 일정 목록(S.manual)에 넣는다 — 이후 일정 상세 시트에서 고친다
-function seedPlan(){
-  if(S.seeded) return; S.seeded=true;
+function seedFrom(src){
   const put=(d,it)=>(S.manual[d]=S.manual[d]||[]).push(Object.assign({id:'s'+d+Math.random().toString(16).slice(2,6),dur:60,fixed:false,memo:'',links:[],nw:true},it));
-  if(S.saved==='ai'&&S.source==='shot') put(1,{place:'유니버설 스튜디오 재팬',start:null,tags:['장소·일정','서류']});
-  if(S.saved==='ai'&&S.source==='paste'){ put(0,{place:'호텔 난바 그랜드 체크인',start:15*60,fixed:true,from:'booking',tags:['숙소']}); put(nDays()-1,{place:'호텔 난바 그랜드 체크아웃',start:11*60,fixed:true,from:'booking',tags:['숙소']}); }
+  if(src==='shot'){ put(1,{place:'유니버설 스튜디오 재팬',start:null,tags:['장소·일정','서류']}); S.docs.push({name:'유니버설 스튜디오 입장권',ic:'ticket',key:'usjDoc'}); S.day=1; }
+  if(src==='paste'){ S.stay.push('hotel'); S.docs.push({name:'호텔 예약 확인서',ic:'hotel',key:'hotelDoc'}); put(0,{place:'호텔 난바 그랜드 체크인',start:15*60,fixed:true,from:'booking',tags:['숙소']}); put(nDays()-1,{place:'호텔 난바 그랜드 체크아웃',start:11*60,fixed:true,from:'booking',tags:['숙소']}); }
 }
 S.manual={};   // 일차 → 직접 입력한 일정
 function openQuick(after){
@@ -1553,13 +1437,19 @@ function openQuick(after){
     onDone:(n)=>{ if(n) after(n); } });
 }
 document.addEventListener('click',e=>{
-  if(e.target.closest('[data-go-fail-write]')){ S.fromFail=true; go('write'); return; }
-  if(e.target.closest('[data-quick]')){ openQuick(n=>{ if(S.saved==='empty') S.saved='manual'; renderDetail(false); toast(`일정 ${n}개를 추가했어요`); setTimeout(checkNudge,900); }); return; }
+  if(e.target.closest('[data-fail-write]')){ save('raw'); setTimeout(()=>openQuick(n=>{ renderDetail(false); toast(`일정 ${n}개를 추가했어요`); setTimeout(checkNudge,900); }),450); return; }
+  if(e.target.closest('#plusBtn')){ document.getElementById('addDim').classList.add('on'); document.getElementById('addSheet').classList.add('on'); return; }
+  if(e.target.closest('[data-add-close]')||e.target.id==='addDim'){ closeAdd(); return; }
+  const aw=e.target.closest('[data-add-way]'); if(aw){ closeAdd(); const w=aw.dataset.addWay;
+    if(w==='direct') setTimeout(()=>openQuick(n=>{ renderDetail(false); toast(`일정 ${n}개를 추가했어요`); setTimeout(checkNudge,900); }),250);
+    else go(w); return; }
+  if(e.target.closest('[data-quick]')){ openQuick(n=>{ renderDetail(false); toast(`일정 ${n}개를 추가했어요`); setTimeout(checkNudge,900); }); return; }
   if(e.target.closest('#shareBtn')){ hideTip(false); if(!S.loggedIn) openLogin('share'); else openShare(); return; }
   if(e.target.closest('[data-share-close]')||e.target.id==='shareDim'){ closeShare(); return; }
   const sh=e.target.closest('[data-share]'); if(sh){ hideTip(true); closeShare(); toast(sh.dataset.share==='카톡'?'카톡 공유 창으로 넘어가요 (프로토타입에서는 생략)':'링크를 복사했어요'); return; }
   if(e.target.closest('#tipX')){ hideTip(true); return; }
 });
+function closeAdd(){ document.getElementById('addDim').classList.remove('on'); document.getElementById('addSheet').classList.remove('on'); document.getElementById('frame').scrollTop=0; }
 function openShare(){ document.getElementById('shareDim').classList.add('on'); document.getElementById('shareSheet').classList.add('on'); }
 function closeShare(){ document.getElementById('shareDim').classList.remove('on'); document.getElementById('shareSheet').classList.remove('on'); document.getElementById('frame').scrollTop=0; }
 S.tipDone=false;
@@ -1594,23 +1484,19 @@ document.getElementById('termsNext').onclick=()=>finishLogin(true);
 function dateRange(){ return S.start&&S.end ? `${fmt(S.start)} – ${fmt(S.end)}` : '날짜 미정'; }
 
 /* ---------- 11 여행 상세 ---------- */
-S.tab=null; S.day=null;
+S.tab='plan'; S.day=null;
 function nDays(){ return S.start&&S.end ? Math.round((S.end-S.start)/864e5)+1 : 1; }
 function dayDate(i){ const d=new Date(S.start||TODAY); d.setDate(d.getDate()+i); return d; }
 function planItems(){
   // 저장한 내용 → 일차별 일정
   const it={};
-  if(S.saved==='raw'||S.fromFail) (it[0]=it[0]||[]).push({raw:1,p:S.source==='paste'?'붙여넣은 글 1개':'캡처 1장',t:'정리 안 된 원본'});
+  S.raws.forEach(src=>(it[0]=it[0]||[]).push({raw:1,p:src==='paste'?'붙여넣은 글 1개':'캡처 1장',t:'정리 안 된 원본'}));
   Object.entries(S.manual).forEach(([d,list])=>{ Schedule.markOverlaps(list); list.forEach(x=>(it[d]=it[d]||[]).push({id:x.id,
     t: x.start==null ? '시간 미정' : `${x.fixed?'📌 ':''}${Schedule.fmt(x.start)} – ${Schedule.fmt(Schedule.end(x))}`,
     p:x.place, tags:x.tags||['직접 입력'], nw:x.nw, over:x.overlap, nlink:(x.links||[]).length, memo:x.memo})); });
   return it;
 }
-function docList(){
-  if(S.saved!=='ai') return [];
-  if(S.source==='shot') return [{name:'유니버설 스튜디오 입장권',ic:'ticket',owners:S.owners.usjDoc||new Set(['나'])}];
-  return [{name:'호텔 예약 확인서',ic:'hotel',owners:S.owners.hotelDoc||new Set(['나'])}];
-}
+function docList(){ return S.docs.map(d=>({name:d.name,ic:d.ic,owners:(S.owners&&S.owners[d.key])||new Set(['나'])})); }
 const DOC_IC={
   ticket:'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#4154FF" stroke-width="1.6"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>',
   hotel:'<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#6E6F73" stroke-width="1.6"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/></svg>',
@@ -1627,25 +1513,23 @@ function renderDetail(first){
   if(first){
     document.getElementById('tip').hidden=S.tipDone;
     setTimeout(checkNudge,1800);
-    S.tab = S.saved==='ai'&&S.source==='paste' ? 'stay' : 'plan';
-    const days=Object.keys(plan).map(Number); S.day = days.length?Math.min(...days):0;
-    const msg={empty:'빈 여행을 만들었어요 · 이 기기에 저장돼요',manual:'일정을 저장했어요 · 이 기기에 저장돼요',ai:'일정을 저장했어요 · 이 기기에 저장돼요',raw:S.input?'원본을 저장했어요 · 이어서 직접 적어주세요':'원본을 저장했어요'}[S.saved];
-    document.getElementById('dSnackMsg').textContent=msg;
+    if(S.day==null){ const days=Object.keys(plan).map(Number); S.day = days.length?Math.min(...days):0; }
+    document.getElementById('dSnackMsg').textContent=S.detailMsg||'저장했어요'; S.detailMsg=null;
     const sn=document.getElementById('dSnack'); sn.classList.add('show'); clearTimeout(window._sn); window._sn=setTimeout(()=>sn.classList.remove('show'),3000);
   }
-  const cnt={plan:Object.values(plan).flat().length, wish:0, stay:S.saved==='ai'&&S.source==='paste'?1:0, docs:docs.length};
+  const cnt={plan:Object.values(plan).flat().length, wish:0, stay:S.stay.length, docs:docs.length};
   document.querySelectorAll('#dTabs button').forEach(b=>{
     const k=b.dataset.tab; b.classList.toggle('on',k===S.tab);
     b.innerHTML=b.textContent.replace(/\d+$/,'')+(cnt[k]&&first!==null?`<span class="cnt">${cnt[k]}</span>`:'');
   });
   const body=document.getElementById('dBody');
-  const isEmpty = S.saved==='empty';
+  const isEmpty = !Object.values(plan).flat().length;
   const top = topCards();
   const put = h => { body.innerHTML = top + h; };
   if(S.tab==='plan'){
-    if(isEmpty && !Object.values(S.manual).flat().length){ put(`<div class="empty"><div class="ill"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h4"/></svg></div>
+    if(isEmpty){ put(`<div class="empty"><div class="ill"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h4"/></svg></div>
       <h3>아직 담긴 일정이 없어요</h3><p>한 줄씩 적거나 캡처를 넣어<br>일정을 만들어요</p>
-      <div class="btn-row"><button class="btn-primary" data-quick>일정 직접 추가</button><button class="btn-ghost" data-todo="2-3 담기 · 캡처·메일로 담기">캡처·메일로 담기</button></div></div>`); return; }
+      <div class="btn-row"><button class="btn-primary" data-quick>일정 직접 추가</button><span class="btn-sub2"><button class="btn-ghost" data-go="paste">붙여넣기</button><button class="btn-ghost" data-go="photo">캡처</button></span></div></div>`); return; }
     let h='<div class="daychips">';
     for(let i=0;i<nDays();i++) h+=`<button class="daychip ${i===S.day?'on':''}" data-day="${i}">${i+1}일차 ${dayDate(i).getMonth()+1}/${dayDate(i).getDate()}${plan[i]?'<i></i>':''}</button>`;
     h+='</div>';
