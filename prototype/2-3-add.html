@@ -281,7 +281,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--primary);outline-of
         <button class="x" data-close aria-label="닫기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
         <div class="share-btns"><button class="btn-primary k" data-share="카톡">카톡으로 보내기</button><button class="btn-ghost" data-share="링크">링크 복사</button></div>
       </div>
-      <div class="sheet" id="itemSheet" role="dialog" aria-label="일정 상세"></div>
 
       <!-- 전체 화면: 인식 중 · 결과 · 실패 · 네트워크 오류 -->
       <section class="full" id="loading"><div class="fb center"><div class="scan"><i style="width:70%"></i><i></i><i style="width:85%"></i><i style="width:50%"></i><i></i></div>
@@ -319,8 +318,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--primary);outline-of
     <ul>
       <li>가운데 <b>(+)</b> → 직접 입력 · 붙여넣기 · 캡처 → 담을 여행 선택(여행이 2개)</li>
       <li><b>직접 입력</b>: 3일차처럼 빈 날은 시작 시간을 직접(기본 09:00). 다음부터는 앞 일정 끝 시간이 자동. "추가하고 계속"으로 시트를 닫지 않고 이어서 넣어요.</li>
-      <li>일정 카드를 누르면 <b>일정 상세</b>: 시작 시간 · 소요 시간 · <b>📌 시간 고정</b> · 순서(위로/아래로) · 삭제</li>
-      <li>2일차 "도톤보리 저녁"을 위로 올리거나 소요 시간을 늘려보세요. 뒤의 따라가기 일정만 움직이고, 📌 일정과 겹치면 <b>시간 겹침</b>이 떠요.</li>
+      <li>일정 카드를 누르면 <b>일정 상세 시트</b>(플로우 2-2-1): 장소 · 일차 옮기기 · 📌 · 시간 · <b>링크(최대 5개)</b> · 메모 · 순서 → <b>[저장]</b>. 삭제는 바로 + 되돌리기. 이어서 추가 시트의 쌓인 목록, 가고 싶은 곳 카드(일정에 넣기)도 같은 시트예요.</li>
+      <li>2일차 "도톤보리 저녁"(링크 2개)을 열어 소요 시간을 늘리거나 위로 올려보세요. 저장 버튼 위에 "뒤 일정이 이렇게 움직여요"가 먼저 떠요. 링크 칸에 <code>instagram.com/…</code> 같은 주소를 붙여넣으면 출처가 자동으로 붙어요.</li>
       <li>붙여넣기(귀국편 메일) → 항공·숙소 + 4일차 일정 + 서류 / 캡처: 하루카스(시간 있음 → 3일차 10:00 📌) · 구로몬 시장(날짜 없음 → 가고 싶은 곳)</li>
     </ul>
     <h3>공유 툴팁</h3>
@@ -348,8 +347,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--primary);outline-of
   const end=it=>it.start+it.dur;
 
   /** 순서대로 다시 이어 붙이기. anchor = 이 날 첫 일정이 따라가기일 때 쓸 시작 시간 */
+  const timed=it=>it.status!=='skipped' && it.start!=null;
   function cascade(list, anchor){
-    const live=list.filter(it=>it.status!=='skipped');
+    const live=list.filter(timed);
     live.forEach((it,i)=>{
       if(it.fixed) return;
       if(i===0){ if(anchor!=null) it.start=anchor; return; }
@@ -359,14 +359,14 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--primary);outline-of
     return list;
   }
   function markOverlaps(list){
-    const live=list.filter(it=>it.status!=='skipped');
+    const live=list.filter(timed);
     list.forEach(it=>it.overlap=false);
     for(let i=1;i<live.length;i++){
       if(live[i].start<end(live[i-1])){ live[i].overlap=true; live[i-1].overlap=true; }
     }
   }
   /** 첫 일정의 원래 시작 시간 (순서를 바꿔도 하루의 시작점은 유지) */
-  const anchorOf=list=>{ const live=list.filter(it=>it.status!=='skipped'); return live.length?Math.min(...live.map(it=>it.start)):9*60; };
+  const anchorOf=list=>{ const live=list.filter(timed); return live.length?Math.min(...live.map(it=>it.start)):9*60; };
 
   /* ---------- 이어서 추가 시트 ---------- */
   const CSS=`
@@ -390,6 +390,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--primary);outline-of
   .qa-added li{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:12px;background:#F5F6FF;font-size:13px;animation:qaIn .3s cubic-bezier(.33,1,.68,1)}
   .qa-added li b{font-weight:700;color:#4154FF;flex:none}
   .qa-added li span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+  .qa-added li{cursor:pointer;min-height:44px}
+  .qa-added li i{font-style:normal;color:#B6B7BB;font-size:18px}
   .qa-added li.prev{background:#F7F8FB}.qa-added li.prev b{color:#6E6F73}
   @keyframes qaIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){.qa-added li{animation:none}}
@@ -436,7 +438,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--primary);outline-of
     const st={ day:opt.day||0, dur:lastDur, custom:false, manualStart:null, added:[] };
 
     function nextStart(){
-      const list=opt.getList(st.day).filter(it=>it.status!=='skipped');
+      const list=opt.getList(st.day).filter(timed);
       return list.length ? Math.max(...list.map(end)) : null;
     }
     function render(){
@@ -450,7 +452,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--primary);outline-of
           <div class="qa-days">${opt.days.map((d,i)=>`<button class="${i===st.day?'on':''}" data-qa-day="${i}">${d.label}</button>`).join('')}</div>
         </div>
         <div class="qa-body">
-          <ul class="qa-added">${dayItems.slice(-3).map(it=>`<li class="${st.added.includes(it)?'':'prev'}"><b>${fmt(it.start)}–${fmt(end(it))}</b><span>${it.place}</span></li>`).join('') || ''}</ul>
+          <ul class="qa-added">${dayItems.slice(-3).map(it=>`<li class="${st.added.includes(it)?'':'prev'}" data-qa-item="${it.id}" role="button" tabindex="0"><b>${it.start==null?'시간 미정':fmt(it.start)+'–'+fmt(end(it))}</b><span>${it.place}</span><i aria-hidden="true">›</i></li>`).join('') || ''}</ul>
           <label class="qa-lbl" for="qaPlace">장소 / 할 일</label>
           <div class="qa-field"><input id="qaPlace" placeholder="예: 도톤보리 저녁, 이동, 호텔에서 쉬기" maxlength="30" autocomplete="off"></div>
           <span class="qa-lbl">시작 시간 <small>${first?'이날 첫 일정이에요':'앞 일정이 끝나는 시간이에요'}</small></span>
@@ -498,6 +500,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--primary);outline-of
       else opt.onCancel && opt.onCancel(st.added.length);
     }
     el.onclick=e=>{
+      const li=e.target.closest('[data-qa-item]');
+      if(li && opt.onItemTap){ const it=opt.getList(st.day).find(x=>x.id===li.dataset.qaItem); if(it) opt.onItemTap(st.day,it); return; }
       const a=e.target.closest('[data-qa]'); const d=e.target.closest('[data-qa-day]'); const du=e.target.closest('[data-qa-dur]');
       if(d){ st.day=+d.dataset.qaDay; st.manualStart=null; render(); return; }
       if(du){ if(du.dataset.qaDur==='custom'){ st.custom=true; } else { st.custom=false; st.dur=+du.dataset.qaDur; lastDur=st.dur; } const keep=el.querySelector('#qaPlace').value, memo=el.querySelector('#qaMemo').value; render(); el.querySelector('#qaPlace').value=keep; el.querySelector('#qaMemo').value=memo; el.querySelector('#qaPlace').dispatchEvent(new Event('input')); return; }
@@ -512,11 +516,282 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--primary);outline-of
     dim.onclick=()=>close(st.added.length>0);
     st.dur=lastDur;
     render();
+    qaRefresh=()=>{ if(!el.classList.contains('on')) return; const pl=el.querySelector('#qaPlace').value, me=el.querySelector('#qaMemo').value; render(); el.querySelector('#qaPlace').value=pl; el.querySelector('#qaMemo').value=me; el.querySelector('#qaPlace').dispatchEvent(new Event('input')); };
+    requestAnimationFrame(()=>{ dim.classList.add('on'); el.classList.add('on'); });
+  }
+  let qaRefresh=null;
+
+
+  /* ---------- 일정 상세 시트 (플로우 2-2-1) ----------
+   * ItemSheet.open({ host, days:[{label}], day, item, getList(d)→배열(그대로 고침), mode:'edit'|'wish'|'view',
+   *                  onChange(), onAddToDay(day,item) (wish 전용) })
+   * - 시트 안 변경은 [저장]으로 한꺼번에 반영. 삭제만 바로 + 되돌리기
+   */
+  const LINK_MAX=5;
+  function linkSource(url){
+    let h=''; try{ h=new URL(url).hostname.replace(/^www\./,''); }catch(e){ return null; }
+    const u=url.toLowerCase();
+    if(h.includes('blog.naver.com')||h.includes('m.blog.naver.com')) return {name:'네이버 블로그',ic:'N',c:'#03C75A'};
+    if(h.includes('map.naver.com')||h==='naver.me') return {name:'네이버 지도',ic:'N',c:'#03C75A'};
+    if(h.includes('tistory.com')) return {name:'티스토리',ic:'T',c:'#EB531F'};
+    if(h.includes('instagram.com')) return {name:'인스타그램',ic:'IG',c:'#C13584'};
+    if(h.includes('youtube.com')||h==='youtu.be') return {name:'유튜브',ic:'▶',c:'#E5000F'};
+    if((h.includes('google.')&&u.includes('/maps'))||h==='maps.app.goo.gl'||h==='goo.gl') return {name:'구글 지도',ic:'G',c:'#4285F4'};
+    if(h.includes('map.kakao.com')||h==='kko.to') return {name:'카카오맵',ic:'K',c:'#FAB005'};
+    return {name:'웹사이트',ic:'🔗',c:'#6E6F73',host:h};
+  }
+  const shortUrl=url=>{ try{ const x=new URL(url); return (x.hostname.replace(/^www\./,'')+x.pathname).replace(/\/$/,'').slice(0,32)+((x.hostname+x.pathname).length>32?'…':''); }catch(e){ return url; } };
+  const ISCSS=`
+  .is-dim{position:absolute;inset:0;background:rgba(0,0,0,.5);z-index:80;opacity:0;pointer-events:none;transition:opacity .2s}
+  .is-dim.on{opacity:1;pointer-events:auto}
+  .is{position:absolute;left:0;right:0;bottom:0;z-index:81;background:#fff;border-radius:28px 28px 0 0;max-height:94%;display:flex;flex-direction:column;
+      transform:translateY(100%);visibility:hidden;transition:transform .28s cubic-bezier(.33,1,.68,1),visibility .28s}
+  .is.on{transform:none;visibility:visible}
+  .is-head{flex:none;padding:8px 20px 4px;display:flex;align-items:flex-start;gap:8px}
+  .is-grab{position:absolute;left:50%;top:8px;transform:translateX(-50%);width:40px;height:4px;border-radius:9999px;background:#DADBDF}
+  .is-place{flex:1;min-width:0;margin-top:14px;font:inherit;font-size:22px;font-weight:700;line-height:30px;border:0;border-bottom:2px solid transparent;outline:0;padding:2px 0;color:#1B1C1F;background:none}
+  .is-place:focus{border-bottom-color:#4154FF}
+  .is-place-ro{flex:1;margin-top:14px;font-size:22px;font-weight:700;line-height:30px}
+  .is-x{width:44px;height:44px;margin-top:8px;margin-right:-10px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#6E6F73;flex:none}
+  .is-body{flex:1;overflow-y:auto;padding:4px 20px 12px;scrollbar-width:none}
+  .is-body::-webkit-scrollbar{display:none}
+  .is-sub{font-size:14px;font-weight:600;color:#6E6F73;margin-bottom:4px}
+  .is-lbl{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;margin:16px 0 8px;color:#1B1C1F}
+  .is-lbl small{font-weight:500;color:#6E6F73}
+  .is-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}
+  .is-chips::-webkit-scrollbar{display:none}
+  .is-chips button{flex:none;min-height:40px;padding:0 12px;border-radius:9999px;background:#F7F8FB;font-size:13px;font-weight:600;color:#6E6F73;border:1px solid transparent}
+  .is-chips button.on{background:#1B1C1F;color:#fff}
+  .is-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px}
+  .is-row .k{font-size:15px;font-weight:600}
+  .is-row .k small{display:block;font-size:12px;font-weight:400;color:#6E6F73;line-height:17px;margin-top:2px}
+  .is-tg{width:52px;height:32px;border-radius:9999px;background:#DADBDF;position:relative;flex:none;transition:background .2s}
+  .is-tg::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s cubic-bezier(.33,1,.68,1)}
+  .is-tg.on{background:#4154FF}.is-tg.on::after{transform:translateX(20px)}
+  .is-tgh{min-width:52px;min-height:44px;display:flex;align-items:center;justify-content:flex-end}
+  .is-time{display:flex;gap:8px;align-items:center}
+  .is-time input[type=time]{height:44px;border-radius:12px;border:1px solid #DADBDF;padding:0 10px;font:inherit;font-size:16px;font-weight:700}
+  .is-step{display:flex;align-items:center;gap:6px}
+  .is-step button{width:44px;height:44px;border-radius:12px;border:1px solid #DADBDF;font-weight:700;font-size:14px;background:#fff}
+  .is-step span{min-width:76px;text-align:center;font-weight:700}
+  .is-durchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .is-durchips button{min-height:40px;padding:0 12px;border-radius:9999px;border:1px solid #DADBDF;background:#fff;font-size:13px;font-weight:600;color:#6E6F73}
+  .is-durchips button.on{background:#1B1C1F;border-color:#1B1C1F;color:#fff}
+  .is-notime{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:12px;background:#F7F8FB;font-size:14px;color:#6E6F73}
+  .is-notime button{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid #DADBDF;background:#fff;font-weight:700;color:#4154FF}
+  .is-links{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .is-link{display:flex;align-items:center;gap:10px;border:1px solid #E9EAEF;border-radius:14px;padding:8px 4px 8px 10px}
+  .is-src{width:32px;height:32px;border-radius:10px;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+  .is-link .tx{flex:1;min-width:0}
+  .is-link .tx small{display:block;font-size:11px;font-weight:700;color:#6E6F73}
+  .is-link input{width:100%;border:0;outline:0;font:inherit;font-size:14px;font-weight:600;padding:2px 0;background:none;color:#1B1C1F;border-bottom:1px dashed transparent}
+  .is-link input:focus{border-bottom-color:#B2BAFF}
+  .is-link input::placeholder{color:#B6B7BB;font-weight:500}
+  .is-link .u{display:block;font-size:11px;color:#8B8D92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .is-link .ttl-ro{font-size:14px;font-weight:600}
+  .is-link a,.is-link .lx{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#6E6F73;flex:none;text-decoration:none}
+  .is-link a{color:#4154FF}
+  .is-addlink{display:flex;gap:8px;margin-top:8px}
+  .is-addlink input{flex:1;min-width:0;height:44px;border-radius:12px;border:1px dashed #B2BAFF;padding:0 12px;font:inherit;font-size:14px;outline:0}
+  .is-addlink input:focus{border-style:solid;border-color:#4154FF}
+  .is-addlink button{flex:none;height:44px;padding:0 14px;border-radius:12px;background:#1B1C1F;color:#fff;font-weight:700;font-size:14px}
+  .is-addlink button:disabled{background:#DADBDF}
+  .is-hint{font-size:12px;color:#6E6F73;margin-top:6px}
+  .is-err{font-size:12px;color:#E5000F;margin-top:6px;font-weight:600}
+  .is-memo{width:100%;min-height:72px;border-radius:12px;border:1px solid #DADBDF;padding:10px 12px;font:inherit;font-size:14px;line-height:20px;resize:none;outline:0}
+  .is-memo:focus{border:2px solid #4154FF;padding:9px 11px}
+  .is-memo-ro{font-size:14px;line-height:21px;color:#1B1C1F;white-space:pre-line}
+  .is-order{display:flex;gap:6px}
+  .is-order button{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid #DADBDF;background:#fff;font-size:14px;font-weight:600}
+  .is-order button:disabled{color:#B6B7BB}
+  .is-del{margin-top:12px;min-height:44px;font-size:14px;font-weight:600;color:#6E6F73;text-decoration:underline;text-underline-offset:3px}
+  .is-foot{flex:none;padding:10px 20px calc(20px + env(safe-area-inset-bottom));border-top:1px solid #F2F3F7}
+  .is-prev{font-size:13px;line-height:19px;color:#4154FF;font-weight:600;margin-bottom:8px;min-height:0}
+  .is-prev .ov{color:#E5000F}
+  .is-save{width:100%;height:52px;border-radius:16px;background:#4154FF;color:#fff;font-size:16px;font-weight:700}
+  .is-save:disabled{background:#DADBDF}
+  .is-wish{width:100%;height:52px;border-radius:16px;background:#4154FF;color:#fff;font-size:16px;font-weight:700;margin-top:8px}
+  .is-dlg{position:absolute;inset:0;z-index:90;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;padding:24px}
+  .is-dlg div{background:#fff;border-radius:20px;padding:22px 20px 16px;width:100%;max-width:300px}
+  .is-dlg b{display:block;font-size:17px}
+  .is-dlg p{font-size:14px;color:#6E6F73;margin-top:6px;line-height:20px}
+  .is-dlg span{display:flex;gap:8px;margin-top:16px}
+  .is-dlg button{flex:1;height:48px;border-radius:14px;font-weight:700;font-size:15px}
+  .is-dlg .k{background:#F7F8FB;border:1px solid #E9EAEF}
+  .is-dlg .d{background:#1B1C1F;color:#fff}
+  .is-snack{position:absolute;left:12px;right:12px;bottom:96px;z-index:95;background:#1B1C1F;color:#fff;border-radius:16px;padding:6px 6px 6px 16px;display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px;
+     transform:translateY(16px);opacity:0;pointer-events:none;transition:transform .25s cubic-bezier(.33,1,.68,1),opacity .2s}
+  .is-snack.on{transform:none;opacity:1;pointer-events:auto}
+  .is-snack span{flex:1;padding:8px 0;white-space:pre-line}
+  .is-snack button{min-height:44px;padding:0 12px;font-weight:700;color:#B2BAFF}
+  `;
+  const clone=o=>JSON.parse(JSON.stringify(o));
+  const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const X='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+
+  function snack(host,msg,undo){
+    let sn=host.querySelector('.is-snack');
+    if(!sn){ sn=document.createElement('div'); sn.className='is-snack'; sn.setAttribute('role','status'); host.appendChild(sn); }
+    sn.innerHTML=`<span>${msg}</span>${undo?'<button type="button">되돌리기</button>':''}`;
+    if(undo) sn.querySelector('button').onclick=()=>{ undo(); sn.classList.remove('on'); };
+    sn.classList.add('on'); clearTimeout(sn._t); sn._t=setTimeout(()=>sn.classList.remove('on'),5000);
+  }
+
+  function openItem(opt){
+    const host=opt.host, mode=opt.mode||'edit';
+    if(!document.getElementById('is-style')){ const st=document.createElement('style'); st.id='is-style'; st.textContent=ISCSS; document.head.appendChild(st); }
+    let dim=host.querySelector('.is-dim'), el=host.querySelector('.is');
+    if(!el){ dim=document.createElement('div'); dim.className='is-dim'; el=document.createElement('div'); el.className='is'; el.setAttribute('role','dialog'); el.setAttribute('aria-label','일정 상세'); host.appendChild(dim); host.appendChild(el); }
+    const old=host.querySelector('.is-snack'); if(old) old.classList.remove('on');
+    const src=opt.item, srcDay=opt.day;
+    const srcList=()=>opt.getList(srcDay);
+    const d={ place:src.place, day:srcDay, fixed:!!src.fixed, start:src.start, dur:src.dur||60, memo:src.memo||'', links:clone(src.links||[]),
+              idx:srcList().indexOf(src) };
+    const orig=JSON.stringify(d);
+    const dirty=()=>JSON.stringify(d)!==orig;
+    let err='';
+
+    // 저장했을 때의 결과를 복사본으로 미리 계산
+    function simulate(){
+      const lists={}; const days=[...new Set([srcDay,d.day])];
+      days.forEach(k=>lists[k]=clone(opt.getList(k)));
+      const anchors={}; days.forEach(k=>anchors[k]=anchorOf(opt.getList(k)));
+      const from=lists[srcDay]; const i=from.findIndex(x=>x.id===src.id); const me=from.splice(i,1)[0];
+      Object.assign(me,{place:d.place,fixed:d.fixed,start:d.start,dur:d.dur,memo:d.memo,links:d.links});
+      if(d.day!==srcDay){
+        const to=lists[d.day]; const timedTo=to.filter(timed);
+        if(!me.fixed && me.start!=null) me.start = timedTo.length? Math.max(...timedTo.map(end)) : (me.start);
+        to.push(me);
+        if(me.fixed && me.start!=null) to.sort((a,b)=>(a.start??1e9)-(b.start??1e9));
+      } else from.splice(Math.max(0,Math.min(d.idx,from.length)),0,me);
+      days.forEach(k=>cascade(lists[k], anchors[k]));
+      return {lists,me};
+    }
+    function preview(){
+      if(mode!=='edit'||!dirty()) return '';
+      const {lists,me}=simulate(); const before={}; opt.getList(srcDay).concat(d.day!==srcDay?opt.getList(d.day):[]).forEach(x=>before[x.id]=x.start);
+      const moved=Object.values(lists).flat().filter(x=>x.id!==src.id && before[x.id]!==undefined && before[x.id]!==x.start).length;
+      const parts=[];
+      if(d.day!==srcDay) parts.push(`${opt.days[d.day].label} 맨 끝으로 옮겨요${me.start!=null?` (${fmt(me.start)})`:''}`);
+      if(moved) parts.push(`뒤 일정 ${moved}개 시간이 바뀌어요`);
+      const ov=lists[d.day].some(x=>x.overlap);
+      return parts.length||ov ? `저장하면 ${parts.join(' · ')||'이렇게 바뀌어요'}${ov?' · <span class="ov">📌 일정과 시간 겹침</span>':''}` : '';
+    }
+    function render(){
+      const ro=mode==='view', wish=mode==='wish';
+      const timeBlock = wish||ro ? '' : `
+        <div class="is-lbl">일차</div>
+        <div class="is-chips">${opt.days.map((x,i)=>`<button type="button" class="${i===d.day?'on':''}" data-is-day="${i}">${esc(x.label)}</button>`).join('')}</div>
+        <div class="is-row" style="margin-top:8px"><span class="k">📌 시간 고정<small>켜면 앞 일정이 바뀌어도 이 시간을 지켜요</small></span>
+          <button type="button" class="is-tgh" data-is="pin" role="switch" aria-checked="${d.fixed}" aria-label="시간 고정"><span class="is-tg ${d.fixed?'on':''}"></span></button></div>
+        <div class="is-lbl">시간${d.start!=null?` · ${fmt(d.start)} – ${fmt(d.start+d.dur)}`:''} <small>시작을 직접 바꾸면 📌가 켜져요</small></div>
+        ${d.start==null
+          ? `<div class="is-notime">시간 미정이에요<button type="button" data-is="settime">시간 정하기</button></div>`
+          : `<div class="is-row" style="min-height:44px"><div class="is-time"><input type="time" id="isStart" value="${fmt(d.start)}" step="300" aria-label="시작 시간"></div>
+               <div class="is-step"><button type="button" data-is-dd="-30" aria-label="30분 줄이기">−30</button><span>${durLabel(d.dur)}</span><button type="button" data-is-dd="30" aria-label="30분 늘리기">+30</button></div></div>
+             <div class="is-durchips">${[30,60,90,120].map(m=>`<button type="button" class="${d.dur===m?'on':''}" data-is-dur="${m}">${durLabel(m)}</button>`).join('')}</div>`}`;
+      const links=d.links.map((l,i)=>{ const s=linkSource(l.url)||{name:'링크',ic:'🔗',c:'#6E6F73'}; return `<li class="is-link">
+          <span class="is-src" style="background:${s.c}" aria-hidden="true">${s.ic}</span>
+          <span class="tx"><small>${esc(s.name)}${s.host?` · ${esc(s.host)}`:''}</small>
+            ${ro ? `<span class="ttl-ro">${esc(l.title||shortUrl(l.url))}</span>`
+                 : `<input value="${esc(l.title)}" placeholder="제목 (자동으로 불러올 예정)" data-is-ltitle="${i}" aria-label="링크 제목" maxlength="40">`}
+            <span class="u">${esc(shortUrl(l.url))}</span></span>
+          <a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.name)} 열기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+          ${ro?'':`<button type="button" class="lx" data-is-ldel="${i}" aria-label="링크 삭제">${X.replace(/22/g,'18')}</button>`}</li>`; }).join('');
+      const list=srcList();
+      el.innerHTML=`<div class="is-grab"></div>
+        <div class="is-head">${ro?`<div class="is-place-ro">${esc(d.place)}</div>`:`<input class="is-place" id="isPlace" value="${esc(d.place)}" aria-label="장소 / 할 일" maxlength="30">`}
+          <button type="button" class="is-x" data-is="close" aria-label="닫기">${X}</button></div>
+        <div class="is-body">
+          ${(ro||wish)&&d.start!=null?`<p class="is-sub">${d.fixed?'📌 ':''}${fmt(d.start)} – ${fmt(d.start+d.dur)}</p>`:''}
+          ${wish?`<p class="is-sub">가고 싶은 곳 · 날짜와 시간이 아직 없어요</p>`:''}
+          ${timeBlock}
+          <div class="is-lbl">링크 <small>${d.links.length}/${LINK_MAX}</small></div>
+          ${d.links.length?`<ul class="is-links">${links}</ul>`:(ro?'<p class="is-hint">링크가 없어요</p>':'')}
+          ${!ro&&d.links.length<LINK_MAX?`<div class="is-addlink"><input id="isLink" type="url" inputmode="url" placeholder="블로그 · 인스타 · 지도 링크 붙여넣기" aria-label="링크 붙여넣기"><button type="button" data-is="addlink" disabled>추가</button></div>
+            ${err?`<p class="is-err">${err}</p>`:'<p class="is-hint">누르면 그 앱이나 브라우저로 열려요</p>'}`:''}
+          <div class="is-lbl">메모</div>
+          ${ro?`<p class="is-memo-ro">${esc(d.memo)||'<span style="color:#B6B7BB">메모가 없어요</span>'}</p>`:`<textarea class="is-memo" id="isMemo" placeholder="예약번호, 입구 위치, 주문할 메뉴" maxlength="200">${esc(d.memo)}</textarea>`}
+          ${mode==='edit'?`<div class="is-row"><span class="k">순서</span><span class="is-order"><button type="button" data-is-mv="-1" ${d.day!==srcDay||d.idx<=0?'disabled':''}>↑ 위로</button><button type="button" data-is-mv="1" ${d.day!==srcDay||d.idx>=list.length-1?'disabled':''}>↓ 아래로</button></span></div>
+            <button type="button" class="is-del" data-is="del">이 일정 삭제</button>`:''}
+          ${wish?`<div class="is-lbl">일정에 넣기 <small>그날 맨 끝에 이어 붙어요</small></div><div class="is-chips">${opt.days.map((x,i)=>`<button type="button" data-is-wish="${i}">${esc(x.label)}</button>`).join('')}</div>`:''}
+        </div>
+        ${mode==='view'?'':`<div class="is-foot"><p class="is-prev" id="isPrev">${preview()}</p><button type="button" class="is-save" data-is="save" ${dirty()&&d.place.trim()?'':'disabled'}>저장</button></div>`}`;
+      bind();
+    }
+    function soft(){ const p=el.querySelector('#isPrev'); if(p) p.innerHTML=preview(); const sv=el.querySelector('[data-is="save"]'); if(sv) sv.disabled=!(dirty()&&d.place.trim()); }
+    function bind(){
+      const pl=el.querySelector('#isPlace'); if(pl) pl.oninput=()=>{ d.place=pl.value; soft(); };
+      const me=el.querySelector('#isMemo'); if(me) me.oninput=()=>{ d.memo=me.value; soft(); };
+      const ts=el.querySelector('#isStart'); if(ts) ts.onchange=()=>{ if(!ts.value) return; d.start=parse(ts.value); d.fixed=true; render(); };
+      el.querySelectorAll('[data-is-ltitle]').forEach(inp=>inp.oninput=()=>{ d.links[+inp.dataset.isLtitle].title=inp.value; soft(); });
+      const li=el.querySelector('#isLink');
+      if(li){ const btn=el.querySelector('[data-is="addlink"]');
+        li.oninput=()=>{ btn.disabled=!li.value.trim(); };
+        li.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); addLink(li.value); } };
+        li.onpaste=()=>setTimeout(()=>addLink(li.value),0); }
+    }
+    function addLink(v){
+      v=(v||'').trim(); if(!v) return;
+      if(!/^https?:\/\//i.test(v)) v='https://'+v;
+      if(!linkSource(v)){ err='링크 주소가 맞는지 확인해 주세요'; render(); return; }
+      if(d.links.length>=LINK_MAX){ err=`링크는 ${LINK_MAX}개까지 넣을 수 있어요`; render(); return; }
+      err=''; d.links.push({url:v,title:''}); render();
+      const ins=el.querySelectorAll('[data-is-ltitle]'); if(ins.length) ins[ins.length-1].focus({preventScroll:true});
+    }
+    function commit(){
+      const {lists}=simulate();
+      Object.entries(lists).forEach(([k,arr])=>{
+        const real=opt.getList(+k); const byId=Object.fromEntries(real.map(x=>[x.id,x]));
+        const next=arr.map(x=>{ const r=byId[x.id]||src; Object.assign(r,x); return r; });
+        real.splice(0,real.length,...next);
+      });
+    }
+    function close(force){
+      if(!force && mode!=='view' && dirty()){
+        const dlg=document.createElement('div'); dlg.className='is-dlg'; dlg.setAttribute('role','alertdialog');
+        dlg.innerHTML='<div><b>고친 내용을 버릴까요?</b><p>저장하지 않은 내용은 사라져요.</p><span><button type="button" class="k">계속 고치기</button><button type="button" class="d">버리기</button></span></div>';
+        host.appendChild(dlg);
+        dlg.querySelector('.k').onclick=()=>dlg.remove();
+        dlg.querySelector('.d').onclick=()=>{ dlg.remove(); close(true); };
+        return;
+      }
+      el.classList.remove('on'); dim.classList.remove('on'); host.scrollTop=0;
+    }
+    el.onclick=e=>{
+      const t=e.target;
+      const dy=t.closest('[data-is-day]'); if(dy){ d.day=+dy.dataset.isDay; render(); return; }
+      const du=t.closest('[data-is-dur]'); if(du){ d.dur=+du.dataset.isDur; render(); return; }
+      const dd=t.closest('[data-is-dd]'); if(dd){ d.dur=Math.max(15,d.dur+ +dd.dataset.isDd); render(); return; }
+      const mv=t.closest('[data-is-mv]'); if(mv){ d.idx=Math.max(0,Math.min(srcList().length-1,d.idx+ +mv.dataset.isMv)); render(); return; }
+      const ld=t.closest('[data-is-ldel]'); if(ld){ d.links.splice(+ld.dataset.isLdel,1); err=''; render(); return; }
+      const wd=t.closest('[data-is-wish]'); if(wd){ const day=+wd.dataset.isWish; Object.assign(src,{place:d.place,memo:d.memo,links:d.links}); close(true); opt.onAddToDay&&opt.onAddToDay(day,src); return; }
+      const a=t.closest('[data-is]'); if(!a) return;
+      const k=a.dataset.is;
+      if(k==='close') close(false);
+      if(k==='pin'){ d.fixed=!d.fixed; render(); }
+      if(k==='settime'){ const live=opt.getList(d.day).filter(timed); d.start= live.length?Math.max(...live.map(end)):9*60; render(); }
+      if(k==='addlink') addLink(el.querySelector('#isLink').value);
+      if(k==='save'){ if(!d.place.trim()) return; commit(); close(true); opt.onChange&&opt.onChange({type:'save',day:d.day}); snack(host,'저장했어요'); }
+      if(k==='del'){
+        const real=srcList(); const before=real.slice(); const snap=clone(real); const anchor=anchorOf(real);
+        real.splice(real.indexOf(src),1); cascade(real,anchor);
+        close(true); opt.onChange&&opt.onChange({type:'delete',day:srcDay});
+        const booking=src.from==='booking'||(src.tags||[]).some(x=>x==='항공'||x==='숙소');
+        snack(host,'삭제했어요'+(booking?'\n항공·숙소 탭 정보는 그대로 남아요':''),()=>{
+          before.forEach((x,i)=>Object.assign(x,snap[i])); real.splice(0,real.length,...before);
+          opt.onChange&&opt.onChange({type:'undo',day:srcDay});
+        });
+      }
+    };
+    dim.onclick=()=>close(false);
+    render();
     requestAnimationFrame(()=>{ dim.classList.add('on'); el.classList.add('on'); });
   }
 
-  window.Schedule={ fmt, parse, end, durLabel, cascade, markOverlaps, anchorOf };
-  window.QuickAdd={ open, get lastDur(){return lastDur;} };
+  window.Schedule={ fmt, parse, end, durLabel, cascade, markOverlaps, anchorOf, linkSource };
+  window.QuickAdd={ open, refresh(){ qaRefresh&&qaRefresh(); }, get lastDur(){return lastDur;} };
+  window.ItemSheet={ open:openItem, snack };
 })();
 /* ===== END shared/schedule.js ===== */
 </script>
@@ -548,7 +823,7 @@ const TRIPS={
         {id:'a2',place:'라피트 특급 → 난바',start:T('11:30'),dur:60,fixed:false},
         {id:'a3',place:'호텔 체크인 · 짐 맡기기',start:T('15:00'),dur:60,fixed:true,tags:['숙소']} ],
       [ {id:'b1',place:'유니버설 스튜디오 재팬',start:T('09:00'),dur:510,fixed:true,tags:['서류']},
-        {id:'b2',place:'도톤보리 저녁',start:T('17:30'),dur:120,fixed:false,memo:'구리코 간판 앞에서 사진'},
+        {id:'b2',place:'도톤보리 저녁',start:T('17:30'),dur:120,fixed:false,memo:'구리코 간판 앞에서 사진',links:[{url:'https://blog.naver.com/osaka_eats/223401',title:'도톤보리 오코노미야키 맛집 정리'},{url:'https://maps.app.goo.gl/dotonbori-osaka',title:''}]},
         {id:'b3',place:'우메다 스카이 빌딩 전망대',start:T('19:30'),dur:120,fixed:false} ],
       [],
       [ {id:'d1',place:'호텔 체크아웃',start:T('11:00'),dur:60,fixed:true,tags:['숙소']} ] ],
@@ -571,14 +846,14 @@ function render(){
       + (list.length ? `<ol class="tl">${list.map((it,k)=>`<li><div class="rail"><span class="n">${k+1}</span><span class="ln"></span></div>
           <button class="card ${it.nw?'nw':''} ${it.moved?'moved':''}" data-item="${it.id}">
             <span class="time">${it.fixed?'<span class="pin" title="시간 고정">📌</span>':''}${fmt(it.start)} – ${fmt(end(it))} <span class="dur">· ${durLabel(it.dur)}</span></span>
-            <b>${it.place}</b>${it.memo?`<p class="memo">${it.memo}</p>`:''}
+            <b>${it.place}</b>${it.memo?`<p class="memo">${it.memo}</p>`:''}${it.links&&it.links.length?`<p class="memo">🔗 링크 ${it.links.length}개</p>`:''}
             <span class="tags">${(it.tags||[]).map(x=>`<span class="tag">${x}</span>`).join('')}${it.overlap?'<span class="tag over">시간 겹침</span>':''}</span>
           </button></li>`).join('')}</ol>`
         : `<div class="empty-day">이날은 아직 일정이 없어요.<br>첫 일정부터 적으면 다음 시간은 이어서 채워져요.</div>`)
       + `<button class="add-line" data-add><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>일정 추가</button>`;
     list.forEach(it=>it.moved=false);
   } else if(S.tab==='wish'){
-    b.innerHTML = t.wish.length ? t.wish.map(w=>`<div class="wish ${w.nw?'nw':''}"><b>${w.place}</b><button data-todo="2-2 일정에 넣기 (일차 · 시간 선택)">일정에 넣기</button></div>`).join('')
+    b.innerHTML = t.wish.length ? t.wish.map(w=>`<button class="wish ${w.nw?'nw':''}" data-wish="${w.id}" style="width:100%;text-align:left"><b>${w.place}</b><span class="tag">일정에 넣기 ›</span></button>`).join('')
       : `<p class="placeholder">날짜 · 시간 없이 담긴 장소가 여기 모여요.</p>`;
   } else {
     const arr = S.tab==='stay'?t.stay:t.docs;
@@ -590,6 +865,7 @@ document.getElementById('body').addEventListener('click',e=>{
   const d=e.target.closest('[data-day]'); if(d){ S.day=+d.dataset.day; render(); return; }
   if(e.target.closest('[data-add]')){ openQuick('osaka',S.day); return; }
   const it=e.target.closest('[data-item]'); if(it){ openItem(it.dataset.item); return; }
+  const w=e.target.closest('[data-wish]'); if(w){ openWish(w.dataset.wish); return; }
 });
 
 /* ---------- 시트 열고 닫기 ---------- */
@@ -625,51 +901,31 @@ function openQuick(tripKey, day){
     days:t.days.map(l=>({label:l})), day,
     getList:d=>t.plan[d],
     onAdd:(d,item)=>{ t.plan[d].push(item); if(tripKey==='osaka'){ S.day=d; render(); } },
+    onItemTap:(d,item)=>{ if(tripKey==='osaka') openItem(item.id,true); else toast('후쿠오카 여행은 프로토타입에서 상세를 생략했어요'); },
     onDone:(n,d)=>{ if(!n) return; if(tripKey==='osaka'){ S.tab='plan'; S.day=d; render(); toast(`일정 ${n}개를 추가했어요`); } else toast(`${t.name}에 일정 ${n}개를 담았어요`); },
   });
 }
 
-/* ---------- 일정 상세: 시간 · 소요 시간 · 📌 · 순서 · 삭제 ---------- */
+/* ---------- 일정 상세 시트 (플로우 2-2-1, 공통 ItemSheet) ---------- */
 function findItem(id){ const t=trip(); for(let d=0;d<t.plan.length;d++){ const i=t.plan[d].findIndex(x=>x.id===id); if(i>=0) return {d,i,list:t.plan[d],it:t.plan[d][i]}; } }
-let openId=null;
-function openItem(id){ openId=id; drawItem(); openSheet('itemSheet'); }
-function drawItem(){
-  const f=findItem(openId); if(!f) return closeSheets();
-  const {it,i,list}=f;
-  document.getElementById('itemSheet').innerHTML=`<div class="grab"></div>
-    <button class="x" data-close aria-label="닫기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    <h2 style="padding-right:40px">${it.place}</h2>
-    <p class="it-time">${it.fixed?'📌 ':''}${fmt(it.start)} – ${fmt(end(it))}</p>
-    ${it.overlap?'<p class="over-note">앞뒤 일정과 시간이 겹쳐요. 시간을 바꾸거나 순서를 옮겨 주세요.</p>':''}
-    <div style="margin-top:8px">
-      <div class="row-set"><label for="itStart">시작 시간<small>직접 바꾸면 📌 시간 고정이 켜져요</small></label><input type="time" id="itStart" value="${fmt(it.start)}" step="300"></div>
-      <div class="row-set"><span class="k">소요 시간</span><span class="stepper"><button data-dur="-30" aria-label="30분 줄이기">−30</button><span>${durLabel(it.dur)}</span><button data-dur="30" aria-label="30분 늘리기">+30</button></span></div>
-      <div class="row-set"><span class="k">📌 시간 고정<small>켜면 앞 일정이 바뀌어도 이 시간을 지켜요.<br>끄면 앞 일정이 끝나는 시간에 이어 붙어요.</small></span>
-        <button class="toggle-hit" data-pin role="switch" aria-checked="${it.fixed}" aria-label="시간 고정"><span class="toggle ${it.fixed?'on':''}"></span></button></div>
-      <div class="row-set"><span class="k">순서</span><span class="order-btns"><button data-move="-1" ${i===0?'disabled':''}>↑ 위로</button><button data-move="1" ${i===list.length-1?'disabled':''}>↓ 아래로</button></span></div>
-    </div>
-    <button class="del" data-del>이 일정 삭제</button>`;
+function openItem(id, fromQuick){
+  const f=findItem(id); if(!f) return;
+  ItemSheet.open({ host:document.getElementById('frame'), mode:'edit', days:trip().days.map(l=>({label:l})), day:f.d, item:f.it,
+    getList:d=>trip().plan[d],
+    onChange:ev=>{ if(ev.type!=='undo') S.day=ev.day; render(); QuickAdd.refresh(); } });
 }
-function change(fn,msg){
-  const f=findItem(openId); const before=JSON.parse(JSON.stringify(f.list)); const anchor=anchorOf(f.list);
-  const prevStarts=Object.fromEntries(f.list.map(x=>[x.id,x.start]));
-  fn(f);
-  cascade(f.list, anchor);
-  const movedN=f.list.filter(x=>x.id!==openId && prevStarts[x.id]!==undefined && prevStarts[x.id]!==x.start);
-  movedN.forEach(x=>x.moved=true);
-  S.undo={d:f.d,list:before};
-  render(); drawItem();
-  showSnack(msg + (movedN.length?` · 뒤 일정 ${movedN.length}개가 함께 움직였어요`:''));
+function openWish(id){
+  const t=trip(); const w=t.wish.find(x=>x.id===id); if(!w) return;
+  ItemSheet.open({ host:document.getElementById('frame'), mode:'wish', days:t.days.map(l=>({label:l})), day:0, item:w,
+    getList:()=>t.wish,
+    onAddToDay:(day,item)=>{
+      t.wish.splice(t.wish.indexOf(item),1);
+      const live=t.plan[day].filter(x=>x.start!=null&&x.status!=='skipped');
+      t.plan[day].push(Object.assign(item,{start:live.length?Math.max(...live.map(end)):9*60,dur:60,fixed:false,nw:true}));
+      cascade(t.plan[day],anchorOf(t.plan[day]));
+      S.tab='plan'; S.day=day; render(); ItemSheet.snack(document.getElementById('frame'),`${t.days[day]} 맨 끝에 넣었어요 · 시간은 일정을 눌러 바꿀 수 있어요`);
+    } });
 }
-document.getElementById('itemSheet').addEventListener('click',e=>{
-  if(e.target.closest('[data-pin]')) return change(f=>{ f.it.fixed=!f.it.fixed; }, '');
-  const du=e.target.closest('[data-dur]'); if(du) return change(f=>{ f.it.dur=Math.max(15,f.it.dur+ +du.dataset.dur); }, '소요 시간을 바꿨어요');
-  const mv=e.target.closest('[data-move]'); if(mv) return change(f=>{ const to=f.i+ +mv.dataset.move; f.list.splice(f.i,1); f.list.splice(to,0,f.it); }, '순서를 바꿨어요');
-  if(e.target.closest('[data-del]')){ const f=findItem(openId); const before=JSON.parse(JSON.stringify(f.list)); const anchor=anchorOf(f.list); f.list.splice(f.i,1); cascade(f.list,anchor); S.undo={d:f.d,list:before}; closeSheets(); render(); showSnack('일정을 삭제했어요'); }
-});
-document.getElementById('itemSheet').addEventListener('change',e=>{
-  if(e.target.id==='itStart'){ const v=Schedule.parse(e.target.value); change(f=>{ f.it.start=v; f.it.fixed=true; }, '시작 시간을 바꿨어요 · 📌 고정'); }
-});
 
 /* ---------- 붙여넣기 · 캡처 → AI 인식 ---------- */
 document.getElementById('gallery').onclick=e=>{ const p=e.target.closest('[data-shot]'); if(!p) return; S.shot=p.dataset.shot; document.querySelectorAll('#gallery .ph').forEach(x=>x.classList.toggle('sel',x===p)); };
@@ -758,7 +1014,7 @@ document.getElementById('saveBtn').onclick=()=>{
     t.docs.push({label:`하루카스 300 입장권 · ${own}`,nw:true});
     S.tab='plan'; S.day=2; render(); toast('3일차 일정과 문서 탭에 넣었어요');
   } else {
-    t.wish.push({place:'구로몬 시장',nw:true}); S.tab='wish'; render(); toast('가고 싶은 곳에 넣었어요');
+    t.wish.push({id:'w'+Date.now(),place:'구로몬 시장',nw:true,links:[{url:'https://www.instagram.com/p/kuromon-market',title:''}]}); S.tab='wish'; render(); toast('가고 싶은 곳에 넣었어요');
   }
 };
 
@@ -775,9 +1031,9 @@ document.getElementById('resetTip').onclick=e=>{ e.preventDefault(); try{ localS
 /* ---------- 스위치 · 스낵바 · 토스트 ---------- */
 document.getElementById('aiSwitch').onclick=e=>{ const b=e.target.closest('[data-ai]'); if(!b) return; S.ai=b.dataset.ai; document.querySelectorAll('#aiSwitch button').forEach(x=>x.classList.toggle('on',x===b)); };
 let st;
-function showSnack(msg){ if(!msg){ const f=findItem(openId); msg=f&&f.it.fixed?'📌 시간 고정을 켰어요':'시간 고정을 껐어요 · 앞 일정에 이어 붙어요'; }
+function showSnack(msg){
   document.getElementById('snackMsg').textContent=msg; const s=document.getElementById('snack'); s.classList.toggle('top',!!document.querySelector('.sheet.on')); s.classList.add('show'); clearTimeout(st); st=setTimeout(()=>s.classList.remove('show'),4000); }
-document.getElementById('undo').onclick=()=>{ if(S.undo){ trip().plan[S.undo.d]=S.undo.list; S.undo=null; render(); if(openId&&findItem(openId)) drawItem(); } document.getElementById('snack').classList.remove('show'); toast('되돌렸어요'); };
+document.getElementById('undo').onclick=()=>{ if(S.undo){ trip().plan[S.undo.d]=S.undo.list; S.undo=null; render(); } document.getElementById('snack').classList.remove('show'); toast('되돌렸어요'); };
 let tt;
 function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),2400); }
 
