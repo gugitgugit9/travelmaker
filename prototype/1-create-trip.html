@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>여행 만들기 · 첫 정보 담기</title>
+<title>여행 만들기</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* 시각 기준: docs/design/nol.md (모바일 값만) + CLAUDE.md 디자인 규칙 */
@@ -129,7 +129,7 @@ button:disabled{cursor:default}
 .days button.start span,.days button.end span{background:var(--primary);color:var(--white);font-weight:700}
 .days .sun{color:var(--n-strong1)}
 
-/* ---------- 5 첫 정보 담기 ---------- */
+/* ---------- 3/3 어떻게 시작할까요? ---------- */
 .trip-pill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:9999px;background:var(--n-weak);border:1px solid var(--n-weak2);font-size:13px;font-weight:600;color:var(--n-strong1);margin-bottom:16px}
 .trip-pill b{color:var(--n-main)}
 .ways{margin-top:24px;display:flex;flex-direction:column;gap:12px}
@@ -177,6 +177,46 @@ button:disabled{cursor:default}
 .load-steps li.done{color:var(--n-strong1)}
 .load-steps li.done::before{background:var(--primary);border-color:var(--primary)}
 .load-steps li.now{color:var(--n-main);font-weight:600}
+
+/* ---------- 붙여넣기 · 사진 고르기 · 직접 일정 적기 (페이지) ---------- */
+.paste-box.big{width:100%;display:block;min-height:280px;margin-top:20px;background:var(--white);color:var(--n-main);font-size:14px}
+.paste-box.big:focus{border:2px solid var(--primary);padding:13px}
+.gallery .ph{cursor:pointer}
+#write{padding-bottom:0}
+.wr-days{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 20px 10px;flex:none;border-bottom:1px solid var(--n-weak2)}
+.wr-days::-webkit-scrollbar{display:none}
+.wr-days button{flex:none;min-height:40px;padding:0 12px;border-radius:9999px;background:var(--n-weak);font-size:13px;font-weight:600;color:var(--n-strong1)}
+.wr-days button.on{background:var(--n-main);color:var(--white)}
+.wr-days button i{font-style:normal;margin-left:4px;font-size:11px;opacity:.8}
+.wr-body{padding-top:12px}
+.wr-orig{border:1px dashed var(--n-weak3);border-radius:14px;padding:0 14px;margin-bottom:12px;font-size:13px;color:var(--n-strong1)}
+.wr-orig summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.wr-orig div{padding-bottom:12px;line-height:19px}
+.wr-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.wr-list button{width:100%;text-align:left;display:flex;gap:12px;align-items:center;border:1px solid var(--n-weak3);border-radius:14px;padding:12px 14px;min-height:56px}
+.wr-list button.nw{border-color:var(--primary-weak2);background:var(--primary-weak);animation:wrIn .3s var(--ease)}
+@keyframes wrIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.wr-list button.nw{animation:none}}
+.wr-list .t{flex:none;width:112px;white-space:nowrap;font-size:13px;font-weight:700;color:var(--n-strong1)}
+.wr-list .p{flex:1;font-size:15px;font-weight:600;word-break:keep-all}
+.wr-list .m{flex:none;color:var(--n-weak4)}
+.wr-empty{padding:28px 8px;text-align:center;font-size:14px;line-height:21px;color:var(--n-strong1)}
+.wr-input{flex:none;border-top:1px solid var(--n-weak2);padding:12px 20px calc(16px + env(safe-area-inset-bottom));background:var(--white);display:flex;flex-direction:column;gap:8px;box-shadow:0 -4px 12px rgba(0,0,0,.04)}
+.wr-place{height:52px;border-radius:14px;border:1px solid var(--n-weak3);display:flex;align-items:center;padding:0 14px}
+.wr-place:focus-within{border:2px solid var(--primary);padding:0 13px}
+.wr-place input{flex:1;min-width:0;border:0;outline:0;font-size:16px;background:none}
+.wr-row{display:flex;flex-direction:column;gap:8px}
+.wr-time{display:flex;align-items:center;gap:8px;font-size:14px}
+.wr-time .auto{font-weight:700;font-size:15px}
+.wr-time small{color:var(--n-strong1);font-size:12px}
+.wr-time input{height:40px;border-radius:10px;border:1px solid var(--n-weak3);padding:0 8px;font-size:15px;font-weight:700}
+.wr-time .chg{min-height:40px;padding:0 8px;font-size:13px;font-weight:700;color:var(--primary)}
+.wr-durs{display:flex;gap:6px;flex-wrap:wrap}
+.wr-durs button{min-height:40px;padding:0 12px;border-radius:9999px;border:1px solid var(--n-weak3);background:var(--white);font-size:13px;font-weight:600;color:var(--n-strong1)}
+.wr-durs button.on{background:var(--n-main);border-color:var(--n-main);color:var(--white)}
+.wr-add{height:48px}
+.wr-add:not(:disabled){border-color:var(--n-main);background:var(--n-main);color:var(--white)}
+.wr-add:disabled{color:var(--n-weak4)}
 
 /* ---------- 7-1 결과 ---------- */
 .src{margin-top:16px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--n-weak);font-size:13px;color:var(--n-strong1)}
@@ -372,7 +412,7 @@ button:disabled{cursor:default}
       <section class="screen" id="dest" data-tag="1 · 여행 만들기 · 목적지">
         <div class="bar">
           <button class="back" data-back aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
-          <div class="progress"><span class="on"></span><span></span></div><span class="step">1/2</span>
+          <div class="progress"><span class="on"></span><span></span><span></span></div><span class="step">1/3</span>
         </div>
         <div class="body">
           <h1 class="q">어디로 떠나세요?</h1>
@@ -393,7 +433,7 @@ button:disabled{cursor:default}
       <section class="screen" id="date" data-tag="1 · 여행 만들기 · 날짜">
         <div class="bar">
           <button class="back" data-back aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
-          <div class="progress"><span class="on"></span><span class="on"></span></div><span class="step">2/2</span>
+          <div class="progress"><span class="on"></span><span class="on"></span><span></span></div><span class="step">2/3</span>
         </div>
         <div class="body">
           <h1 class="q"><span class="dest-name">오사카</span>, 언제 가세요?</h1>
@@ -415,27 +455,28 @@ button:disabled{cursor:default}
         <div class="foot"><button class="btn-primary" id="dateNext" disabled data-go="first">다음</button></div>
       </section>
 
-      <!-- 5 첫 정보 담기 -->
-      <section class="screen" id="first" data-tag="1 · 첫 정보 담기">
+      <!-- 3/3 어떻게 시작할까요? -->
+      <section class="screen" id="first" data-tag="1 · 어떻게 시작할까요? 3/3">
         <div class="bar">
           <button class="back" data-back aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+          <div class="progress"><span class="on"></span><span class="on"></span><span class="on"></span></div><span class="step">3/3</span>
         </div>
         <div class="body">
           <span class="trip-pill"><b class="trip-title">오사카 3박 4일</b></span>
-          <h1 class="q">첫 정보를 담아볼까요?</h1>
+          <h1 class="q">어떻게 시작할까요?</h1>
           <p class="q-sub">직접 적거나, 예약 메일 · 캡처를 넣으면 일정 · 항공 · 숙소 · 서류로 나눠서 정리해 드려요.</p>
           <div class="ways">
-            <button class="way main" data-direct>
+            <button class="way main" data-go="write">
               <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></span>
               <span><b>직접 입력</b><small>장소와 할 일을 적으면 다음 시간은 이어서 채워져요</small></span>
               <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg>
             </button>
-            <button class="way" data-sheet="pasteSheet">
+            <button class="way" data-go="paste">
               <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></span>
               <span><b>붙여넣기</b><small>예약 확인 메일, 메모, 단톡방 글을 복사해서 붙여넣어요</small></span>
               <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg>
             </button>
-            <button class="way" data-sheet="shotSheet">
+            <button class="way" data-go="photo">
               <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="9" cy="11" r="2"/><path d="m21 17-5-5-9 8"/></svg></span>
               <span><b>캡처</b><small>예약 화면이나 입장권 캡처를 앨범에서 골라요</small></span>
               <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg>
@@ -443,33 +484,55 @@ button:disabled{cursor:default}
           </div>
         </div>
         <div class="foot">
-          <button class="btn-text" data-save="empty">나중에 담기</button>
+          <button class="btn-text" data-save="empty">나중에 할게요</button>
         </div>
+      </section>
 
-        <div class="dim" id="dim"></div>
-        <div class="sheet" id="pasteSheet" role="dialog" aria-label="붙여넣기">
-          <div class="grab"></div>
-          <h2>붙여넣기</h2>
-          <p class="s">복사한 내용을 붙여넣었어요. (프로토타입 예시: 호텔 예약 확인 메일)</p>
-          <textarea class="paste-box" id="pasteText" aria-label="붙여넣은 내용">[예약 확정] 호텔 난바 그랜드 (예시)
-예약번호: HN-20260315-0412
-투숙객: 나 외 3명
-체크인: 2026년 3월 15일(일) 15:00
-체크아웃: 2026년 3월 18일(수) 11:00
-객실: 패밀리룸 1실 · 3박
-주소: 오사카시 주오구 난바 (예시)</textarea>
-          <button class="btn-primary" data-read="paste">이 내용 읽기</button>
+      <!-- 붙여넣기 (페이지) -->
+      <section class="screen" id="paste" data-tag="1 · 붙여넣기">
+        <div class="bar"><button class="back" data-back aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button></div>
+        <div class="body">
+          <h1 class="q">복사한 내용을<br>붙여넣어 주세요</h1>
+          <p class="q-sub">예약 확인 메일, 메모, 단톡방 글 모두 돼요.</p>
+          <textarea class="paste-box big" id="pasteText" aria-label="붙여넣을 내용" placeholder="여기를 길게 눌러 붙여넣거나, 아래 버튼을 눌러요"></textarea>
+          <button class="btn-ghost" id="pasteBtn" style="margin-top:10px">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1"/></svg>&nbsp;복사한 내용 붙여넣기</button>
+          <p class="q-sub" style="font-size:12px;margin-top:6px">프로토타입: 버튼을 누르면 예시(호텔 예약 확인 메일)가 들어가요</p>
         </div>
-        <div class="sheet" id="shotSheet" role="dialog" aria-label="캡처 고르기">
-          <div class="grab"></div>
-          <h2>캡처 고르기</h2>
-          <p class="s">앨범에서 고른 것처럼 보여요. (프로토타입 예시: 입장권 캡처)</p>
-          <div class="gallery">
-            <div class="ph usj sel"><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><b>유니버설 스튜디오 재팬 1일권</b><i style="width:80%"></i><i style="width:60%"></i><b>2026.03.16 · 4매</b></div>
+        <div class="foot"><button class="btn-primary" data-read="paste" id="readBtn" disabled>읽기</button></div>
+      </section>
+
+      <!-- 사진 고르기 (실제 앱은 휴대폰 기본 사진 선택 창) -->
+      <section class="screen" id="photo" data-tag="1 · 사진 고르기 (앨범 흉내)">
+        <div class="bar"><button class="back" data-back aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><span class="step" style="margin-left:auto">최근 항목</span></div>
+        <div class="body">
+          <p class="q-sub" style="margin-top:0">실제 앱에서는 휴대폰 사진 선택 창이 떠요. 여기서는 앨범을 흉내 냈어요.</p>
+          <div class="gallery" id="gallery">
+            <div class="ph usj sel" data-pick><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><b>유니버설 스튜디오 재팬 1일권</b><i style="width:80%"></i><i style="width:60%"></i><b>2026.03.16 · 4매</b></div>
             <div class="ph">풍경 사진</div><div class="ph">음식 사진</div>
             <div class="ph">메모 캡처</div><div class="ph">지도 캡처</div><div class="ph">셀카</div>
+            <div class="ph">영수증</div><div class="ph">스크린샷</div><div class="ph">가족 사진</div>
           </div>
-          <button class="btn-primary" data-read="shot">이 사진 담기</button>
+        </div>
+        <div class="foot"><button class="btn-primary" data-read="shot">이 사진 담기 (1장)</button></div>
+      </section>
+
+      <!-- 직접 일정 적기 (페이지) -->
+      <section class="screen" id="write" data-tag="1 · 직접 일정 적기">
+        <div class="bar"><button class="back" data-back aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><span class="trip-pill" style="margin:0 0 0 4px"><b class="trip-title">오사카 3박 4일</b></span></div>
+        <div class="wr-days" id="wrDays"></div>
+        <div class="body wr-body">
+          <details class="wr-orig" id="wrOrig" hidden><summary>원본 보기 (읽지 못한 내용)</summary><div id="wrOrigBody"></div></details>
+          <ol class="wr-list" id="wrList"></ol>
+        </div>
+        <div class="wr-input">
+          <label class="wr-place"><input id="wrPlace" placeholder="장소 / 할 일 (예: 간사이 공항 도착)" maxlength="30" autocomplete="off" aria-label="장소 / 할 일"></label>
+          <div class="wr-row">
+            <div class="wr-time" id="wrTime"></div>
+            <div class="wr-durs" id="wrDurs"></div>
+          </div>
+          <button class="btn-ghost wr-add" id="wrAdd" disabled>추가</button>
+          <button class="btn-primary" id="wrSave" disabled>저장하고 시작하기</button>
         </div>
       </section>
 
@@ -510,11 +573,11 @@ button:disabled{cursor:default}
         <div class="body">
           <div class="fail-ill"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h3"/><circle cx="16.5" cy="16.5" r="3.5" fill="#fff"/><path d="M15.3 15.3l2.4 2.4M17.7 15.3l-2.4 2.4"/></svg></div>
           <h1 class="q" style="margin-top:20px">자동으로 읽지 못했어요</h1>
-          <p class="q-sub">넣어주신 원본은 그대로 남겨둘게요.<br>일정은 직접 적어주시면 돼요.</p>
+          <p class="q-sub">넣어주신 원본은 그대로 남겨둘게요.<br>일정은 직접 적어주시면 돼요. 원본은 적는 화면 위에 접어 둘게요.</p>
           <div class="kept" id="kept"></div>
         </div>
         <div class="foot">
-          <button class="btn-primary" data-save="raw" data-input="1">직접 입력하기</button>
+          <button class="btn-primary" data-go-fail-write>직접 적기</button>
           <button class="btn-ghost" data-save="raw">원본만 저장하기</button>
         </div>
       </section>
@@ -605,7 +668,7 @@ button:disabled{cursor:default}
 
   <aside class="notes">
     <h2>프로토타입 메모</h2>
-    <p>플로우 <b>1장</b>: 여행 만들기 → 목적지 · 날짜 → 첫 정보 담기 → AI 자동 인식 → 결과 미리보기 / 원본만 저장</p>
+    <p>플로우 <b>1장</b>: 여행 만들기 → 목적지 1/3 · 날짜 2/3 → 어떻게 시작할까요? 3/3 → (직접 일정 적기 / 붙여넣기 · 사진 고르기 → AI 자동 인식 → 결과 미리보기 / 원본만 저장</p>
 
     <h3>인식 결과 (프로토타입 전용 스위치)</h3>
     <div class="switch" id="aiSwitch">
@@ -623,7 +686,10 @@ button:disabled{cursor:default}
     <ul id="order">
       <li data-s="dest">목적지 — 검색 또는 인기 여행지 칩</li>
       <li data-s="date">날짜</li>
-      <li data-s="first">첫 정보 담기 — 나중에 담기</li>
+      <li data-s="first">어떻게 시작할까요? 3/3 — 나중에 할게요</li>
+      <li data-s="write">직접 일정 적기 (페이지) — 저장하고 시작하기</li>
+      <li data-s="paste">붙여넣기 (페이지)</li>
+      <li data-s="photo">사진 고르기 (앨범 흉내 페이지)</li>
       <li data-s="loading">AI 자동 인식 (2초)</li>
       <li data-s="result">인식 결과 미리보기</li>
       <li data-s="fail">원본만 저장 · 직접 입력 유도</li>
@@ -641,7 +707,7 @@ button:disabled{cursor:default}
       <li>"+ 일행 추가"로 이름을 넣으면 주인 칩(모두 · 나 · 이름 · + 이름 추가)이 나타나요. 이미 있던 서류의 주인은 "나"로 그대로예요.</li>
       <li><b>'모두'</b>는 나중에 추가된 사람도 자동으로 포함해요.</li>
       <li>여행 상세: 처음 들어오면 공유 아이콘 아래 <b>말풍선 툴팁</b>(공유하거나 ✕로 닫으면 다시 안 떠요) · 일행이 처음 생겼으면 <b>"일행이 생겼어요"</b> 카드(한 번)</li>
-      <li>첫 정보 담기의 <b>직접 입력</b>(맨 위) → 이어서 추가 시트 → 저장하기</li>
+      <li>3/3에서 고르면 <b>바텀시트가 아니라 페이지</b>로 넘어가요 (CLAUDE.md "페이지 / 바텀시트"). 직접 일정 적기는 아래 입력부로 연달아 추가하고, 목록을 누르면 일정 상세 시트가 열려요. 읽지 못했어요 → 직접 적기는 원본이 위에 접혀 있어요.</li>
       <li>문서 탭: 일행이 나뿐이면 목록만, 2명 이상이면 이름별 묶음</li>
     </ul>
 
@@ -1164,7 +1230,9 @@ function show(id){
   document.querySelectorAll('#order li').forEach(li=>li.classList.toggle('cur',li.dataset.s===el.id));
   closeSheets();
   if(el.id==='date') renderCal();
-  if(el.id==='first') fillTrip();
+  if(el.id==='first'||el.id==='write') fillTrip();
+  if(el.id==='write') renderWrite();
+  if(el.id==='paste') updPaste();
   if(el.id==='loading') runLoading();
   if(el.id==='result') renderResult();
   if(el.id==='fail') renderFail();
@@ -1245,7 +1313,7 @@ document.getElementById('days').addEventListener('click',e=>{
 document.getElementById('prevM').onclick=()=>{ viewM--; if(viewM<0){viewM=11;viewY--;} renderCal(); };
 document.getElementById('nextM').onclick=()=>{ viewM++; if(viewM>11){viewM=0;viewY++;} renderCal(); };
 
-/* ---------- 5 첫 정보 담기 ---------- */
+/* ---------- 3/3 어떻게 시작할까요? ---------- */
 function tripTitle(){
   const d=S.dest||'오사카';
   if(S.start&&S.end){ const n=Math.round((S.end-S.start)/864e5); return n===0?`${d} 당일치기`:`${d} ${n}박 ${n+1}일`; }
@@ -1352,6 +1420,73 @@ document.getElementById('nameForm').addEventListener('submit',e=>{
 document.getElementById('nameDim').onclick=closeNameSheet;
 document.querySelector('[data-name-close]').onclick=closeNameSheet;
 
+/* ---------- 붙여넣기 페이지 ---------- */
+const SAMPLE_PASTE=`[예약 확정] 호텔 난바 그랜드 (예시)
+예약번호: HN-20260315-0412
+투숙객: 나 외 3명
+체크인: 2026년 3월 15일(일) 15:00
+체크아웃: 2026년 3월 18일(수) 11:00
+객실: 패밀리룸 1실 · 3박
+주소: 오사카시 주오구 난바 (예시)`;
+document.getElementById('gallery').addEventListener('click',e=>{ const ph=e.target.closest('.ph'); if(!ph) return; if(!ph.hasAttribute('data-pick')){ toast('프로토타입에서는 입장권 캡처만 읽을 수 있어요'); } });
+function updPaste(){ document.getElementById('readBtn').disabled=!document.getElementById('pasteText').value.trim(); }
+document.getElementById('pasteText').addEventListener('input',updPaste);
+document.getElementById('pasteBtn').onclick=()=>{ document.getElementById('pasteText').value=SAMPLE_PASTE; updPaste(); toast('복사한 내용을 붙여넣었어요'); };
+
+/* ---------- 직접 일정 적기 (페이지) — 시간 규칙은 정의서 8-2, 공통 Schedule 그대로 ---------- */
+S.wDay=0; S.wDur=60; S.wManual=null;
+const DURS=[30,60,90,120];
+function wList(){ return (S.manual[S.wDay]=S.manual[S.wDay]||[]); }
+function wNext(){ const live=wList().filter(x=>x.start!=null&&x.status!=='skipped'); return live.length?Math.max(...live.map(Schedule.end)):null; }
+function wCount(){ return Object.values(S.manual).flat().length; }
+function renderWrite(){
+  if(!S.start){ go('dest'); return; }
+  const days=dayLabels();
+  document.getElementById('wrDays').innerHTML=days.map((d,i)=>{ const n=(S.manual[i]||[]).length; return `<button class="${i===S.wDay?'on':''}" data-wday="${i}">${d.label}${n?`<i>${n}</i>`:''}</button>`; }).join('');
+  const orig=document.getElementById('wrOrig'); orig.hidden=!S.fromFail;
+  if(S.fromFail) document.getElementById('wrOrigBody').innerHTML = S.source==='paste' ? document.getElementById('pasteText').value.replace(/\n/g,'<br>') : '유니버설 스튜디오 입장권 캡처 1장';
+  const list=wList(); Schedule.markOverlaps(list);
+  document.getElementById('wrList').innerHTML = list.length ? list.map(x=>`<li><button type="button" class="${x.nw?'nw':''}" data-witem="${x.id}">
+      <span class="t">${x.start==null?'시간 미정':`${x.fixed?'📌':''}${Schedule.fmt(x.start)}–${Schedule.fmt(Schedule.end(x))}`}</span>
+      <span class="p">${x.place}${x.overlap?' <span style="color:var(--accent);font-size:12px;font-weight:700">시간 겹침</span>':''}${(x.links||[]).length?` <span style="color:var(--n-strong1);font-size:12px">🔗${x.links.length}</span>`:''}</span><span class="m">›</span></button></li>`).join('')
+    : `<li class="wr-empty">${days[S.wDay].label}의 첫 일정을 적어 보세요.<br>다음 일정부터 시작 시간이 이어서 채워져요.</li>`;
+  renderWInput();
+  const n=wCount(), save=document.getElementById('wrSave');
+  save.disabled = !(n>0 || S.fromFail);
+  save.textContent = n>0 ? `저장하고 시작하기 · 일정 ${n}개` : (S.fromFail?'원본만 저장하고 시작하기':'저장하고 시작하기');
+}
+function renderWInput(){
+  const ns=wNext(), first=ns===null;
+  const start = S.wManual ?? (first?9*60:ns);
+  document.getElementById('wrTime').innerHTML = (first||S.wManual!=null)
+    ? `<span>시작</span><input type="time" id="wrStart" value="${Schedule.fmt(start)}" step="300" aria-label="시작 시간"><small>${first?'이날 첫 일정이에요':''}</small>${!first?'<button class="chg" data-wauto>자동으로</button>':''}`
+    : `<span>시작</span><span class="auto">${Schedule.fmt(start)}</span><small>앞 일정이 끝나는 시간</small><button class="chg" data-wmanual>바꾸기</button>`;
+  document.getElementById('wrDurs').innerHTML = DURS.map(m=>`<button type="button" class="${S.wDur===m?'on':''}" data-wdur="${m}">${Schedule.durLabel(m)}</button>`).join('');
+  const st=document.getElementById('wrStart'); if(st) st.onchange=()=>{ S.wManual=Schedule.parse(st.value); };
+}
+function wAdd(){
+  const inp=document.getElementById('wrPlace'), v=inp.value.trim(); if(!v) return;
+  const ns=wNext();
+  const start = S.wManual ?? (ns===null?9*60:ns);
+  wList().forEach(x=>x.nw=false);
+  wList().push({id:'w'+Date.now()+Math.random().toString(16).slice(2,5), place:v, start, dur:S.wDur, fixed:S.wManual!=null && !(ns===null&&S.wManual===9*60), memo:'', links:[], nw:true, status:'todo'});
+  S.wManual=null; inp.value=''; document.getElementById('wrAdd').disabled=true;
+  renderWrite(); inp.focus({preventScroll:true});
+  const b=document.querySelector('#write .wr-body'); b.scrollTop=b.scrollHeight;
+}
+document.getElementById('wrPlace').addEventListener('input',e=>document.getElementById('wrAdd').disabled=!e.target.value.trim());
+document.getElementById('wrPlace').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); wAdd(); } });
+document.getElementById('wrAdd').onclick=wAdd;
+document.getElementById('write').addEventListener('click',e=>{
+  const d=e.target.closest('[data-wday]'); if(d){ S.wDay=+d.dataset.wday; S.wManual=null; renderWrite(); return; }
+  const du=e.target.closest('[data-wdur]'); if(du){ S.wDur=+du.dataset.wdur; renderWInput(); return; }
+  if(e.target.closest('[data-wmanual]')){ S.wManual=wNext(); renderWInput(); return; }
+  if(e.target.closest('[data-wauto]')){ S.wManual=null; renderWInput(); return; }
+  const it=e.target.closest('[data-witem]'); if(it){ const x=wList().find(y=>y.id===it.dataset.witem); if(x) ItemSheet.open({ host:document.getElementById('frame'), mode:'edit', days:dayLabels(), day:S.wDay, item:x,
+      getList:k=>(S.manual[k]=S.manual[k]||[]), onChange:ev=>{ if(ev.type==='save') S.wDay=ev.day; renderWrite(); } }); return; }
+});
+document.getElementById('wrSave').onclick=()=>{ const n=wCount(); if(n){ S.source=S.fromFail?S.source:'manual'; save('manual'); } else if(S.fromFail) save('raw'); };
+
 /* ---------- 7-2 실패 ---------- */
 function renderFail(){
   if(!S.source){ go('first'); return; }
@@ -1418,7 +1553,7 @@ function openQuick(after){
     onDone:(n)=>{ if(n) after(n); } });
 }
 document.addEventListener('click',e=>{
-  if(e.target.closest('[data-direct]')){ S.source='manual'; openQuick(()=>save('manual')); return; }
+  if(e.target.closest('[data-go-fail-write]')){ S.fromFail=true; go('write'); return; }
   if(e.target.closest('[data-quick]')){ openQuick(n=>{ if(S.saved==='empty') S.saved='manual'; renderDetail(false); toast(`일정 ${n}개를 추가했어요`); setTimeout(checkNudge,900); }); return; }
   if(e.target.closest('#shareBtn')){ hideTip(false); if(!S.loggedIn) openLogin('share'); else openShare(); return; }
   if(e.target.closest('[data-share-close]')||e.target.id==='shareDim'){ closeShare(); return; }
@@ -1465,7 +1600,7 @@ function dayDate(i){ const d=new Date(S.start||TODAY); d.setDate(d.getDate()+i);
 function planItems(){
   // 저장한 내용 → 일차별 일정
   const it={};
-  if(S.saved==='raw') (it[0]=it[0]||[]).push({raw:1,p:S.source==='paste'?'붙여넣은 글 1개':'캡처 1장',t:'정리 안 된 원본'});
+  if(S.saved==='raw'||S.fromFail) (it[0]=it[0]||[]).push({raw:1,p:S.source==='paste'?'붙여넣은 글 1개':'캡처 1장',t:'정리 안 된 원본'});
   Object.entries(S.manual).forEach(([d,list])=>{ Schedule.markOverlaps(list); list.forEach(x=>(it[d]=it[d]||[]).push({id:x.id,
     t: x.start==null ? '시간 미정' : `${x.fixed?'📌 ':''}${Schedule.fmt(x.start)} – ${Schedule.fmt(Schedule.end(x))}`,
     p:x.place, tags:x.tags||['직접 입력'], nw:x.nw, over:x.overlap, nlink:(x.links||[]).length, memo:x.memo})); });
