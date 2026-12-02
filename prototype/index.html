@@ -22,7 +22,7 @@ header p{margin-top:8px;font-size:14px;line-height:21px;color:var(--n-strong1)}
 h2{font-size:18px;line-height:22px;font-weight:700;margin:36px 0 4px}
 .sub{font-size:13px;color:var(--n-strong1);margin-bottom:12px}
 
-.starts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.starts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media (max-width:600px){.starts{grid-template-columns:1fr}}
 .start{display:flex;flex-direction:column;gap:6px;background:var(--white);border:1px solid var(--n-weak3);border-radius:16px;padding:16px;min-height:120px}
 .start:hover{border-color:var(--primary-weak2)}
@@ -56,48 +56,60 @@ footer{margin-top:40px;font-size:12px;line-height:18px;color:var(--n-medium)}
     <p>모든 화면이 <b>app.html 한 파일</b>에 들어 있어요. 화면끼리 데이터가 이어지고, 만든 여행은 이 브라우저에 저장돼서 새로고침해도 남아요. 모바일 크기로 보여요.</p>
   </header>
 
-  <h2>app.html 열기</h2>
-  <p class="sub">처음부터 다시 하려면 app.html의 마이 → "처음부터 다시 하기"(또는 오른쪽 메모 칸)를 눌러요.</p>
+  <h2>장면 바로가기</h2>
+  <p class="sub">누를 때마다 그 장면용 데이터로 새로 시작하고, 그다음은 이어서 진행돼요. app.html 위쪽(폰에서도)에 같은 바로가기가 있어요.</p>
   <div class="starts">
-    <a class="start" href="app.html">
-      <span class="q">이어서</span>
-      <span class="t">app.html 열기</span>
-      <span class="d">저장된 여행이 있으면 홈, 없으면 스플래시부터 시작해요.</span>
-      <span class="go">열기 →</span>
+    <a class="start" href="app.html#start-onboarding">
+      <span class="q">① 온보딩</span>
+      <span class="t">스플래시 → 앱 소개</span>
+      <span class="d">처음 상태(로그인 전 · 여행 없음)로 시작해요.</span>
+      <span class="go">#start-onboarding →</span>
     </a>
-    <a class="start" href="app.html#splash">
-      <span class="q">첫 실행처럼</span>
-      <span class="t">스플래시 → 온보딩 → 여행 만들기</span>
-      <span class="d">만든 여행은 저장돼요. 이미 있는 여행은 지워지지 않아요.</span>
-      <span class="go">시작하기 →</span>
+    <a class="start" href="app.html#start-create">
+      <span class="q">② 여행 생성</span>
+      <span class="t">목적지 1/2 → 날짜 2/2 → 여행 상세</span>
+      <span class="d">달력의 '오늘'은 실제 오늘이에요.</span>
+      <span class="go">#start-create →</span>
     </a>
-    <a class="start" href="app.html#example">
-      <span class="q">구경하기</span>
-      <span class="t">예시 여행 (오사카 3박 4일)</span>
-      <span class="d">일행 4명 · 서류 · 링크가 들어 있는 예시예요. 바꿔도 저장되지 않아요.</span>
-      <span class="go">구경하기 →</span>
+    <a class="start" href="app.html#start-home">
+      <span class="q">③ 홈</span>
+      <span class="t">출발 전 홈 (D-day 카드 + 일정 · 서류 요약)</span>
+      <span class="d">내 여행 1개(일정 4개). 아래 "여행 중 화면 미리보기 (기획 중)"도 여기서 열어요.</span>
+      <span class="go">#start-home →</span>
+    </a>
+    <a class="start" href="app.html#start-add">
+      <span class="q">④ 일정 추가</span>
+      <span class="t">여행 상세 + 담기 시트가 열린 상태</span>
+      <span class="d">직접 입력 · 붙여넣기 · 캡처 · 결과 · 실패 · 네트워크 오류 · 공유 → 로그인 · 저장 권유</span>
+      <span class="go">#start-add →</span>
+    </a>
+    <a class="start" href="app.html#start-edit">
+      <span class="q">⑤ 일정 수정</span>
+      <span class="t">일정 상세 시트가 열린 상태</span>
+      <span class="d">링크 · 메모 있는 일정. 수정 · 삭제 · 되돌리기 · 가고 싶은 곳 → 일정에 넣기</span>
+      <span class="go">#start-edit →</span>
     </a>
   </div>
 
   <h2>화면 바로 가기</h2>
-  <p class="sub">이름은 flowchart.md의 박스 이름을 따라요. 여행이 필요한 화면은 여행이 없으면 홈으로 가요.</p>
+  <p class="sub">이름은 flowchart.md의 박스 이름을 따라요. 지금 저장된 데이터 그대로 열고, 여행이 필요한 화면은 여행이 없으면 홈으로 가요.</p>
 
   <div class="group">
     <div class="group-h"><b>1장 · 진입 · 여행 만들기 (로그인 없이)</b><span>A · C 앱</span></div>
     <a class="row" href="app.html#splash"><span class="sec">1</span><span class="nm">스플래시</span><span class="st done">#splash</span></a>
     <a class="row" href="app.html#onboarding"><span class="sec">1</span><span class="nm">온보딩 한 화면 (앱 소개 카피 + 기능 그림 4장 캐러셀)</span><span class="st done">#onboarding</span></a>
     <a class="row" href="app.html#create"><span class="sec">1</span><span class="nm">여행 만들기 · 목적지 1/2 · 날짜 2/2 → 여행 상세 (빈 여행)</span><span class="st done">#create</span></a>
-    <a class="row" href="app.html#trip"><span class="sec">1-1</span><span class="nm">로그인 (공유할 때 · 저장 권유) · 약관 동의 — 여행 상세의 공유 아이콘</span><span class="st done">#trip</span></a>
+    <a class="row" href="app.html#trip"><span class="sec">1-1</span><span class="nm">로그인 (공유할 때 · 저장 권유 · 마이의 로그인하기) · 약관 동의</span><span class="st done">#trip</span></a>
   </div>
 
   <div class="group">
     <div class="group-h"><b>2장 · 앱 이용</b><span>A · C 앱</span></div>
-    <a class="row" href="app.html#home"><span class="sec">2-1</span><span class="nm">홈 · 여행 중 (오늘 날짜 · 시각 흉내로 지금 · 다음 확인)</span><span class="st done">#home</span></a>
-    <div class="row"><span class="sec">2-1</span><span class="nm">홈 · 출발 전 (지금은 간단한 안내)</span><span class="st todo">준비 중</span></div>
+    <a class="row" href="app.html#home"><span class="sec">2-1</span><span class="nm">홈 · 출발 전 (D-day 카드 + 일정 · 서류 요약)</span><span class="st done">#home</span></a>
+    <a class="row" href="app.html#live-preview"><span class="sec">2-1</span><span class="nm">홈 · 여행 중 — 보류 화면 미리보기 (진입·종료 방식 기획 중 · 예시 여행 2일차 10:00 · 저장 안 됨)</span><span class="st todo">기획 중</span></a>
     <a class="row" href="app.html#home"><span class="sec">2-1</span><span class="nm">홈 · 여행 없음 (새 여행 만들기 · 예시 여행 구경하기)</span><span class="st done">#home</span></a>
     <a class="row" href="app.html#trip"><span class="sec">2-2</span><span class="nm">여행 상세 · 일정 상세 시트 (탭 자세한 화면 · 일행 관리는 준비 중)</span><span class="st done">#trip</span></a>
     <a class="row" href="app.html#add"><span class="sec">2-3</span><span class="nm">담기 (+) · 직접 입력(이어서 추가) · 붙여넣기 · 캡처 · 결과 확인</span><span class="st done">#add</span></a>
-    <a class="row" href="app.html#my"><span class="sec">2-4</span><span class="nm">마이 (최소: 여행 바꾸기 · 예시 여행 · 날짜 흉내 · 처음부터 다시 하기)</span><span class="st done">#my</span></a>
+    <a class="row" href="app.html#my"><span class="sec">2-4</span><span class="nm">마이 (최소: 로그인하기 · 여행 바꾸기 · 예시 여행 · 프로토타입 설정 · 처음부터 다시 하기)</span><span class="st done">#my</span></a>
     <div class="row"><span class="sec">2-5</span><span class="nm">서류 탭 (하단 내비) · 서류 뷰어</span><span class="st todo">다음 순서</span></div>
   </div>
 
