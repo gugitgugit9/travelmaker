@@ -53,60 +53,65 @@ footer{margin-top:40px;font-size:12px;line-height:18px;color:var(--n-medium)}
 <div class="wrap">
   <header>
     <h1>트래블메이커 프로토타입</h1>
-    <p>서비스 플로우(<code>docs/planning/flowchart.md</code>)를 화면으로 눌러보는 목차예요. 모바일 크기로 보여요.</p>
+    <p>모든 화면이 <b>app.html 한 파일</b>에 들어 있어요. 화면끼리 데이터가 이어지고, 만든 여행은 이 브라우저에 저장돼서 새로고침해도 남아요. 모바일 크기로 보여요.</p>
   </header>
 
-  <h2>앱 시작하기</h2>
-  <p class="sub">플로우 1장 맨 앞의 갈림길. 어떤 사용자로 시작할지 골라요.</p>
+  <h2>app.html 열기</h2>
+  <p class="sub">처음부터 다시 하려면 app.html의 마이 → "처음부터 다시 하기"(또는 오른쪽 메모 칸)를 눌러요.</p>
   <div class="starts">
-    <a class="start" href="1-onboarding.html#splash">
-      <span class="q">첫 실행? → 예</span>
-      <span class="t">처음 연 사용자</span>
-      <span class="d">스플래시 → 온보딩 → 여행 만들기(목적지 · 날짜) → 여행 상세 (로그인 없이)</span>
+    <a class="start" href="app.html">
+      <span class="q">이어서</span>
+      <span class="t">app.html 열기</span>
+      <span class="d">저장된 여행이 있으면 홈, 없으면 스플래시부터 시작해요.</span>
+      <span class="go">열기 →</span>
+    </a>
+    <a class="start" href="app.html#splash">
+      <span class="q">첫 실행처럼</span>
+      <span class="t">스플래시 → 온보딩 → 여행 만들기</span>
+      <span class="d">만든 여행은 저장돼요. 이미 있는 여행은 지워지지 않아요.</span>
       <span class="go">시작하기 →</span>
     </a>
-    <div class="start off" aria-disabled="true">
-      <span class="q">다시 실행 · 여행 없음</span>
-      <span class="t">홈 · 여행 없음</span>
-      <span class="d">"새 여행 만들기" + "예시 다시 보기". 2-1 홈 나머지에서 만들어요.</span>
-      <span class="go">준비 중</span>
-    </div>
-    <a class="start" href="2-1-home-traveling.html">
-      <span class="q">다시 실행 · 여행 있음</span>
-      <span class="t">기기나 계정에 여행이 있는 사용자</span>
-      <span class="d">로그인 여부와 상관없이 홈으로 가요. 지금은 '여행 중' 상태만 있어요.</span>
-      <span class="go">홈 열기 →</span>
+    <a class="start" href="app.html#example">
+      <span class="q">구경하기</span>
+      <span class="t">예시 여행 (오사카 3박 4일)</span>
+      <span class="d">일행 4명 · 서류 · 링크가 들어 있는 예시예요. 바꿔도 저장되지 않아요.</span>
+      <span class="go">구경하기 →</span>
     </a>
   </div>
 
-  <h2>화면 목록</h2>
-  <p class="sub">이름은 flowchart.md의 박스 이름을 따라요.</p>
+  <h2>화면 바로 가기</h2>
+  <p class="sub">이름은 flowchart.md의 박스 이름을 따라요. 여행이 필요한 화면은 여행이 없으면 홈으로 가요.</p>
 
   <div class="group">
     <div class="group-h"><b>1장 · 진입 · 여행 만들기 (로그인 없이)</b><span>A · C 앱</span></div>
-    <a class="row" href="1-onboarding.html#splash"><span class="sec">1</span><span class="nm">스플래시</span><span class="st done">완료</span></a>
-    <a class="row" href="1-onboarding.html#onb"><span class="sec">1</span><span class="nm">온보딩 한 화면 (앱 소개 카피 + 기능 그림 4장 캐러셀)</span><span class="st done">완료</span></a>
-    <a class="row" href="1-create-trip.html#dest"><span class="sec">1</span><span class="nm">여행 만들기 · 목적지 1/2 · 날짜 2/2 → 여행 상세 (빈 여행)</span><span class="st done">완료</span></a>
-    <a class="row" href="1-create-trip.html#dest"><span class="sec">1</span><span class="nm">여행 상세에서 일정 채우기 · 일정 직접 추가(시트) · 붙여넣기 · 사진 고르기(페이지)</span><span class="st done">완료</span></a>
-    <a class="row" href="1-create-trip.html#first"><span class="sec">1</span><span class="nm">AI 자동 인식 · 인식 결과 미리보기 · 원본만 저장</span><span class="st done">완료</span></a>
-    <a class="row" href="1-create-trip.html#first"><span class="sec">1</span><span class="nm">1-1 로그인 (공유할 때 · 저장 권유) · 약관 동의</span><span class="st done">완료</span></a>
-    <a class="row" href="1-create-trip.html#first"><span class="sec">1</span><span class="nm">여행 상세 · 일정 저장 완료</span><span class="st done">완료</span></a>
+    <a class="row" href="app.html#splash"><span class="sec">1</span><span class="nm">스플래시</span><span class="st done">#splash</span></a>
+    <a class="row" href="app.html#onboarding"><span class="sec">1</span><span class="nm">온보딩 한 화면 (앱 소개 카피 + 기능 그림 4장 캐러셀)</span><span class="st done">#onboarding</span></a>
+    <a class="row" href="app.html#create"><span class="sec">1</span><span class="nm">여행 만들기 · 목적지 1/2 · 날짜 2/2 → 여행 상세 (빈 여행)</span><span class="st done">#create</span></a>
+    <a class="row" href="app.html#trip"><span class="sec">1-1</span><span class="nm">로그인 (공유할 때 · 저장 권유) · 약관 동의 — 여행 상세의 공유 아이콘</span><span class="st done">#trip</span></a>
   </div>
 
   <div class="group">
     <div class="group-h"><b>2장 · 앱 이용</b><span>A · C 앱</span></div>
-    <a class="row" href="2-1-home-traveling.html"><span class="sec">2-1</span><span class="nm">홈 · 여행 중 (현장 모드)</span><span class="st done">완료</span></a>
-    <div class="row"><span class="sec">2-1</span><span class="nm">홈 · 출발 전</span><span class="st todo">준비 중</span></div>
-    <div class="row"><span class="sec">2-1</span><span class="nm">홈 · 여행 없음</span><span class="st todo">준비 중</span></div>
-    <div class="row"><span class="sec">2-2</span><span class="nm">내 여행 · 여행 상세</span><span class="st todo">준비 중</span></div>
-    <a class="row" href="2-3-add.html"><span class="sec">2-3</span><span class="nm">담기 (+) · 일정 직접 추가(이어서 추가) · 📌 시간 규칙</span><span class="st done">완료</span></a>
-    <div class="row"><span class="sec">2-4</span><span class="nm">마이</span><span class="st todo">준비 중</span></div>
+    <a class="row" href="app.html#home"><span class="sec">2-1</span><span class="nm">홈 · 여행 중 (오늘 날짜 · 시각 흉내로 지금 · 다음 확인)</span><span class="st done">#home</span></a>
+    <div class="row"><span class="sec">2-1</span><span class="nm">홈 · 출발 전 (지금은 간단한 안내)</span><span class="st todo">준비 중</span></div>
+    <a class="row" href="app.html#home"><span class="sec">2-1</span><span class="nm">홈 · 여행 없음 (새 여행 만들기 · 예시 여행 구경하기)</span><span class="st done">#home</span></a>
+    <a class="row" href="app.html#trip"><span class="sec">2-2</span><span class="nm">여행 상세 · 일정 상세 시트 (탭 자세한 화면 · 일행 관리는 준비 중)</span><span class="st done">#trip</span></a>
+    <a class="row" href="app.html#add"><span class="sec">2-3</span><span class="nm">담기 (+) · 직접 입력(이어서 추가) · 붙여넣기 · 캡처 · 결과 확인</span><span class="st done">#add</span></a>
+    <a class="row" href="app.html#my"><span class="sec">2-4</span><span class="nm">마이 (최소: 여행 바꾸기 · 예시 여행 · 날짜 흉내 · 처음부터 다시 하기)</span><span class="st done">#my</span></a>
     <div class="row"><span class="sec">2-5</span><span class="nm">서류 탭 (하단 내비) · 서류 뷰어</span><span class="st todo">다음 순서</span></div>
   </div>
 
   <div class="group">
     <div class="group-h"><b>3장 · 다른 진입점</b><span>B 조회자 웹</span></div>
     <div class="row"><span class="sec">3-1</span><span class="nm">공유 링크 조회자 (여행 중 · 출발 전)</span><span class="st todo">준비 중</span></div>
+  </div>
+
+  <div class="group">
+    <div class="group-h"><b>이전 버전 (old/) · 참고용</b><span>더 고치지 않아요</span></div>
+    <a class="row" href="old/1-onboarding.html"><span class="sec">old</span><span class="nm">1-onboarding.html</span><span class="st todo">이전</span></a>
+    <a class="row" href="old/1-create-trip.html"><span class="sec">old</span><span class="nm">1-create-trip.html</span><span class="st todo">이전</span></a>
+    <a class="row" href="old/2-1-home-traveling.html"><span class="sec">old</span><span class="nm">2-1-home-traveling.html</span><span class="st todo">이전</span></a>
+    <a class="row" href="old/2-3-add.html"><span class="sec">old</span><span class="nm">2-3-add.html</span><span class="st todo">이전</span></a>
   </div>
 
   <footer>실제 서버 · 로그인 · AI 인식은 없어요. 결과가 나온 것처럼 보이는 가짜 화면이에요.<br>보류 기능(3-2 메일 전달 자동 등록)은 그리지 않아요.</footer>
