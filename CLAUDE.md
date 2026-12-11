@@ -29,9 +29,9 @@
 | `docs/design/nol.md` | 시각 기준 (색·글자·간격·반경·컴포넌트) | 화면을 만들 때 항상 |
 | `docs/design/references/` | 다른 서비스 분석 자료 | 내가 요청할 때만 |
 | `docs/research/` | 조사 자료 (HTML): 페르소나와 여정 지도(A · B-1 친구 · B-2 부모님 · C) · 경쟁 앱 후기(VOC) · 스마트래블·트랩플랜 화면 분석 | 페르소나·근거를 확인할 때 |
-| `docs/index.html` | **기획 아카이브.** 위 기획 문서와 조사 자료를 노션처럼 한곳에서 보는 웹. `docs/build_archive.py`가 만든다(직접 고치지 않음) | 문서를 한눈에 볼 때 |
+| `docs/index.html` | **기획 아카이브.** 기획 프로세스 순서의 탭(① 조사 → ② 페르소나·여정 → ③ 서비스 정의 → ④ 유저 스토리 맵 → ⑤ 서비스 플로우 → ⑥ 프로토타입)으로 문서를 바로 보는 파일 하나짜리 웹. `docs/build_archive.py`가 만든다(직접 고치지 않음, 스타일은 `docs/archive_style.css`) | 문서를 한눈에 볼 때 |
 
-**아카이브 갱신:** `docs/planning/`이나 `docs/research/`의 문서를 고치면 `python3 docs/build_archive.py`로 `docs/index.html`을 다시 만들어 같은 커밋에 넣는다. 원본은 각 문서(md · xlsx · html)이고, 아카이브는 복사본이다.
+**아카이브 갱신:** `docs/planning/`이나 `docs/research/`의 문서를 고치면 `python3 docs/build_archive.py`(필요: `pip install markdown openpyxl pillow`, 조사 문서 미리 그리기에 Node.js Playwright)로 `docs/index.html`을 다시 만들어 같은 커밋에 넣는다. 원본은 각 문서(md · xlsx · html)이고, 아카이브는 복사본이다.
 
 ### 문서끼리 충돌하면 위쪽이 이긴다
 
