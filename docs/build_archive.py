@@ -78,7 +78,16 @@ def md_to_html(did, text):
 
     m = markdown.Markdown(extensions=['tables', 'fenced_code', 'sane_lists', 'nl2br', 'toc'],
                           extension_configs={'toc': {'slugify': slugify, 'toc_depth': '2-3'}})
-    body = m.convert(text)
+    # 목록 바로 위에 빈 줄이 없어도 목록으로 보이게(GitHub과 같게)
+    lines, prev = [], ''
+    for ln in text.split('\n'):
+        is_item = re.match(r'\s*([-*+]|\d+\.)\s', ln)
+        prev_item = re.match(r'\s*([-*+]|\d+\.)\s', prev)
+        if is_item and prev.strip() and not prev_item and not prev.lstrip().startswith(('|', '>', '#')):
+            lines.append('')
+        lines.append(ln)
+        prev = ln
+    body = m.convert('\n'.join(lines))
     toc = m.toc_tokens
 
     # 다른 문서로 가는 링크(./xxx.md)는 아카이브 안의 문서로
@@ -334,7 +343,12 @@ function openHash() {{
   else window.scrollTo(0, 0);
 }}
 window.addEventListener('hashchange', openHash); openHash();
-document.querySelectorAll('input[name=step]').forEach(r => r.addEventListener('change', () => {{ history.replaceState(null, '', '#' + r.id.slice(4)); window.scrollTo(0, 0); }}));
+document.addEventListener('change', e => {{
+  const r = e.target; if (!r.matches('input[type=radio]')) return;
+  // 탭을 바꾸면 내용의 맨 위부터 보이게
+  if (r.name === 'step' || r.name.startsWith('sub-') || r.name === 'usm') window.scrollTo(0, 0);
+  if (r.name === 'step') {{ try {{ history.replaceState(null, '', '#' + r.id.slice(4)); }} catch (err) {{}} }}
+}});
 // 다이어그램: 인터넷에서 도구를 불러와 그린다. 못 불러오면 원문이 그대로 보인다.
 (function () {{
   if (!document.querySelector('pre.mermaid')) return;

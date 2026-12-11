@@ -17,13 +17,13 @@ input[type=radio] { position: absolute; opacity: 0; pointer-events: none; }
 .brand .built { margin-left: auto; font-size: 12px; color: var(--dim); }
 
 /* 기획 단계 탭 */
-.steps { position: sticky; top: 0; z-index: 10; display: flex; gap: 4px; overflow-x: auto; padding: 8px 24px 0; background: rgba(255,255,255,.96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); scrollbar-width: none; }
-.steps::-webkit-scrollbar { display: none; }
-.steps label { flex: none; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 12px 8px; cursor: pointer; color: var(--sub); border-bottom: 2px solid transparent; font-size: 14px; font-weight: 600; white-space: nowrap; }
+/* 탭은 옆으로 밀지 않아도 모두 보이게 줄을 바꿔 놓는다 */
+.steps { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 0 2px; padding: 6px 16px 0; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--line); }
+.steps label { flex: none; display: flex; align-items: center; gap: 6px; min-height: 46px; padding: 6px 8px 8px; cursor: pointer; color: var(--sub); border-bottom: 2px solid transparent; font-size: 14px; font-weight: 600; white-space: nowrap; user-select: none; }
 .steps label:hover { color: var(--text); }
 .steps label small { display: none; }
 .steps .num { width: 22px; height: 22px; border-radius: 50%; background: var(--hover); color: var(--sub); display: grid; place-items: center; font-size: 12px; }
-.steps label + label::before { content: "›"; color: var(--dim); margin: 0 6px 0 -8px; font-weight: 400; }
+.steps label + label::before { content: "›"; color: var(--dim); margin: 0 2px 0 -8px; font-weight: 400; }
 
 .panel { display: none; }
 .page { max-width: 880px; margin: 0 auto; padding: 28px 40px 120px; }
@@ -107,13 +107,19 @@ input[type=radio] { position: absolute; opacity: 0; pointer-events: none; }
 .otable th { background: var(--side); white-space: nowrap; }
 .otable td.blank { background: #fffbe6; color: var(--dim); }
 
-@media (min-width: 900px) {
+@media (min-width: 1280px) {
   .steps label small { display: inline; font-size: 12px; font-weight: 400; color: var(--dim); }
 }
+/* 미리보기가 탭 버튼(input)을 지워 버리는 경우: 모든 내용을 차례로 펼쳐 보여 준다 */
+body:not(:has(input[name=step])) .panel, .subtabs:not(:has(> input)) .subpanel { display: block; }
+body:not(:has(input[name=step])) .steps { display: none; }
 @media (max-width: 720px) {
   .top { padding: 12px 16px 0; }
   .brand .built { margin-left: 0; width: 100%; }
-  .steps { padding: 6px 16px 0; }
+  .steps { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; padding: 4px 8px 0; }
+  .steps label { white-space: normal; gap: 6px; padding: 6px 6px 8px; font-size: 13px; line-height: 1.3; min-height: 48px; }
+  .steps label + label::before { display: none; }
+  .steps .num { flex: none; }
   .page, .page.wide { padding: 20px 16px 80px; }
   .doc-head h1 { font-size: 24px; }
   .props { grid-template-columns: 76px 1fr; }
