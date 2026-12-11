@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>경쟁 여행 앱 사용자 후기 조사</title>
+<style>
+  /* =====================================================================
+     swchoi02-html-docs 표준 스타일
+     원본: p-pf-apidesign.ai-hosting.co.kr/requests/webhook-filter-plan.html
+     이 블록은 그대로 복사해서 쓴다. 색·폰트·간격을 문서마다 바꾸지 않는다.
+     ===================================================================== */
+  :root {
+    --ink: #1b1d24;
+    --ink-soft: #4b4f5a;
+    --muted: #7b8090;
+    --line: #e6e7ec;
+    --line-soft: #f0f1f4;
+    --paper: #ffffff;
+    --canvas: #f5f6f8;
+    --accent: #2f52d8;
+    --accent-soft: #eaeefc;
+    --signal: #b5701c;
+    --signal-soft: #fbf1e2;
+    --danger: #b23b3b;
+    --danger-soft: #fdf4f4;
+    --code-bg: #1c1f2b;
+    --code-fg: #dfe3ee;
+    --ok: #2f7d54;
+    --ok-soft: #e6f2ea;
+    --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo",
+      "Malgun Gothic", "Noto Sans KR", Roboto, sans-serif;
+    line-height: 1.65;
+    font-size: 16px;
+    letter-spacing: -0.01em;
+  }
+
+  .page { max-width: 880px; margin: 0 auto; padding: 0 24px 96px; }
+
+  /* ---- Cover ---- */
+  .cover { padding: 72px 0 40px; border-bottom: 1px solid var(--line); margin-bottom: 48px; }
+  .eyebrow {
+    font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 18px;
+  }
+  h1 {
+    font-size: clamp(30px, 5.5vw, 46px); line-height: 1.1; font-weight: 800;
+    letter-spacing: -0.03em; margin: 0 0 20px;
+  }
+  .lede { font-size: 18px; color: var(--ink-soft); max-width: 60ch; margin: 0; }
+  .meta { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .tag {
+    font-size: 13px; font-weight: 500; color: var(--ink-soft); background: var(--paper);
+    border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px;
+  }
+
+  /* ---- Sections ---- */
+  section { margin-bottom: 56px; }
+  .sec-head {
+    display: flex; align-items: baseline; gap: 16px; margin-bottom: 24px;
+    padding-bottom: 14px; border-bottom: 2px solid var(--ink);
+  }
+  .sec-num { font-size: 15px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+  .sec-head h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+  h3 { font-size: 17px; font-weight: 700; margin: 32px 0 12px; letter-spacing: -0.01em; }
+  h3:first-child { margin-top: 0; }
+  p { margin: 0 0 14px; }
+  .muted { color: var(--muted); }
+  a { color: var(--accent); }
+
+  /* ---- Cards & callouts ---- */
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; margin: 0 0 16px; }
+  .card > :last-child { margin-bottom: 0; }
+
+  .status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .status-grid.dense { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  .status { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .status .label {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--muted); margin: 0 0 8px;
+  }
+  .status.problem { border-top: 3px solid var(--danger); }
+  .status.risk    { border-top: 3px solid var(--signal); }
+  .status.gain    { border-top: 3px solid var(--ok); }
+  .status.info    { border-top: 3px solid var(--accent); }
+  .status p { margin: 0; font-size: 15px; color: var(--ink-soft); }
+  .status p + p { margin-top: 8px; }
+  .status .title { font-size: 16px; font-weight: 700; color: var(--ink); margin: 0 0 6px; }
+  .status .where { font-size: 12.5px; color: var(--muted); margin-top: 10px; font-family: var(--mono); }
+
+  .metric { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; color: var(--danger); }
+  .metric small { font-size: 14px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+
+  .approach { background: var(--accent-soft); border: 1px solid #d5ddf8; border-radius: 14px; padding: 22px 24px; margin-top: 20px; }
+  .approach .label { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+  .approach p { margin: 0; font-size: 16px; color: var(--ink); }
+  .approach p + p { margin-top: 8px; }
+  .approach.neutral { background: var(--line-soft); border-color: var(--line); }
+  .approach.neutral .label { color: var(--muted); }
+
+  /* ---- Decisions ---- */
+  .decision { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 24px; margin-bottom: 18px; }
+  .decision-q { display: flex; gap: 12px; align-items: baseline; margin-bottom: 18px; }
+  .d-pill {
+    flex: none; background: var(--signal-soft); color: var(--signal); font-size: 12px; font-weight: 800;
+    border-radius: 8px; padding: 4px 10px; letter-spacing: 0.04em;
+  }
+  .decision-q .q-text { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+  .options { display: grid; gap: 10px; }
+  .opt {
+    display: flex; gap: 14px; align-items: flex-start; border: 1px solid var(--line);
+    border-radius: 10px; padding: 14px 16px; background: #fcfcfd;
+  }
+  .opt .key {
+    flex: none; width: 26px; height: 26px; border-radius: 7px; background: var(--ink); color: #fff;
+    font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+  }
+  .opt .body { flex: 1; }
+  .opt .body strong { display: block; font-size: 15px; margin-bottom: 2px; }
+  .opt .body .desc { font-size: 14px; color: var(--ink-soft); }
+  .opt-mark { flex: none; align-self: center; font-size: 18px; font-weight: 800; }
+  .opt.sel-red { border-color: #e6b8b8; background: #fdf4f4; }
+  .opt.sel-red .key { background: var(--danger); }
+  .opt.sel-red .opt-mark { color: var(--danger); }
+  .opt.sel { border-color: #bfe0cc; background: #f3faf6; }
+  .opt.sel .key { background: var(--ok); }
+  .opt.sel .opt-mark { color: var(--ok); }
+
+  .proscons { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 8px; font-size: 13.5px; }
+  .proscons span { display: inline-flex; align-items: center; gap: 6px; }
+  .proscons > span { align-items: flex-start; }
+  .proscons > span > .dot { margin-top: 8px; }
+  .proscons .pro-t, .proscons .con-t { flex: none; white-space: nowrap; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; flex: none; }
+  .dot.pro { background: var(--ok); }
+  .dot.con { background: var(--danger); }
+  .proscons .pro-t { color: var(--ok); }
+  .proscons .con-t { color: var(--danger); }
+
+  /* ---- Spec block (cond) ---- */
+  .cond { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-bottom: 16px; }
+  .cond-head { display: flex; align-items: center; gap: 12px; padding: 16px 22px; background: var(--ink); color: #fff; flex-wrap: wrap; }
+  .cond-head .n { font-size: 13px; font-weight: 800; color: #b9c4ff; }
+  .cond-head .formula { font-family: var(--mono); font-size: 15px; font-weight: 600; }
+  .cond-body { padding: 8px 22px 4px; background: var(--paper); }
+  .spec-row { display: flex; padding: 12px 0; border-bottom: 1px solid var(--line-soft); gap: 16px; }
+  .spec-row:last-child { border-bottom: none; }
+  .spec-row .k { flex: none; width: 96px; font-size: 13px; font-weight: 700; color: var(--muted); }
+  .spec-row .v { font-size: 15px; color: var(--ink); }
+  .spec-row.wide-k .k { width: 210px; font-family: var(--mono); color: var(--ink-soft); overflow-wrap: anywhere; }
+
+  code, .mono {
+    font-family: var(--mono); font-size: 0.9em; background: var(--line-soft);
+    padding: 2px 6px; border-radius: 5px; color: var(--ink);
+  }
+  .note-and { text-align: center; font-size: 13px; font-weight: 600; color: var(--accent); margin: 14px 0; letter-spacing: 0.02em; }
+
+  /* ---- Item list (wh) ---- */
+  .wh { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin-bottom: 12px; }
+  .wh-top { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .wh-no { font-family: var(--mono); font-weight: 700; font-size: 15px; color: var(--accent); flex: none; }
+  .wh-desc { font-size: 15px; color: var(--ink); }
+  .wh-desc.empty { color: var(--muted); font-style: italic; }
+  details.payload { margin-top: 12px; }
+  details.payload > summary {
+    cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent); list-style: none;
+    display: inline-flex; align-items: center; gap: 6px; user-select: none;
+  }
+  details.payload > summary::-webkit-details-marker { display: none; }
+  details.payload > summary::before { content: "▸"; font-size: 11px; }
+  details.payload[open] > summary::before { content: "▾"; }
+  pre {
+    margin: 12px 0 0; background: var(--code-bg); color: var(--code-fg); padding: 18px; border-radius: 10px;
+    overflow-x: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.55;
+  }
+  pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+
+  .fields { margin-top: 12px; padding: 14px 16px; background: var(--signal-soft); border-radius: 10px; font-size: 14px; }
+  .fields .ttl { font-weight: 700; color: var(--signal); margin-bottom: 6px; }
+  .fields ul { margin: 6px 0 0; padding-left: 18px; }
+  .fields code { background: #fff; }
+
+  ul.plain { margin: 0 0 14px; padding-left: 20px; }
+  ul.plain li { margin-bottom: 6px; }
+
+  .qbox { background: #fdf5f5; border: 1px solid #f0d9d9; border-radius: 12px; padding: 18px 22px; }
+  .qbox .ttl { font-weight: 700; color: var(--danger); margin-bottom: 6px; font-size: 15px; }
+  .qbox > :last-child { margin-bottom: 0; }
+
+  .kv { font-size: 15px; }
+  .kv b { color: var(--muted); font-weight: 600; margin-right: 8px; }
+
+  .placeholder {
+    border: 1.5px dashed var(--line); border-radius: 12px; padding: 40px 20px; text-align: center;
+    color: var(--muted); font-size: 14px;
+    background: repeating-linear-gradient(-45deg, #fafbfc, #fafbfc 12px, #f4f5f7 12px, #f4f5f7 24px);
+  }
+
+  /* =====================================================================
+     확장 컴포넌트 (원본에 없던 표·흐름도·단계·데이터 흐름)
+     원본과 같은 토큰·라운드·여백 규칙만 쓴다.
+     ===================================================================== */
+
+  /* ---- Table ---- */
+  .tbl-wrap { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 0 0 16px; overflow-x: auto; }
+  table.tbl { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  .tbl th {
+    text-align: left; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: var(--muted);
+    background: #fafbfc; padding: 12px 16px; border-bottom: 1px solid var(--line); white-space: nowrap;
+  }
+  .tbl td, .node, .step p, .status p, .hop .what { word-break: keep-all; }
+  .tbl td { padding: 12px 16px; border-bottom: 1px solid var(--line-soft); vertical-align: top; color: var(--ink); }
+  .tbl tr:last-child td { border-bottom: none; }
+  .tbl td.strong { font-weight: 700; white-space: nowrap; }
+  .tbl tr.hl td { background: var(--accent-soft); }
+  .tbl tr.hl td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+  .tbl tr.hl code { background: #fff; }
+
+  .pill { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+  .pill.ok   { background: var(--ok-soft); color: var(--ok); }
+  .pill.warn { background: var(--signal-soft); color: var(--signal); }
+  .pill.bad  { background: #fdecec; color: var(--danger); }
+  .pill.info { background: var(--accent-soft); color: var(--accent); }
+  .pill.mute { background: var(--line-soft); color: var(--muted); }
+
+  /* ---- Flowchart ---- */
+  .flow { display: flex; flex-direction: column; align-items: center; }
+  .node {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px;
+    font-size: 14px; text-align: center; max-width: 100%;
+  }
+  .node small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+  .node.start { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 700; }
+  .node.start code { background: rgba(255,255,255,0.12); color: #fff; }
+  .node.start small { color: #b9c4ff; font-weight: 500; }
+  .node.dec { background: var(--accent-soft); border-color: #d5ddf8; }
+  .node.end { background: var(--ok-soft); border-color: #bfe0cc; color: var(--ok); font-weight: 700; }
+  .node.end code { background: #fff; }
+  .node.skip { background: var(--line-soft); color: var(--ink-soft); }
+  .node.bad { background: var(--danger-soft); border-color: #e6b8b8; color: var(--danger); font-weight: 700; }
+  .arrow { width: 1.5px; height: 22px; background: #c9ccd5; position: relative; margin: 2px 0 9px; flex: none; }
+  .arrow::after {
+    content: ""; position: absolute; left: 50%; bottom: -7px; transform: translateX(-50%);
+    border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 7px solid #c9ccd5;
+  }
+  .arrow span { position: absolute; left: 12px; top: 1px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .branches { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; width: 100%; margin-top: 2px; align-items: start; }
+  .branch { display: flex; flex-direction: column; align-items: center; border: 1px dashed var(--line); border-radius: 12px; padding: 12px; }
+  .branch-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 8px; letter-spacing: 0.04em; }
+
+  /* ---- Zone flow (경계 흐름도, scripts/zone_flow.py 출력 SVG) ---- */
+  .zf-wrap { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin: 0 0 16px; overflow-x: auto; }
+  .zf-wrap svg { display: block; width: 100%; min-width: 640px; height: auto; }
+  .zf text { font-family: inherit; }
+  .zf .zone-bg { stroke-width: 1.5; stroke-dasharray: 6 5; }
+  .zf .z-ext .zone-bg { fill: #fdf8f0; stroke: #e5c697; }
+  .zf .z-ext .zone-label { fill: var(--signal); }
+  .zf .z-br .zone-bg { fill: #f5f7fe; stroke: #b6c4f2; }
+  .zf .z-br .zone-label { fill: var(--accent); }
+  .zf .z-sv .zone-bg { fill: #f3f9f5; stroke: #a7d2b7; }
+  .zf .z-sv .zone-label { fill: var(--ok); }
+  .zf .z-int .zone-bg { fill: #f6f6f8; stroke: #c9ccd5; }
+  .zf .z-int .zone-label { fill: var(--ink-soft); }
+  .zf .zone-label { font-size: 13px; font-weight: 800; letter-spacing: 0.02em; }
+  .zf .zone-desc { font-size: 11.5px; fill: var(--muted); }
+  .zf .box rect { fill: #fff; stroke: #d9dbe2; stroke-width: 1; }
+  .zf .box .t { font-size: 13px; font-weight: 600; fill: var(--ink); }
+  .zf .box .t.mono { font-family: var(--mono); font-size: 12.5px; }
+  .zf .box .s { font-size: 11.5px; fill: var(--muted); }
+  .zf .box.start rect { fill: var(--ink); stroke: var(--ink); }
+  .zf .box.start .t { fill: #fff; }
+  .zf .box.start .s { fill: #b9c4ff; }
+  .zf .box.dec rect { fill: var(--accent-soft); stroke: #c9d4f6; }
+  .zf .box.end rect { fill: var(--ok-soft); stroke: #bfe0cc; }
+  .zf .box.end .t { fill: var(--ok); }
+  .zf .box.skip rect { fill: var(--line-soft); stroke: #e1e3e9; }
+  .zf .box.skip .t { fill: var(--ink-soft); font-weight: 500; }
+  .zf .box.warn rect { fill: var(--signal-soft); stroke: #ebd0a8; }
+  .zf .box.warn .t { fill: var(--signal); }
+  .zf .box.bad rect { fill: var(--danger-soft); stroke: #e6b8b8; }
+  .zf .box.bad .t { fill: var(--danger); }
+  .zf .edge { fill: none; stroke: #9aa0ae; stroke-width: 1.4; }
+  .zf marker path { fill: #9aa0ae; }
+  .zf .edge-label { font-size: 11.5px; font-weight: 600; fill: var(--ink-soft); }
+  .zf .edge-label-bg { fill: #fff; opacity: 0.92; }
+
+  /* ---- Steps (실행 순서·타임라인) ---- */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .step { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  .step .n { font-size: 13px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .step strong { display: block; margin: 4px 0; font-size: 15px; font-family: var(--mono); letter-spacing: -0.02em; }
+  .step p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+
+  /* ---- Hops (데이터 흐름·시퀀스) ---- */
+  .hops { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 4px 22px; margin-bottom: 16px; }
+  .hop {
+    display: grid; grid-template-columns: 28px 160px 20px 160px 1fr; gap: 10px; align-items: baseline;
+    padding: 13px 0; border-bottom: 1px solid var(--line-soft); font-size: 14.5px;
+  }
+  .hop:last-child { border-bottom: none; }
+  .hop .i { font-size: 13px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .hop .from, .hop .to { font-weight: 700; font-size: 13.5px; }
+  .hop .ar { color: var(--muted); text-align: center; }
+  .hop .what { color: var(--ink-soft); }
+
+  /* ---- Layout helpers ---- */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+  .src { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+
+  /* ---- Tabs (안 비교 등) ---- */
+  .pt-bar { display: flex; gap: 6px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .pt-tab {
+    appearance: none; border: 1px solid var(--line); border-bottom: none; background: #f2f3f6; color: var(--ink-soft);
+    font-family: inherit; font-size: 13.5px; font-weight: 700; padding: 11px 20px; cursor: pointer;
+    border-radius: 10px 10px 0 0; position: relative; top: 1px; letter-spacing: -0.01em;
+  }
+  .pt-tab .pt-sub { font-weight: 500; color: var(--muted); font-size: 12px; margin-left: 6px; }
+  .pt-tab[aria-selected="true"] { background: #fff; color: var(--accent); border-bottom: 1px solid #fff; }
+  .pt-tab[aria-selected="true"] .pt-sub { color: var(--accent); }
+  .pt-panels { border: 1px solid var(--line); border-top: none; background: #eef0f4; border-radius: 0 10px 10px 10px; padding: 24px; }
+  .pt-panel { display: none; }
+  .pt-panel.is-on { display: block; }
+
+  @media (max-width: 560px) {
+    .page { padding: 0 16px 64px; }
+    .cover { padding: 48px 0 32px; }
+    .spec-row { flex-direction: column; gap: 4px; }
+    .spec-row .k, .spec-row.wide-k .k { width: auto; }
+    .hop { grid-template-columns: 28px 1fr; }
+    .hop .ar { display: none; }
+    .hop .to, .hop .what { grid-column: 2; }
+    .pt-tab { padding: 10px 12px; font-size: 12.5px; }
+    .pt-tab .pt-sub { display: none; }
+    .pt-panels { padding: 14px; }
+  }
+
+  @media print {
+    body { background: #fff; }
+    .page { max-width: none; padding: 0; }
+    section { page-break-inside: avoid; }
+    pre { white-space: pre-wrap; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+<header class="cover">
+  <p class="eyebrow">User Research</p>
+  <h1>경쟁 여행 앱 사용자 후기 조사</h1>
+  <p class="lede">여행 계획·일정·기록 앱의 사용자가 App Store와 Google Play에 실제로 남긴 후기를 읽고, 숫자와 대표 인용으로 간추린 문서입니다.</p>
+  <div class="meta"><span class="tag">2026-12-06</span><span class="tag">App Store · Google Play</span><span class="tag">트리플 종료</span><span class="tag">요약판</span></div>
+</header>
+
+<section>
+  <div class="sec-head"><span class="sec-num">01</span><h2>한눈에 보기</h2></div>
+<div class="status-grid dense"><div class="status problem"><p class="label">NOL 최근 후기 200건</p><div class="metric">166<small>건</small></div><p>트리플·일정·계획·가계부를 언급한 후기입니다. 그중 150건이 별 1개였습니다.</p></div><div class="status problem"><p class="label">트리플 종료 소식 이후</p><div class="metric">150<small>건</small></div><p>2026-09-10 이후 트리플 앱에 달린 후기입니다. 별 5개가 78건, 별 1개가 58건이었습니다.</p></div><div class="status info"><p class="label">가장 많이 언급된 기능</p><p class="title">가계부·정산</p><p>종료 소식 이후 트리플 후기 150건 가운데 32건에 「가계부·정산」이 들어 있습니다.</p></div><div class="status info"><p class="label">내려받은 후기</p><p class="title">한국 1,033건 · 미국 694건</p><p>App Store 후기를 내려받은 건수입니다. 전부를 같은 깊이로 읽지는 않았습니다. Google Play는 앱마다 대표 후기 약 20건씩 읽었습니다.</p></div></div><div class="approach"><p class="label">세 줄 요약</p><p><strong>사용자가 잃었다고 말하는 것은 예약 기능이 아니라 계획 도구입니다.</strong> 가계부·정산, 목록에 없는 장소를 직접 추가하는 기능, 일행 초대와 공동 편집, 시간 입력이 반복해서 나왔습니다.</p><p><strong>앱을 가리지 않고 가장 자주 나온 불만은 장소 입력입니다.</strong> 검색이 안 되거나, 고를 수 있는 도시가 제한되거나, 직접 추가할 수 없다는 내용입니다.</p><p><strong>동행 공유는 핵심 사용 이유이면서 자주 깨지는 지점입니다.</strong> 한쪽 플랫폼만 지원함, 카카오톡에서 초대 링크가 열리지 않음, 보기만 하려 해도 가입을 요구함이 반복되었습니다.</p></div><p class="src">인용 전체와 출처 목록은 원본 <code>docs/research/competitor-user-voice-2026-12.md</code>에 있습니다. 이 화면은 요약과 대표 인용만 담았습니다. 출처 약어는 AS-KR이 App Store 한국, AS-US가 App Store 미국, GP가 Google Play입니다. 날짜는 후기 작성일입니다.</p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">02</span><h2>트리플 종료 이후의 반응</h2></div>
+<h3>경과</h3><div class="steps"><div class="step"><div class="n">2026-09-10 무렵</div><p>종료를 언급하는 후기가 달리기 시작했습니다.</p></div><div class="step"><div class="n">2026-10</div><p>NOL로 미리 옮겨 본 사용자가 빠진 기능을 지적했습니다.</p></div><div class="step"><div class="n">2026-11-03 종료</div><p>데이터 유실과 복구 요청이 몰렸습니다.</p></div><div class="step"><div class="n">2026-12 초</div><p>NOL 앱에 별 1개 후기가 이어지고 있습니다.</p></div></div><h3>별점 분포</h3><p>트리플 앱의 별 5개는 대부분 그동안 고마웠다거나 돌아와 달라는 작별 인사였고, 별 1개는 통합에 대한 항의였습니다. 같은 불만이 NOL 앱에서는 별 1개로 나타났습니다. 마이리얼트립은 투어 만족과 취소·환불 불만으로 양쪽이 갈렸습니다.</p><div class="zf-wrap"><svg viewBox="0 0 780 200" role="img" aria-label="앱별 별점 분포"><rect x="190" y="6" width="12" height="12" rx="3" style="fill:#2f52d8"/><text x="208" y="16" text-anchor="start" style="fill:var(--ink-soft);font-size:12.5px;font-weight:400">별 5개</text><rect x="268" y="6" width="12" height="12" rx="3" style="fill:#c9ccd6"/><text x="286" y="16" text-anchor="start" style="fill:var(--ink-soft);font-size:12.5px;font-weight:400">그 밖의 별점</text><rect x="382" y="6" width="12" height="12" rx="3" style="fill:#b5701c"/><text x="400" y="16" text-anchor="start" style="fill:var(--ink-soft);font-size:12.5px;font-weight:400">별 1개</text><text x="178" y="50" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">트리플(종료 소식 이후)</text><text x="178" y="66" text-anchor="end" style="fill:var(--muted);font-size:12px;font-weight:400">150건</text><rect x="190" y="36" width="299.6" height="30" rx="3" style="fill:#2f52d8"><title>트리플(종료 소식 이후) · 별 5개: 78건</title></rect><text x="340.8" y="56" text-anchor="middle" style="fill:#ffffff;font-size:13px;font-weight:700">78</text><rect x="491.6" y="36" width="52.1" height="30" rx="3" style="fill:#c9ccd6"><title>트리플(종료 소식 이후) · 그 밖의 별점: 14건</title></rect><text x="518.6666666666667" y="56" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:700">14</text><rect x="545.7333333333333" y="36" width="222.3" height="30" rx="3" style="fill:#b5701c"><title>트리플(종료 소식 이후) · 별 1개: 58건</title></rect><text x="657.8666666666667" y="56" text-anchor="middle" style="fill:#ffffff;font-size:13px;font-weight:700">58</text><text x="178" y="102" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">NOL(일정 관련 후기)</text><text x="178" y="118" text-anchor="end" style="fill:var(--muted);font-size:12px;font-weight:400">166건</text><rect x="190.0" y="88" width="53.9" height="30" rx="3" style="fill:#c9ccd6"><title>NOL(일정 관련 후기) · 그 밖의 별점: 16건</title></rect><text x="217.95180722891567" y="108" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:700">16</text><rect x="245.90361445783134" y="88" width="522.1" height="30" rx="3" style="fill:#b5701c"><title>NOL(일정 관련 후기) · 별 1개: 150건</title></rect><text x="507.9518072289157" y="108" text-anchor="middle" style="fill:#ffffff;font-size:13px;font-weight:700">150</text><text x="178" y="154" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">마이리얼트립(최근)</text><text x="178" y="170" text-anchor="end" style="fill:var(--muted);font-size:12px;font-weight:400">200건</text><rect x="190" y="140" width="256.1" height="30" rx="3" style="fill:#2f52d8"><title>마이리얼트립(최근) · 별 5개: 89건</title></rect><text x="319.05" y="160" text-anchor="middle" style="fill:#ffffff;font-size:13px;font-weight:700">89</text><rect x="448.1" y="140" width="82.1" height="30" rx="3" style="fill:#c9ccd6"><title>마이리얼트립(최근) · 그 밖의 별점: 29건</title></rect><text x="490.15000000000003" y="160" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:700">29</text><rect x="532.2" y="140" width="235.8" height="30" rx="3" style="fill:#b5701c"><title>마이리얼트립(최근) · 별 1개: 82건</title></rect><text x="651.1" y="160" text-anchor="middle" style="fill:#ffffff;font-size:13px;font-weight:700">82</text></svg></div><p class="src">NOL은 별 1개 건수만 확인했습니다. 나머지 16건의 별점 구성은 세지 않았으므로 회색으로 묶었습니다. NOL 행은 최근 후기 200건 가운데 일정 관련 단어가 든 166건이고, 다른 두 행은 해당 기간의 후기 전체입니다.</p><h3>사용자가 꼽은 「사라진 것」</h3><p>후기 본문에 해당 단어가 들어 있는지를 기준으로 센 대략적인 건수입니다. 트리플 후기에서는 가계부가, NOL 후기에서는 장소 추가와 일행 공유가 가장 많이 나왔습니다.</p><div class="zf-wrap"><svg viewBox="0 0 780 440" role="img" aria-label="사라진 것으로 언급된 항목"><rect x="250" y="6" width="12" height="12" rx="3" style="fill:#2f52d8"/><text x="268" y="16" text-anchor="start" style="fill:var(--ink-soft);font-size:12.5px;font-weight:400">트리플 후기 150건 중</text><rect x="436" y="6" width="12" height="12" rx="3" style="fill:#b5701c"/><text x="454" y="16" text-anchor="start" style="fill:var(--ink-soft);font-size:12.5px;font-weight:400">NOL 일정 관련 후기 166건 중</text><text x="238" y="51" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">가계부·정산</text><line x1="250" y1="30" x2="250" y2="64" style="stroke:var(--line)"/><rect x="250" y="34" width="455.8" height="12" rx="3" style="fill:#2f52d8"><title>가계부·정산 · 트리플 후기 150건 중: 32건</title></rect><text x="711.7575757575758" y="44" text-anchor="start" style="fill:var(--ink);font-size:12px;font-weight:700">32</text><rect x="250" y="48" width="299.1" height="12" rx="3" style="fill:#b5701c"><title>가계부·정산 · NOL 일정 관련 후기 166건 중: 21건</title></rect><text x="555.090909090909" y="58" text-anchor="start" style="fill:var(--ink);font-size:12px;font-weight:700">21</text><text x="238" y="91" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">데이터 유실·백업·이관</text><line x1="250" y1="70" x2="250" y2="104" style="stroke:var(--line)"/><rect x="250" y="74" width="313.3" height="12" rx="3" style="fill:#2f52d8"><title>데이터 유실·백업·이관 · 트리플 후기 150건 중: 22건</title></rect><text x="569.3333333333333" y="84" text-anchor="start" style="fill:var(--ink);font-size:12px;font-weight:700">22</text><rect x="250" y="88" width="213.6" height="12" rx="3" style="fill:#b5701c"><title>데이터 유실·백업·이관 · NOL 일정 관련 후기 166건 중: 15건</title></rect><text x="469.6363636363636" y="98" text-anchor="start" style="fill:var(--ink);font-size:12px;font-weight:700">15</text><text x="238" y="131" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">다른 앱 찾기·대체</text><line x1="250" y1="110" x2="250" y2="144" style="stroke:var(--line)"/><rect x="250" y="114" width="313.3" height="12" rx="3" style="fill:#2f52d8"><title>다른 앱 찾기·대체 · 트리플 후기 150건 중: 22건</title></rect><text x="569.3333333333333" y="124" text-anchor="start" style="fill:var(--ink);font-size:12px;font-weight:700">22</text><rect x="250" y="128" width="341.8" height="12" rx="3" style="fill:#b5701c"><title>다른 앱 찾기·대체 · NOL 일정 관련 후기 166건 중: 24건</title></rect><text x="597.8181818181818" y="138" text-anchor="start" style="fill:var(--ink);font-size:12px;font-weight:700">24</text><text x="238" y="171" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">일행·공유·초대</text><line x1="250" y1="150" x2="250" y2="184" style="stroke:var(--line)"/><rect x="250" y="154" width="284.8" height="12" rx="3" style="fill:#2f52d8"><title>일행·공유·초대 · 트리플 후기 150건 중: 20건</title></rect><text x="540.8484848484849" y="164" text-anchor="start" style="fill:var(--ink);font-size:12px;font-weight:700">20</text><rect x="250" y="168" width="398.8" height="12" rx="3" style="fill:#b5701c"><title>일행·공유·초대 · NOL 일정 관련 후기 166건 중: 28건</title></rect><text x="654.7878787878788" y="178" text-anchor="start" style="fill:var(--ink);font-size:12px;font-weight:700">28</text><text x="238" y="211" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">메뉴 접근성</text><line x1="250" y1="190" x2="250" y2="224" style="stroke:var(--line)"/><rect x="250" y="194" width="227.9" height="12" rx="3" style="fill:#2f52d8"><title>메뉴 접근성 · 트리플 후기 150건 중: 16건</title></rect><text x="483.8787878787879" y="204" text-anchor="start" style="fill:var(--ink);font-size:12px;font-weight:700">16</text><rect x="250" y="208" width="256.4" height="12" rx="3" style="fill:#b5701c"><title>메뉴 접근성 · NOL 일정 관련 후기 166건 중: 18건</title></rect><text x="512.3636363636364" y="218" text-anchor="start" style="fill:var(--ink);font-size:12px;font-weight:700">18</text><text x="238" y="251" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">항공편</text><line x1="250" y1="230" x2="250" y2="264" style="stroke:var(--line)"/><rect x="250" y="234" width="156.7" height="12" rx="3" style="fill:#2f52d8"><title>항공편 · 트리플 후기 150건 중: 11건</title></rect><text x="412.66666666666663" y="244" text-anchor="start" style="fill:var(--ink);font-size:12px;font-weight:700">11</text><rect x="250" y="248" width="213.6" height="12" rx="3" style="fill:#b5701c"><title>항공편 · NOL 일정 관련 후기 166건 중: 15건</title></rect><text x="469.6363636363636" y="258" text-anchor="start" style="fill:var(--ink);font-size:12px;font-weight:700">15</text><text x="238" y="291" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">나만의 장소·장소 추가·검색</text><line x1="250" y1="270" x2="250" y2="304" style="stroke:var(--line)"/><rect x="250" y="274" width="142.4" height="12" rx="3" style="fill:#2f52d8"><title>나만의 장소·장소 추가·검색 · 트리플 후기 150건 중: 10건</title></rect><text x="398.42424242424244" y="284" text-anchor="start" style="fill:var(--ink);font-size:12px;font-weight:700">10</text><rect x="250" y="288" width="470.0" height="12" rx="3" style="fill:#b5701c"><title>나만의 장소·장소 추가·검색 · NOL 일정 관련 후기 166건 중: 33건</title></rect><text x="726.0" y="298" text-anchor="start" style="fill:var(--ink);font-size:12px;font-weight:700">33</text><text x="238" y="331" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">시간 입력</text><line x1="250" y1="310" x2="250" y2="344" style="stroke:var(--line)"/><rect x="250" y="314" width="113.9" height="12" rx="3" style="fill:#2f52d8"><title>시간 입력 · 트리플 후기 150건 중: 8건</title></rect><text x="369.93939393939394" y="324" text-anchor="start" style="fill:var(--ink);font-size:12px;font-weight:700">8</text><rect x="250" y="328" width="142.4" height="12" rx="3" style="fill:#b5701c"><title>시간 입력 · NOL 일정 관련 후기 166건 중: 10건</title></rect><text x="398.42424242424244" y="338" text-anchor="start" style="fill:var(--ink);font-size:12px;font-weight:700">10</text><text x="238" y="371" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">느림·튕김</text><line x1="250" y1="350" x2="250" y2="384" style="stroke:var(--line)"/><rect x="250" y="354" width="85.5" height="12" rx="3" style="fill:#2f52d8"><title>느림·튕김 · 트리플 후기 150건 중: 6건</title></rect><text x="341.45454545454544" y="364" text-anchor="start" style="fill:var(--ink);font-size:12px;font-weight:700">6</text><rect x="250" y="368" width="156.7" height="12" rx="3" style="fill:#b5701c"><title>느림·튕김 · NOL 일정 관련 후기 166건 중: 11건</title></rect><text x="412.66666666666663" y="378" text-anchor="start" style="fill:var(--ink);font-size:12px;font-weight:700">11</text><text x="238" y="411" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">상품·광고·AI 추천</text><line x1="250" y1="390" x2="250" y2="424" style="stroke:var(--line)"/><rect x="250" y="394" width="85.5" height="12" rx="3" style="fill:#2f52d8"><title>상품·광고·AI 추천 · 트리플 후기 150건 중: 6건</title></rect><text x="341.45454545454544" y="404" text-anchor="start" style="fill:var(--ink);font-size:12px;font-weight:700">6</text><rect x="250" y="408" width="85.5" height="12" rx="3" style="fill:#b5701c"><title>상품·광고·AI 추천 · NOL 일정 관련 후기 166건 중: 6건</title></rect><text x="341.45454545454544" y="418" text-anchor="start" style="fill:var(--ink);font-size:12px;font-weight:700">6</text></svg></div><p class="src">두 계열은 모수가 다릅니다(150건, 166건). 순위를 가리는 용도가 아니라 규모를 가늠하는 용도입니다.</p><h3>대체 앱을 고르는 기준</h3><p>다른 앱을 찾으러 간다는 선언이 트리플·NOL 후기에 각각 20건 이상 있었고, 옮겨 간 흔적이 트립노트·스마트래블·투래블 후기에 남아 있습니다. 후기에서 자주 언급된 순서는 다음과 같습니다(해석).</p><div class="steps"><div class="step"><div class="n">01</div><p>화면이 한눈에 들어오는가</p></div><div class="step"><div class="n">02</div><p>기존 일정을 가져올 수 있는가</p></div><div class="step"><div class="n">03</div><p>가계부가 있는가</p></div><div class="step"><div class="n">04</div><p>없는 장소를 넣을 수 있는가</p></div><div class="step"><div class="n">05</div><p>가볍고 빠른가</p></div></div><div class="fields"><div class="ttl">참고</div><p style="margin:0">트리플 일정 가져오기는 종료 전에 옮긴 사용자에게만 통했습니다. 종료 뒤에는 링크가 열리지 않아 쓸 수 없다는 후기가 있습니다.</p></div><details class="payload"><summary>대표 인용 보기</summary><div class="card" style="margin-top:12px"><ul class="plain"><li>8년간의 여행 기록과 가계부가 싹 사라졌어요. <span class="muted">(트리플, AS-KR, 2026-11-12)</span></li><li>여행은 시간과 장소를 짜는 건데 시간을 정하는 기능이 사라지다니 ㅠㅠ <span class="muted">(트리플, AS-KR, 2026-11-04)</span></li><li>친구랑 실시간으로 업데이트된 거 확인하는 것도 이제 친구가 매번 일정 다시 보내줘야 볼 수 있어요. <span class="muted">(NOL, AS-KR, 2026-11-15)</span></li><li>대체할 어플 거진 7~8개 정도 테스트 해봤는데 트립노트가 제일 맘에 들어서 <span class="muted">(트립노트, AS-KR, 2026-11-02)</span></li><li>트리플 종료되서 대체어플 찾고있는데 트리플만큼 기능이 단순하고 직관적으로 사용할수있는 어플이 없네요 <span class="muted">(투래블, AS-KR, 2026-11-14)</span></li></ul></div></details>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">03</span><h2>사용자가 앱을 쓰는 이유</h2></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>쓰는 이유</th><th>대표 인용</th><th>출처</th></tr></thead><tbody><tr><td>흩어진 것을 한곳에 모아 한눈에 본다</td><td>「저는 이 앱 저 앱 분산해서 쓰는 게 귀찮은데 여행 관련 이것저것 한번에 다 챙길 수 있어서 너무조음!」</td><td>스마트래블, 2026-11-09</td></tr><tr><td>지도 위에서 동선과 거리를 본다</td><td>「맛집찾기도 편하고 거리계산 동선짜기 모두 쉽게 되어있어서 친구랑 같이 쓰기도 좋았어요」</td><td>트리플, 2026-09-21</td></tr><tr class="hl"><td>동행과 함께 짜고 함께 본다</td><td>「어플의 최대 장점이 일행들이랑 같이 공유해서 보는건데..」</td><td>트리플, 2026-10-31</td></tr><tr class="hl"><td>가계부와 정산</td><td>「사람들이 트리플을 사용하는 가장 큰 이유 중 하나가 ”가계부“ 라는걸 모르고 통합한건 아닐테고」</td><td>트리플, 2026-11-15</td></tr><tr><td>가고 싶어지는 정보와 지난 여행의 기록</td><td>「“여행이 가고싶어지는” 생각이 들게 하는 앱이었어요.」</td><td>트리플, 2026-11-30</td></tr><tr><td>확인 메일을 보내면 일정이 자동으로 만들어진다(해외 앱)</td><td>"Just forward your confirmation emails and your itinerary builds automatically!"</td><td>TripIt, 2026-10-15</td></tr><tr><td>개발자의 빠른 반영(국내 소형 앱)</td><td>「이렇게 개선사항 업데이트 빠른 어플 처음 봐요」</td><td>스마트래블, 2026-10-03</td></tr></tbody></table></div><p class="src">한국 앱 후기에서는 메일 자동 정리에 대한 칭찬을 찾지 못했습니다. 대신 항공편 번호 조회가 같은 역할로 언급됩니다(해석).</p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">04</span><h2>불만과 이탈 이유</h2></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>불만</th><th>인용이 나온 앱(전체 목록 아님)</th><th>대표 인용</th></tr></thead><tbody><tr class="hl"><td>장소 입력이 막힌다(검색 실패, 도시 제한, 직접 추가 불가)</td><td>트리플, NOL, 트립노트, 투래블, 스마트래블, Tripsy, Polarsteps</td><td>「국내여행 계획을 짜는데 대전이 안 나온다는 게 말이 됩니까?」 (NOL, 2026-11-22)</td></tr><tr><td>데이터 유실과 내보내기 불가</td><td>트리플, 트랩플랜, TripIt</td><td>「적어도 몇개월 정도는 유예 기간 줘야하는거 아닌가요..」 (트리플, 2026-11-05)</td></tr><tr class="hl"><td>동행 공유가 깨진다(플랫폼, 초대 링크, 가입 강제)</td><td>트립노트, 트리플, Tripsy</td><td>「남이 보내준거 웹으로 보는데도 일일이 앱 회원가입에 로그인을 다 하래」 (트리플, 2026-04-28)</td></tr><tr><td>느림, 튕김, 여행 직전 접속 불가</td><td>스마트래블, 투래블, NOL, Wanderlog</td><td>「이 앱에 여행 일정 다 짜놨는데 아예 볼 수가 없어요.. 여행 갈 날이 얼마 안 남았어요..」 (스마트래블, 2026-11-15)</td></tr><tr><td>광고와 유료 전환 유도</td><td>트랩플랜, Wanderlog</td><td>「뭐 할때마다 광고 나와서 깔자마자 삭제했습니다」 (트랩플랜, 2025-12-18)</td></tr><tr><td>입력이 번거롭다(필수 항목, 형식 강제)</td><td>트랩플랜, Tripsy</td><td>「시작시간이랑 카테고리 선택사항으로 안되나요? 무조건 작성해야 하나요??」 (트랩플랜, 2026-11-06)</td></tr><tr><td>메일·예약 가져오기 실패(해외 앱)</td><td>TripIt, Wanderlog</td><td>"I would say about 40% of email forwards are parsed into events." (TripIt, 2026-10-26)</td></tr><tr><td>메뉴 깊이와 복잡함</td><td>NOL, 스마트래블, 투래블, Tripsy</td><td>「기능이 너무 많아 화면 복잡도가 높아요.」 (스마트래블, 2026-11-12)</td></tr><tr><td>예약 중개에서 생긴 문제와 고객센터</td><td>마이리얼트립</td><td>「우리는 플랫폼이고 판매자 책임이니 아무것도 해줄게 없다고 하고」 (마이리얼트립, 2026-08-13)</td></tr></tbody></table></div><p class="src">가운데 칸은 원본 2.2절의 인용이 나온 앱만 적은 것이며, 그 불만이 나온 앱의 전체 목록이 아닙니다. 장소 입력 행만 원본이 밝힌 전체 목록입니다. 앱별 불만은 09절 표에 있습니다.</p><div class="fields"><div class="ttl">유료에 대한 태도는 엇갈렸습니다</div><p style="margin:0">「유료 전환되도 구독할게요」(스마트래블), 「진심 어플에 돈쓴거 살면서 처음이에요」(트랩플랜)가 있는 반면, 「부디 유료전환말고 광고 깔리지않고 지금처럼 유지되길」(투래블)도 있었습니다.</p></div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">05</span><h2>반복된 요청</h2></div>
+<p>두 개 이상의 앱에 걸쳐 반복된 요청만 추렸습니다. 막대는 그 요청이 나온 앱의 수입니다. 요청한 사람의 수가 아닙니다.</p><div class="zf-wrap"><svg viewBox="0 0 780 500" role="img" aria-label="반복된 요청이 나온 앱의 수"><text x="238" y="27" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">엑셀·PDF로 내보내기, 인쇄</text><line x1="250" y1="10" x2="250" y2="36" style="stroke:var(--line)"/><rect x="250" y="14" width="360.0" height="18" rx="3" style="fill:#2f52d8"><title>엑셀·PDF로 내보내기, 인쇄: 6개 앱</title></rect><text x="618.0" y="27" text-anchor="start" style="fill:var(--ink);font-size:13px;font-weight:700">6개 앱</text><text x="238" y="57" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">목록에 없는 장소를 직접 추가</text><line x1="250" y1="40" x2="250" y2="66" style="stroke:var(--line)"/><rect x="250" y="44" width="300.0" height="18" rx="3" style="fill:#2f52d8"><title>목록에 없는 장소를 직접 추가: 5개 앱</title></rect><text x="558.0" y="57" text-anchor="start" style="fill:var(--ink);font-size:13px;font-weight:700">5개 앱</text><text x="238" y="87" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">예약 확인서·바우처·사진 첨부</text><line x1="250" y1="70" x2="250" y2="96" style="stroke:var(--line)"/><rect x="250" y="74" width="300.0" height="18" rx="3" style="fill:#2f52d8"><title>예약 확인서·바우처·사진 첨부: 5개 앱</title></rect><text x="558.0" y="87" text-anchor="start" style="fill:var(--ink);font-size:13px;font-weight:700">5개 앱</text><text x="238" y="117" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">일정 통째로 옮기기·복사</text><line x1="250" y1="100" x2="250" y2="126" style="stroke:var(--line)"/><rect x="250" y="104" width="300.0" height="18" rx="3" style="fill:#2f52d8"><title>일정 통째로 옮기기·복사: 5개 앱</title></rect><text x="558.0" y="117" text-anchor="start" style="fill:var(--ink);font-size:13px;font-weight:700">5개 앱</text><text x="238" y="147" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">정산 세부(일부 분담, 통화 병기)</text><line x1="250" y1="130" x2="250" y2="156" style="stroke:var(--line)"/><rect x="250" y="134" width="300.0" height="18" rx="3" style="fill:#2f52d8"><title>정산 세부(일부 분담, 통화 병기): 5개 앱</title></rect><text x="558.0" y="147" text-anchor="start" style="fill:var(--ink);font-size:13px;font-weight:700">5개 앱</text><text x="238" y="177" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">구글 지도 연동</text><line x1="250" y1="160" x2="250" y2="186" style="stroke:var(--line)"/><rect x="250" y="164" width="240.0" height="18" rx="3" style="fill:#2f52d8"><title>구글 지도 연동: 4개 앱</title></rect><text x="498.0" y="177" text-anchor="start" style="fill:var(--ink);font-size:13px;font-weight:700">4개 앱</text><text x="238" y="207" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">오프라인 열람</text><line x1="250" y1="190" x2="250" y2="216" style="stroke:var(--line)"/><rect x="250" y="194" width="240.0" height="18" rx="3" style="fill:#2f52d8"><title>오프라인 열람: 4개 앱</title></rect><text x="498.0" y="207" text-anchor="start" style="fill:var(--ink);font-size:13px;font-weight:700">4개 앱</text><text x="238" y="237" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">장소 없는 메모 일정</text><line x1="250" y1="220" x2="250" y2="246" style="stroke:var(--line)"/><rect x="250" y="224" width="180.0" height="18" rx="3" style="fill:#2f52d8"><title>장소 없는 메모 일정: 3개 앱</title></rect><text x="438.0" y="237" text-anchor="start" style="fill:var(--ink);font-size:13px;font-weight:700">3개 앱</text><text x="238" y="267" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">후보 장소 보관</text><line x1="250" y1="250" x2="250" y2="276" style="stroke:var(--line)"/><rect x="250" y="254" width="180.0" height="18" rx="3" style="fill:#2f52d8"><title>후보 장소 보관: 3개 앱</title></rect><text x="438.0" y="267" text-anchor="start" style="fill:var(--ink);font-size:13px;font-weight:700">3개 앱</text><text x="238" y="297" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">당일치기·국내 여행 지원</text><line x1="250" y1="280" x2="250" y2="306" style="stroke:var(--line)"/><rect x="250" y="284" width="180.0" height="18" rx="3" style="fill:#2f52d8"><title>당일치기·국내 여행 지원: 3개 앱</title></rect><text x="438.0" y="297" text-anchor="start" style="fill:var(--ink);font-size:13px;font-weight:700">3개 앱</text><text x="238" y="327" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">PC·웹에서 편집</text><line x1="250" y1="310" x2="250" y2="336" style="stroke:var(--line)"/><rect x="250" y="314" width="120.0" height="18" rx="3" style="fill:#2f52d8"><title>PC·웹에서 편집: 2개 앱</title></rect><text x="378.0" y="327" text-anchor="start" style="fill:var(--ink);font-size:13px;font-weight:700">2개 앱</text><text x="238" y="357" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">국내는 네이버 지도</text><line x1="250" y1="340" x2="250" y2="366" style="stroke:var(--line)"/><rect x="250" y="344" width="120.0" height="18" rx="3" style="fill:#2f52d8"><title>국내는 네이버 지도: 2개 앱</title></rect><text x="378.0" y="357" text-anchor="start" style="fill:var(--ink);font-size:13px;font-weight:700">2개 앱</text><text x="238" y="387" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">기차·버스 등 항공 외 교통편</text><line x1="250" y1="370" x2="250" y2="396" style="stroke:var(--line)"/><rect x="250" y="374" width="120.0" height="18" rx="3" style="fill:#2f52d8"><title>기차·버스 등 항공 외 교통편: 2개 앱</title></rect><text x="378.0" y="387" text-anchor="start" style="fill:var(--ink);font-size:13px;font-weight:700">2개 앱</text><text x="238" y="417" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">여행 중 「오늘」 화면</text><line x1="250" y1="400" x2="250" y2="426" style="stroke:var(--line)"/><rect x="250" y="404" width="120.0" height="18" rx="3" style="fill:#2f52d8"><title>여행 중 「오늘」 화면: 2개 앱</title></rect><text x="378.0" y="417" text-anchor="start" style="fill:var(--ink);font-size:13px;font-weight:700">2개 앱</text><text x="238" y="447" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">숙소 연박 표시</text><line x1="250" y1="430" x2="250" y2="456" style="stroke:var(--line)"/><rect x="250" y="434" width="120.0" height="18" rx="3" style="fill:#2f52d8"><title>숙소 연박 표시: 2개 앱</title></rect><text x="378.0" y="447" text-anchor="start" style="fill:var(--ink);font-size:13px;font-weight:700">2개 앱</text><text x="238" y="477" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">동행 사이의 개인정보 구분</text><line x1="250" y1="460" x2="250" y2="486" style="stroke:var(--line)"/><rect x="250" y="464" width="120.0" height="18" rx="3" style="fill:#2f52d8"><title>동행 사이의 개인정보 구분: 2개 앱</title></rect><text x="378.0" y="477" text-anchor="start" style="fill:var(--ink);font-size:13px;font-weight:700">2개 앱</text></svg></div><details class="payload"><summary>요청별 앱과 대표 인용 보기</summary><div style="margin-top:12px"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>요청</th><th>나온 앱</th><th>대표 인용</th></tr></thead><tbody><tr><td>엑셀·PDF로 내보내기, 인쇄</td><td>트리플, 세이브트립, Funliday, Wanderlog, Tripsy, 투래블</td><td>「언제 다 백업하나ㅠㅠㅠㅠ 엑셀로 추출하게 해주든가」 (트리플, 2026-09-20)</td></tr><tr><td>목록에 없는 장소를 직접 추가</td><td>트리플, NOL, 트립노트, 투래블, 스마트래블</td><td>「등록되지 않은 나만의 장소를 손 쉽게 주소로 등록할 수 있으면 좋겠어요.」 (트리플, 2026-07-30)</td></tr><tr><td>예약 확인서·바우처·사진 첨부</td><td>트립노트, 트랩플랜, 투래블, 스마트래블, TripIt</td><td>「예약한 곳에 가서 폰을 뒤적거릴 필요없이 트랩플렌 어플만 딱 열면 되게끔요!!」 (트랩플랜, GP, 2025-12-04)</td></tr><tr><td>일정 통째로 옮기기·복사</td><td>트립노트, 투래블, 스마트래블, 트랩플랜, 세이브트립</td><td>「일정 통째로 옮기기, 일정, 장소 복사가 됐음 좋겠어요」 (트립노트, 2026-11-11)</td></tr><tr><td>정산 세부</td><td>여비, 트립노트, 스마트래블, 투래블, 트랩플랜</td><td>「지출 기록하고 나면 자동으로 원화로 바뀌는 게 너무 불편합니다」 (트랩플랜, 2025-08-02)</td></tr><tr><td>구글 지도 연동</td><td>트리플, 트립노트, Wanderlog, Tripsy</td><td>「구글맵에 저장한걸 하나하나 옮기려니까 좀 번거로운느낌이라」 (트리플, 2026-07-12)</td></tr><tr><td>오프라인 열람</td><td>여비, 트립노트, Funliday, Tripsy</td><td>「비행기 안이나 해외에서 신호 안잡히면 사용 불가… 결정적 단점임…」 (여비, 2024-10-05)</td></tr><tr><td>장소 없는 메모 일정</td><td>트랩플랜, 투래블, Tripsy</td><td>「일정을 장소로만 추가하는게 아니라 메모로도 추가할수 있으면 좋겠어요.」 (트랩플랜, GP, 2026-11-15)</td></tr><tr><td>후보 장소 보관</td><td>트리플, 트립노트, 트랩플랜</td><td>「알아본 모든 곳을 경로에 넣기는 좀 그렇고 … 저장 기능을 넣어 공유할 수 있으면 좋겠습니다.」 (트리플, 2026-05-30)</td></tr><tr><td>당일치기·국내 여행 지원</td><td>트립노트, NOL, 세이브트립</td><td>「한국은 제주도 말고는 뭐가 없어서 무쓸모됐어용...」 (트립노트, 2026-02-24)</td></tr><tr><td>PC·웹에서 편집</td><td>트리플(종료 전 9건 안팎), 트립노트</td><td>「PC에서도 여행일정을 계획하는 기능을 사용할 수 있으면 좋겠어요. 그게 유일한 단점이네요」 (트리플, 2026-04-15)</td></tr><tr><td>국내는 네이버 지도</td><td>트리플, Wanderlog</td><td>「네이버지도 연동안돼서 국내여행은 불편함ㅜㅜ」 (Wanderlog, GP 한국, 2026-11-08)</td></tr><tr><td>항공 외 교통편</td><td>트립노트, Tripsy(크루즈)</td><td>「유럽 돌아다닐때 기차 무조건 타는데 기차가 없어서 메모에 써용...」 (트립노트, 2026-11-27)</td></tr><tr><td>여행 중 「오늘」 화면</td><td>Wanderlog, Mindtrip</td><td>"It would benefit a lot from some sort of “Today” view." (Mindtrip, AS-US, 2025-10-22)</td></tr><tr><td>숙소 연박 표시</td><td>스마트래블, 투래블</td><td>「체크인 하는 날짜에만 숙소정보가 자동저장되고 … 일일이 작성 및 저장을 해야하는게 많이 번거롭습니다.」 (스마트래블, GP, 2026-11-16)</td></tr><tr><td>동행 사이의 개인정보 구분</td><td>트리플, 플라이브</td><td>「일행들이 제 프로필에서 제가 쓴 리뷰들 보고 놀려요;;」 (트리플, 2026-04-09)</td></tr></tbody></table></div></div></details>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">06</span><h2>다른 도구로 돌아가는 이유</h2></div>
+<div class="qbox" style="margin:0 0 20px"><div class="ttl">이 절은 근거가 약합니다</div><p>앱 후기는 그 앱을 쓰는 사람이 쓰므로 떠난 사람의 목소리가 적습니다. 보조 자료로 Hacker News 댓글 약 15건을 읽었고, Reddit과 네이버 블로그는 접근하지 못했습니다.</p></div><h3>후기 본문에 다른 도구가 언급된 건수</h3><div class="zf-wrap"><svg viewBox="0 0 780 200" role="img" aria-label="다른 도구 언급 건수"><text x="128" y="27" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">구글 지도</text><line x1="140" y1="10" x2="140" y2="36" style="stroke:var(--line)"/><rect x="140" y="14" width="470.0" height="18" rx="3" style="fill:#2f52d8"><title>구글 지도: 14건</title></rect><text x="618.0" y="27" text-anchor="start" style="fill:var(--ink);font-size:13px;font-weight:700">14건</text><text x="128" y="57" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">엑셀</text><line x1="140" y1="40" x2="140" y2="66" style="stroke:var(--line)"/><rect x="140" y="44" width="268.6" height="18" rx="3" style="fill:#2f52d8"><title>엑셀: 8건</title></rect><text x="416.57142857142856" y="57" text-anchor="start" style="fill:var(--ink);font-size:13px;font-weight:700">8건</text><text x="128" y="87" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">카톡·카카오톡</text><line x1="140" y1="70" x2="140" y2="96" style="stroke:var(--line)"/><rect x="140" y="74" width="268.6" height="18" rx="3" style="fill:#2f52d8"><title>카톡·카카오톡: 8건</title></rect><text x="416.57142857142856" y="87" text-anchor="start" style="fill:var(--ink);font-size:13px;font-weight:700">8건</text><text x="780" y="87" text-anchor="end" style="fill:var(--muted);font-size:12px;font-weight:400">대부분 초대 링크·로그인 맥락</text><text x="128" y="117" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">메모장</text><line x1="140" y1="100" x2="140" y2="126" style="stroke:var(--line)"/><rect x="140" y="104" width="134.3" height="18" rx="3" style="fill:#2f52d8"><title>메모장: 4건</title></rect><text x="282.2857142857143" y="117" text-anchor="start" style="fill:var(--ink);font-size:13px;font-weight:700">4건</text><text x="128" y="147" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">네이버 지도</text><line x1="140" y1="130" x2="140" y2="156" style="stroke:var(--line)"/><rect x="140" y="134" width="100.7" height="18" rx="3" style="fill:#2f52d8"><title>네이버 지도: 3건</title></rect><text x="248.71428571428572" y="147" text-anchor="start" style="fill:var(--ink);font-size:13px;font-weight:700">3건</text><text x="128" y="177" text-anchor="end" style="fill:var(--ink);font-size:13px;font-weight:400">노션</text><line x1="140" y1="160" x2="140" y2="186" style="stroke:var(--line)"/><rect x="140" y="164" width="0.0" height="18" rx="3" style="fill:#2f52d8"><title>노션: 0건</title></rect><text x="148.0" y="177" text-anchor="start" style="fill:var(--ink);font-size:13px;font-weight:700">0건</text></svg></div><p class="src">한국 App Store 후기 1,033건의 본문을 단어로 센 값입니다.</p><h3>두 방향의 이유는 서로 겹치지 않습니다(해석)</h3><div class="grid-2"><div class="status problem"><p class="label">앱에서 엑셀·메모로 돌아가는 이유</p><p class="title">막힘과 강제</p><p>입력이 막히고, 형식이 강제되고, 동행이 열지 못합니다. 장소가 이미 구글 지도에 저장되어 있다는 점도 나왔습니다.</p></div><div class="status gain"><p class="label">엑셀·메모에서 앱으로 오는 이유</p><p class="title">한눈에 보기와 자동 계산</p><p>지도와 함께 한눈에 보이고, 현지에서 보기 편하고, 정산이 자동으로 됩니다.</p></div></div><details class="payload"><summary>대표 인용 보기</summary><div class="card" style="margin-top:12px"><ul class="plain"><li>너무 불편해서 다시 엑셀로 계획짜던 시절로 회귀할 지경 <span class="muted">(트리플, AS-KR, 2026-11-08)</span></li><li>It&#x27;s easier to just type a bulleted list than to click &quot;add item&quot; and fill out some form fields. <span class="muted">(Hacker News, 2025-06)</span></li><li>구글맵에 저장한걸 하나하나 옮기려니까 좀 번거로운느낌이라 <span class="muted">(트리플, AS-KR, 2026-07-12)</span></li><li>안드로이드에 없어서 안드 쓰는 사람이랑 공유를 못하잖아요 <span class="muted">(트립노트, AS-KR, 2025-07-14)</span></li><li>엑셀로 짜다가 어플 쓰니까 신세계네요ㅋㅋㅋ짜기도 편하고 보기도 편함 <span class="muted">(스마트래블, AS-KR, 2026-08-21)</span></li><li>메모장에 맨날 적느냐 힘들었는데 <span class="muted">(여비, AS-KR, 2026-04-12)</span></li></ul></div></details><div class="qbox" style="margin-top:16px"><div class="ttl">확인하지 못한 것</div><ul class="plain"><li>노션으로 돌아간다는 사용자 발언은 찾지 못했습니다.</li><li>카카오톡 채팅방에서 일정을 공유한다는 직접 발언은 찾지 못했습니다. 카카오톡은 초대 링크가 열리는 통로로만 언급되었습니다.</li><li>네이버 지도 저장 목록을 계획 도구로 쓴다는 발언은 찾지 못했습니다.</li></ul></div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">07</span><h2>예약·제휴 노출에 대한 반응</h2></div>
+<div class="grid-2"><div class="status gain"><p class="label">유용하다고 본 경우</p><p class="title">계획이 먼저, 예약은 옆에</p><p>계획 도구가 먼저 있고 예약이 그 옆에 있을 때입니다. 일정을 짜다가 자연스럽게 예약했다는 말이 나왔습니다.</p></div><div class="status problem"><p class="label">광고로 느낀 경우</p><p class="title">계획을 가리거나 예약을 강제</p><p>상품이 계획 화면을 가리거나, 예약이 계획의 전제 조건이 되거나, 원하지 않는 예약을 계속 권할 때입니다.</p></div></div><p style="margin:0 0 16px"></p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>반응</th><th>인용</th><th>출처</th></tr></thead><tbody><tr><td><span class="pill ok">유용</span></td><td>「트리플앱 도움으로 여행 일정 쉽게 짜고 더불어 관련 상품도 구매했었는데 일정 짜는 어플 다른것 찾아서 바꿀 예정. 상품 구매도 더 싼 어플 찾을 것임.」</td><td>NOL, GP, 2026-11-15</td></tr><tr><td><span class="pill ok">유용</span></td><td>「그동안 혜택 받으려고 일부러 트리플에서 결제하기도 했는데」</td><td>트리플, 2026-10-13</td></tr><tr><td><span class="pill bad">광고</span></td><td>「놀 통해서 예약한 숙소가 있는 날짜에만 일정추가를 할수 있더라구요;; … 이러면 쓸수가 없어요」</td><td>트리플, GP, 2026-10-06. 통합 전 NOL을 써 본 경험입니다.</td></tr><tr><td><span class="pill bad">광고</span></td><td>「첫째날 일정목록에 여행상품과 ai추천모음 안보이기나 삭제 기능 등을 만들어주세요.」</td><td>NOL, GP, 2026-12-03</td></tr><tr><td><span class="pill bad">광고</span></td><td>"Could be very nice but too busy SELLING hotels and air."</td><td>Wanderlog, AS-US, 2026-10-12</td></tr><tr><td><span class="pill bad">광고</span></td><td>「이 어플은 트립닷컴 하이퍼링크예요? … 어쩌라고 거기보내고 귀환링크도 없어요?」</td><td>Funliday, GP, 2025-10-12</td></tr></tbody></table></div><div class="approach neutral"><p class="label">해석</p><p>사용자는 계획을 돕는 앱이 덤으로 파는 것과, 파는 앱이 덤으로 계획을 돕는 것을 구분해서 말했습니다.</p><p>사용자가 이미 다른 곳에서 한 예약을 일정에 넣을 수 없으면 제휴 흐름 전체가 불신을 받았습니다.</p><p>제휴 링크만 두는 방식은 예약 뒤 책임 문제에서는 자유롭지만, 이동 후 복귀와 예약 내용 반영이 안 되면 광고로 읽힐 수 있습니다. 이 문장은 Funliday 후기 1건과 마이리얼트립 후기에서 끌어낸 추론이며 근거가 적습니다.</p></div><div class="fields"><div class="ttl">예약 뒤의 책임</div><p style="margin:0">예약을 중개하는 앱에서는 취소·환불·오류가 났을 때의 대응이 낮은 별점의 주된 이유였습니다(마이리얼트립 별 1개 82건의 다수).</p></div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">08</span><h2>기획에 주는 시사점</h2></div>
+<p>조사에서 직접 도출되는 것만 적었습니다. 정책은 기획자가 정합니다.</p><div class="tbl-wrap"><table class="tbl"><thead><tr><th></th><th>시사점</th><th>근거</th></tr></thead><tbody><tr class="hl"><td>01</td><td><strong>장소 입력의 탈출구가 필수입니다.</strong> 검색에 없으면 주소·지도 링크·지도 위 지정으로 직접 추가할 수 있어야 하고, 항공편과 숙소도 수동 입력이 가능해야 합니다.</td><td>가장 자주 나온 기능 불만(04절), 사라진 것 집계(02절)</td></tr><tr><td>02</td><td><strong>도시 목록을 고르게 하는 구조는 반복해서 불만을 낳았습니다.</strong></td><td>소도시·국내·여러 도시 여행</td></tr><tr><td>03</td><td><strong>데이터를 믿고 맡길 수 있다는 신호가 필요합니다.</strong> 내보내기, 백업, 종료 시 유예 기간이 요구되었습니다.</td><td>데이터 유실 후기</td></tr><tr class="hl"><td>04</td><td><strong>가계부·정산은 부가 기능이 아니라 사용 이유입니다.</strong></td><td>트리플 후기 150건 중 32건</td></tr><tr><td>05</td><td><strong>시간 입력은 있어야 하지만 필수여서는 안 됩니다.</strong></td><td>트리플과 트랩플랜의 상반된 불만</td></tr><tr class="hl"><td>06</td><td><strong>동행이 들어오는 길에서 마찰을 없애야 합니다.</strong> 양쪽 플랫폼, 카카오톡에서 열리는 링크, 가입 없이 보기가 요구되었습니다.</td><td>공유 관련 불만</td></tr><tr><td>07</td><td><strong>PC 편집과 구글 지도 연동은 계획 단계의 반복 요청입니다.</strong> 국내는 네이버 지도가 요청되었습니다.</td><td>반복된 요청</td></tr><tr><td>08</td><td><strong>예약 확인서 첨부와 오프라인 열람에 대한 요청이 여러 앱에 있습니다.</strong> 다만 건수는 장소 입력·가계부·공유보다 적었습니다.</td><td>반복된 요청</td></tr><tr><td>09</td><td><strong>여행 직전과 여행 중의 안정성이 평가를 좌우합니다.</strong></td><td>스마트래블·투래블·마이리얼트립</td></tr><tr><td>10</td><td><strong>제휴 노출은 계획 흐름을 가리지 않는 위치에 두어야 합니다.</strong> 다른 곳에서 한 예약도 일정에 넣을 수 있어야 합니다.</td><td>예약·제휴 반응</td></tr><tr><td>11</td><td><strong>트리플 이탈 사용자를 받는 창은 이미 경쟁 앱들이 차지하고 있습니다.</strong> 같은 방식의 유입은 기대하기 어렵습니다(해석).</td><td>대체 앱 이동</td></tr><tr><td>12</td><td><strong>AI 일정 생성은 초안 용도로는 환영받지만, 원하지 않는 자리에 끼어들면 불만이 됩니다.</strong></td><td>핵심 발견 8, 예약·제휴 반응(07절)</td></tr></tbody></table></div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">09</span><h2>앱별 요약</h2></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>앱</th><th>사용자가 쓰는 이유</th><th>주요 불만</th><th>읽은 후기 수</th></tr></thead><tbody><tr><td>트리플</td><td>일정·동선, 일행 공유, 가계부, 여행지 정보, 지난 여행 기록</td><td>(종료 전) 도시·장소 목록 제한, PC 편집 없음 (종료 후) 기능 삭제, 가계부 유실, 백업 기간 부족</td><td>AS-KR 200(2026-04-07~12-02), GP 20</td></tr><tr><td>NOL(일정 기능)</td><td>트리플 통합으로 들어온 사용자</td><td>나만의 장소·일행 초대·가계부·시간 입력 없음, 메뉴 깊이, 느림, AI 추천·상품 노출</td><td>AS-KR 200건 중 일정 관련 166건, 그중 약 75건 정독(2026-11-05~12-03), GP 20</td></tr><tr><td>마이리얼트립</td><td>한국어 투어·가이드, 티켓·숙소 예약</td><td>취소·환불, AI 상담, 판매자 책임 전가</td><td>AS-KR 200건 중 긴 후기 약 75건 정독(2025-05~2026-11), GP 20</td></tr><tr><td>트립노트</td><td>깔끔한 화면, 후보 목록, 가계부, 트리플 대체</td><td>장소·항공편 검색 실패, 수동 입력 불가, 지원 도시 제한</td><td>AS-KR 94(2025-06~2026-12), GP 20</td></tr><tr><td>스마트래블</td><td>일정·가계부·환율·회화를 한 앱에서, 빠른 업데이트, 일정 가져오기</td><td>느림·튕김, 기능이 많아 복잡함, 장소 검색</td><td>AS-KR 63(2026-06~11), GP 20</td></tr><tr><td>트랩플랜</td><td>친구 초대, 가계부, 단순함</td><td>광고, 시간·카테고리 필수 입력, 로그인 오류</td><td>AS-KR 42, GP 20</td></tr><tr><td>투래블</td><td>PC 편집, 트리플 일정·가계부 가져오기, 더치페이</td><td>느림, 접속 오류, 장소 검색 오류, 조잡한 화면</td><td>AS-KR 27(2026-10~11), GP 19</td></tr><tr><td>여비</td><td>공동 경비·정산, 여러 통화, 단순함</td><td>정산 계산 오류, iOS 전용, 오프라인 불가</td><td>AS-KR 42(2024-03~2026-09)</td></tr><tr><td>세이브트립</td><td>일정표와 비용을 직관적으로, 오래 쌓은 기록</td><td>엑셀 내보내기 유료, 튕김</td><td>AS-KR 52(2020~2026)</td></tr><tr><td>플라이브</td><td>사진 위치로 여행 기록</td><td>전체 공개만 가능, 사진 올리기 번거로움</td><td>AS-KR 11</td></tr><tr><td>Wanderlog</td><td>지도·이동 시간, 공동 편집, 예약 모음, 경비 분담</td><td>일정이 길면 느려짐, Pro 팝업, 자동 결제, 숙소·항공 판매 유도</td><td>AS-US 150(2026-09-25~12-03), AS-KR 19, GP 한국 20</td></tr><tr><td>TripIt</td><td>확인 메일 전달로 자동 일정, 항공 알림, 지난 여행 이력</td><td>메일 인식 저하, 낡은 화면, 한글 미지원</td><td>AS-US 150(2026-07-10~12-03), AS-KR 28(대부분 2019년 이전), GP 20</td></tr><tr><td>Tripsy</td><td>아름다운 화면, 예약·문서 정리</td><td>유료 장벽, 직접 입력 부담, iOS 전용</td><td>AS-US 150(2025-05-25~2026-11-28), AS-KR 5</td></tr><tr><td>Polarsteps</td><td>자동 경로 기록, 가족·친구가 따라보기, 포토북</td><td>지난 일정 편집 어려움, 계획 기능 날짜 오류</td><td>AS-US 150(2026-06-14~12-01), GP 20, AS-KR 3</td></tr><tr><td>Funliday</td><td>지도 동선, 체류·이동 시간 자동 계산</td><td>시간이 멋대로 바뀜, 트립닷컴으로 보내는 링크</td><td>AS-US 39, AS-KR 16, GP 한국 19</td></tr><tr><td>Layla</td><td>빠른 초안</td><td>지시 망각, 폐업 장소 추천, 대화 유실</td><td>AS-US 15, GP 13, Trustpilot 발췌 23</td></tr><tr><td>Mindtrip</td><td>아이디어 탐색, 지도와 함께 보는 추천</td><td>여행 중 느림, 계획 유실, 광고로 인식</td><td>AS-US 40</td></tr><tr><td>트리포매틱</td><td>처음 가는 도시의 명소와 경로</td><td>대중교통 없음, 결제 혼동</td><td>AS-KR 31(대부분 2019년 이전)</td></tr><tr><td>Google 지도 저장 목록</td><td>다른 앱 후기와 커뮤니티에서 간접 확인만 함</td><td>직접 후기는 읽지 못함</td><td>0(간접 언급 약 10건)</td></tr></tbody></table></div><p class="src">읽은 후기 수는 후기 피드에서 내려받아 본문을 확인한 건수입니다. 앱마다 차이가 크므로 건수가 적은 앱의 내용은 참고로만 봅니다. 스투비플래너 최신판은 후기 피드가 비어 있어 확인하지 못했습니다.</p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">10</span><h2>조사의 한계</h2></div>
+<div class="qbox"><div class="ttl">읽을 때 감안할 점</div><ul class="plain"><li>내려받은 전부를 같은 깊이로 읽지는 않았습니다. NOL은 일정 관련 166건 중 약 75건, 마이리얼트립은 긴 후기 약 75건을 정독했습니다. 미국 스토어 4개 앱은 별 3개 이하를 모두 읽고, 별 4~5개는 앞부분(약 170~200자)만 읽었습니다.</li><li>후기 피드는 최근 순으로만 제공되어 대형 앱은 최근 1~8개월만 보았습니다.</li><li>트리플의 공식 종료 공지는 원문을 확인하지 못했습니다. 이관 범위에 대한 서술은 모두 사용자 후기에 근거합니다.</li><li>브런치·Afar·Trustpilot·Product Hunt 자료는 웹 읽기 도구가 추출한 결과로만 읽었고 원문 화면과 직접 대조하지 못했습니다.</li><li>앱 후기는 매우 만족했거나 매우 화난 사람이 씁니다. 조용히 떠난 사용자의 이유는 잡히지 않습니다.</li><li>트리플·NOL 후기는 종료 직후에 쓰여 감정이 강합니다. 평상시의 불만 구조는 종료 전 후기 50건으로만 볼 수 있었습니다.</li><li>건수는 단어 포함 여부를 기준으로 센 값이어서 과대·과소 집계가 있습니다.</li><li>Google Play는 노출된 대표 후기 약 20건씩만 읽었으므로 대표성이 없습니다.</li><li>Reddit과 네이버 블로그는 접근하지 못했습니다.</li><li>스마트래블의 App Store 후기는 2026-11-05 하루에 문장 구성이 비슷한 10건이 달렸습니다. 권유로 쓰인 후기가 섞였을 가능성이 있으나 확인하지 못했습니다(해석).</li><li>미국 스토어 후기는 한국인 여행자의 의견이 아닙니다.</li></ul></div>
+</section>
+
+<p class="src"><a href="index.html">조사 문서 목차로 돌아가기</a></p>
+</main>
+</body>
+</html>
