@@ -24,6 +24,7 @@
 | `docs/planning/service-definition.md` | 서비스 정의서. 문제·타깃·**MVP 범위**·정책 | 기능 범위를 판단할 때 항상 |
 | `docs/planning/flowchart.md` | 서비스 플로우. **화면 목록과 흐름** | 화면을 만들 때 항상 |
 | `docs/planning/customer-journey.md` | 고객 여정 지도. 사용자의 상황과 감정 | 화면의 우선순위·문구를 정할 때 |
+| `docs/planning/user-story-map.xlsx` | 유저 스토리 맵. 페르소나별 활동 · 스토리 · MVP 선 + 스토리보드 상세(상태 · 주석) · 확인 필요 | 기능 범위와 남은 화면을 점검할 때 |
 | `docs/design/ota-planner-ui.md` | 화면 배치 적용안 (6장) + 레퍼런스 분석 | 화면을 만들 때 항상 (특히 6-0 대응표) |
 | `docs/design/nol.md` | 시각 기준 (색·글자·간격·반경·컴포넌트) | 화면을 만들 때 항상 |
 | `docs/design/references/` | 다른 서비스 분석 자료 | 내가 요청할 때만 |
