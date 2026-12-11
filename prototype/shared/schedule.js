@@ -190,8 +190,8 @@
 
 
   /* ---------- 일정 상세 시트 (플로우 2-2-1) ----------
-   * ItemSheet.open({ host, days:[{label}], day, item, getList(d)→배열(그대로 고침), mode:'edit'|'wish'|'view',
-   *                  onChange(), onAddToDay(day,item) (wish 전용) })
+   * ItemSheet.open({ host, days:[{label}], day, item, getList(d)→배열(그대로 고침), mode:'edit'|'view',
+   *                  onChange() })
    * - 시트 안 변경은 [저장]으로 한꺼번에 반영. 삭제만 바로 + 되돌리기
    */
   const LINK_MAX=5;
@@ -277,7 +277,6 @@
   .is-prev .ov{color:#E5000F}
   .is-save{width:100%;height:52px;border-radius:16px;background:#4154FF;color:#fff;font-size:16px;font-weight:700}
   .is-save:disabled{background:#DADBDF}
-  .is-wish{width:100%;height:52px;border-radius:16px;background:#4154FF;color:#fff;font-size:16px;font-weight:700;margin-top:8px}
   .is-dlg{position:absolute;inset:0;z-index:90;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;padding:24px}
   .is-dlg div{background:#fff;border-radius:20px;padding:22px 20px 16px;width:100%;max-width:300px}
   .is-dlg b{display:block;font-size:17px}
@@ -345,8 +344,8 @@
       return parts.length||ov ? `저장하면 ${parts.join(' · ')||'이렇게 바뀌어요'}${ov?' · <span class="ov">📌 일정과 시간 겹침</span>':''}` : '';
     }
     function render(){
-      const ro=mode==='view', wish=mode==='wish';
-      const timeBlock = wish||ro ? '' : `
+      const ro=mode==='view';
+      const timeBlock = ro ? '' : `
         <div class="is-lbl">일차</div>
         <div class="is-chips">${opt.days.map((x,i)=>`<button type="button" class="${i===d.day?'on':''}" data-is-day="${i}">${esc(x.label)}</button>`).join('')}</div>
         <div class="is-row" style="margin-top:8px"><span class="k">📌 시간 고정<small>켜면 앞 일정이 바뀌어도 이 시간을 지켜요</small></span>
@@ -370,8 +369,7 @@
         <div class="is-head">${ro?`<div class="is-place-ro">${esc(d.place)}</div>`:`<input class="is-place" id="isPlace" value="${esc(d.place)}" aria-label="장소 / 할 일" maxlength="30">`}
           <button type="button" class="is-x" data-is="close" aria-label="닫기">${X}</button></div>
         <div class="is-body">
-          ${(ro||wish)&&d.start!=null?`<p class="is-sub">${d.fixed?'📌 ':''}${fmt(d.start)} – ${fmt(d.start+d.dur)}</p>`:''}
-          ${wish?`<p class="is-sub">가고 싶은 곳 · 날짜와 시간이 아직 없어요</p>`:''}
+          ${ro&&d.start!=null?`<p class="is-sub">${d.fixed?'📌 ':''}${fmt(d.start)} – ${fmt(d.start+d.dur)}</p>`:''}
           ${timeBlock}
           <div class="is-lbl">링크 <small>${d.links.length}/${LINK_MAX}</small></div>
           ${d.links.length?`<ul class="is-links">${links}</ul>`:(ro?'<p class="is-hint">링크가 없어요</p>':'')}
@@ -381,7 +379,6 @@
           ${ro?`<p class="is-memo-ro">${esc(d.memo)||'<span style="color:#B6B7BB">메모가 없어요</span>'}</p>`:`<textarea class="is-memo" id="isMemo" placeholder="예약번호, 입구 위치, 주문할 메뉴" maxlength="200">${esc(d.memo)}</textarea>`}
           ${mode==='edit'?`<div class="is-row"><span class="k">순서</span><span class="is-order"><button type="button" data-is-mv="-1" ${d.day!==srcDay||d.idx<=0?'disabled':''}>↑ 위로</button><button type="button" data-is-mv="1" ${d.day!==srcDay||d.idx>=list.length-1?'disabled':''}>↓ 아래로</button></span></div>
             <button type="button" class="is-del" data-is="del">이 일정 삭제</button>`:''}
-          ${wish?`<div class="is-lbl">일정에 넣기 <small>그날 맨 끝에 이어 붙어요</small></div><div class="is-chips">${opt.days.map((x,i)=>`<button type="button" data-is-wish="${i}">${esc(x.label)}</button>`).join('')}</div>`:''}
         </div>
         ${mode==='view'?'':`<div class="is-foot"><p class="is-prev" id="isPrev">${preview()}</p><button type="button" class="is-save" data-is="save" ${dirty()&&d.place.trim()?'':'disabled'}>저장</button></div>`}`;
       bind();
@@ -432,7 +429,6 @@
       const dd=t.closest('[data-is-dd]'); if(dd){ d.dur=Math.max(15,d.dur+ +dd.dataset.isDd); render(); return; }
       const mv=t.closest('[data-is-mv]'); if(mv){ d.idx=Math.max(0,Math.min(srcList().length-1,d.idx+ +mv.dataset.isMv)); render(); return; }
       const ld=t.closest('[data-is-ldel]'); if(ld){ d.links.splice(+ld.dataset.isLdel,1); err=''; render(); return; }
-      const wd=t.closest('[data-is-wish]'); if(wd){ const day=+wd.dataset.isWish; Object.assign(src,{place:d.place,memo:d.memo,links:d.links}); close(true); opt.onAddToDay&&opt.onAddToDay(day,src); return; }
       const a=t.closest('[data-is]'); if(!a) return;
       const k=a.dataset.is;
       if(k==='close') close(false);
