@@ -11,23 +11,23 @@ a { color: inherit; }
 input[type=radio] { position: absolute; opacity: 0; pointer-events: none; }
 
 /* 머리 */
-.top { padding: 14px 24px 0; }
+.atop { padding: 14px 24px 0; }
 .brand { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 15px; }
 .brand .mark { width: 24px; height: 24px; border-radius: 6px; background: var(--text); color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
 .brand .built { margin-left: auto; font-size: 12px; color: var(--dim); }
 
 /* 기획 단계 탭 */
 /* 탭은 옆으로 밀지 않아도 모두 보이게 줄을 바꿔 놓는다 */
-.steps { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 0 2px; padding: 6px 16px 0; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--line); }
-.steps label { flex: none; display: flex; align-items: center; gap: 6px; min-height: 46px; padding: 6px 8px 8px; cursor: pointer; color: var(--sub); border-bottom: 2px solid transparent; font-size: 14px; font-weight: 600; white-space: nowrap; user-select: none; }
-.steps label:hover { color: var(--text); }
-.steps label small { display: none; }
-.steps .num { width: 22px; height: 22px; border-radius: 50%; background: var(--hover); color: var(--sub); display: grid; place-items: center; font-size: 12px; }
-.steps label + label::before { content: "›"; color: var(--dim); margin: 0 2px 0 -8px; font-weight: 400; }
+.asteps { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 0 2px; padding: 6px 16px 0; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--line); }
+.asteps label { flex: none; display: flex; align-items: center; gap: 6px; min-height: 46px; padding: 6px 8px 8px; cursor: pointer; color: var(--sub); border-bottom: 2px solid transparent; font-size: 14px; font-weight: 600; white-space: nowrap; user-select: none; }
+.asteps label:hover { color: var(--text); }
+.asteps label small { display: none; }
+.asteps .num { width: 22px; height: 22px; border-radius: 50%; background: var(--hover); color: var(--sub); display: grid; place-items: center; font-size: 12px; }
+.asteps label + label::before { content: "›"; color: var(--dim); margin: 0 2px 0 -8px; font-weight: 400; }
 
 .panel { display: none; }
-.page { max-width: 880px; margin: 0 auto; padding: 28px 40px 120px; }
-.page.wide { max-width: none; padding: 24px 32px 80px; }
+.apage { max-width: 880px; margin: 0 auto; padding: 28px 40px 120px; }
+.apage.wide { max-width: none; padding: 24px 32px 80px; }
 .narrow { max-width: 880px; }
 .doc-head h1 { font-size: 30px; line-height: 1.3; margin: 4px 0 10px; letter-spacing: -.01em; }
 .props { display: grid; grid-template-columns: 90px 1fr; gap: 2px 12px; font-size: 13px; margin: 0 0 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
@@ -45,8 +45,8 @@ input[type=radio] { position: absolute; opacity: 0; pointer-events: none; }
 .usm > input:first-child + label { margin-left: 0; }
 .usm .subpanels { border-top: 1px solid var(--line); padding-top: 16px; }
 
-/* 조사 문서(원본 그대로) */
-.frame { display: block; width: 100%; height: calc(100vh - 150px); min-height: 480px; border: 1px solid var(--line); border-radius: 8px; }
+/* 조사 문서(원본 그대로, 그 문서의 스타일은 .rs-문서id 안에서만 쓰인다) */
+.rs { border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; }
 
 /* 마크다운 본문 */
 .toc { border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; margin: 0 0 20px; font-size: 13px; }
@@ -76,7 +76,7 @@ input[type=radio] { position: absolute; opacity: 0; pointer-events: none; }
 .stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
 .stat { border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; font-size: 13px; color: var(--sub); }
 .stat b { display: block; font-size: 20px; color: var(--text); }
-.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--sub); margin-bottom: 12px; }
+.alegend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--sub); margin-bottom: 12px; }
 .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; border: 1px solid var(--line); }
 .sw.mvp { background: var(--mvp); } .sw.hold { background: var(--hold); } .sw.check { background: var(--check); } .sw.red { background: var(--red); border-color: var(--red); }
 .map { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
@@ -92,15 +92,15 @@ input[type=radio] { position: absolute; opacity: 0; pointer-events: none; }
 .scard .pr { font-size: 11px; color: var(--sub); display: block; margin-top: 2px; }
 .scard.MVP { background: var(--mvp); } .scard.보류 { background: var(--hold); } .scard.확인 { background: var(--check); }
 .stories { max-width: 880px; }
-.story { border: 1px solid var(--line); border-radius: 8px; margin: 18px 0; padding: 16px 20px; scroll-margin-top: 70px; }
-.story:target { outline: 2px solid #2f6bff; }
-.story h3 { margin: 0 0 4px; font-size: 16px; }
-.story .us { color: var(--sub); margin: 0 0 12px; font-size: 14px; }
-.story dl { display: grid; grid-template-columns: 120px 1fr; gap: 6px 14px; margin: 0; font-size: 14px; }
-.story dt { color: var(--sub); }
-.story dd { margin: 0; white-space: pre-wrap; }
-.pill { display: inline-block; font-size: 11px; font-weight: 600; border-radius: 4px; padding: 1px 7px; margin-right: 6px; vertical-align: 1px; }
-.pill.MVP { background: var(--mvp); color: #3346b8; } .pill.보류 { background: var(--hold); color: var(--sub); } .pill.확인 { background: var(--check); color: #9a5b00; }
+.astory { border: 1px solid var(--line); border-radius: 8px; margin: 18px 0; padding: 16px 20px; scroll-margin-top: 70px; }
+.astory:target { outline: 2px solid #2f6bff; }
+.astory h3 { margin: 0 0 4px; font-size: 16px; }
+.astory .us { color: var(--sub); margin: 0 0 12px; font-size: 14px; }
+.astory dl { display: grid; grid-template-columns: 120px 1fr; gap: 6px 14px; margin: 0; font-size: 14px; }
+.astory dt { color: var(--sub); }
+.astory dd { margin: 0; white-space: pre-wrap; }
+.apill { display: inline-block; font-size: 11px; font-weight: 600; border-radius: 4px; padding: 1px 7px; margin-right: 6px; vertical-align: 1px; }
+.apill.MVP { background: var(--mvp); color: #3346b8; } .apill.보류 { background: var(--hold); color: var(--sub); } .apill.확인 { background: var(--check); color: #9a5b00; }
 .owrap { overflow-x: auto; }
 .otable { border-collapse: collapse; font-size: 14px; width: 100%; }
 .otable th, .otable td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
@@ -108,23 +108,22 @@ input[type=radio] { position: absolute; opacity: 0; pointer-events: none; }
 .otable td.blank { background: #fffbe6; color: var(--dim); }
 
 @media (min-width: 1280px) {
-  .steps label small { display: inline; font-size: 12px; font-weight: 400; color: var(--dim); }
+  .asteps label small { display: inline; font-size: 12px; font-weight: 400; color: var(--dim); }
 }
 /* 미리보기가 탭 버튼(input)을 지워 버리는 경우: 모든 내용을 차례로 펼쳐 보여 준다 */
 body:not(:has(input[name=step])) .panel, .subtabs:not(:has(> input)) .subpanel { display: block; }
-body:not(:has(input[name=step])) .steps { display: none; }
+body:not(:has(input[name=step])) .asteps { display: none; }
 @media (max-width: 720px) {
-  .top { padding: 12px 16px 0; }
+  .atop { padding: 12px 16px 0; }
   .brand .built { margin-left: 0; width: 100%; }
-  .steps { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; padding: 4px 8px 0; }
-  .steps label { white-space: normal; gap: 6px; padding: 6px 6px 8px; font-size: 13px; line-height: 1.3; min-height: 48px; }
-  .steps label + label::before { display: none; }
-  .steps .num { flex: none; }
-  .page, .page.wide { padding: 20px 16px 80px; }
+  .asteps { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; padding: 4px 8px 0; }
+  .asteps label { white-space: normal; gap: 6px; padding: 6px 6px 8px; font-size: 13px; line-height: 1.3; min-height: 48px; }
+  .asteps label + label::before { display: none; }
+  .asteps .num { flex: none; }
+  .apage, .apage.wide { padding: 20px 16px 80px; }
   .doc-head h1 { font-size: 24px; }
   .props { grid-template-columns: 76px 1fr; }
   .subtabs > input:first-child + label { margin-left: 16px; }
-  .story dl { grid-template-columns: 1fr; gap: 2px; }
-  .story dd { margin-bottom: 8px; }
-  .frame { height: calc(100vh - 120px); }
+  .astory dl { grid-template-columns: 1fr; gap: 2px; }
+  .astory dd { margin-bottom: 8px; }
 }

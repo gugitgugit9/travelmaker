@@ -148,7 +148,7 @@ const { chromium } = require('playwright');
   const b = await chromium.launch();
   const p = await b.newPage();
   await p.route('**/*', r => /^(file|data|about):/.test(r.request().url()) ? r.continue() : r.abort());
-  await p.goto('file://' + process.argv[2]);
+  await p.goto('file://' + process.argv[process.argv.length - 1]);
   await p.waitForTimeout(500);
   const h = await p.evaluate(() => { document.querySelectorAll('script').forEach(s => s.remove()); return '<!doctype html>\n' + document.documentElement.outerHTML; });
   process.stdout.write(h);
@@ -169,11 +169,53 @@ def prerender(path):
     return open(path, encoding='utf-8').read()
 
 
-def research_html(path):
-    s = prerender(path) if '<script' in open(path, encoding='utf-8').read() else open(path, encoding='utf-8').read()
+def scope_css(css, scope):
+    """조사 문서의 CSS가 아카이브 화면을 건드리지 않게, 모든 규칙 앞에 scope를 붙인다."""
+    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+    out, i, n = [], 0, len(css)
+    while i < n:
+        j = css.find('{', i)
+        if j < 0:
+            break
+        head = css[i:j].strip()
+        # 짝이 맞는 } 찾기
+        depth, k = 1, j + 1
+        while k < n and depth:
+            depth += {'{': 1, '}': -1}.get(css[k], 0)
+            k += 1
+        block = css[j + 1:k - 1]
+        if head.startswith('@media') or head.startswith('@supports'):
+            out.append(f'{head}{{{scope_css(block, scope)}}}')
+        elif head.startswith('@import'):
+            pass
+        elif head.startswith('@'):
+            out.append(f'{head}{{{block}}}')
+        else:
+            sels = []
+            for sel in head.split(','):
+                sel = sel.strip()
+                m = re.match(r'^(:root|html|body)\b(.*)$', sel)
+                if m:
+                    rest = re.sub(r'^\s*(body\b)?', '', m.group(2))
+                    sels.append(scope + rest)
+                else:
+                    sels.append(f'{scope} {sel}')
+            out.append(f'{", ".join(sels)}{{{block}}}')
+        i = k
+    return '\n'.join(out)
+
+
+def research_html(did, path):
+    src = open(path, encoding='utf-8').read()
+    s = prerender(path) if '<script' in src else src
     s = re.sub(r'<a[^>]*href="index\.html"[^>]*>.*?</a>', '', s, flags=re.S)   # 목차로 돌아가기 링크
     s = shrink_images(s)
-    return f'<iframe class="frame" loading="lazy" title="문서" srcdoc="{E(s)}"></iframe>'
+    # 미리보기 창에서는 iframe이 막히므로, 본문을 그대로 넣고 CSS는 이 문서 안에서만 쓰이게 묶는다
+    css = '\n'.join(re.findall(r'<style[^>]*>(.*?)</style>', s, flags=re.S))
+    body = re.search(r'<body[^>]*>(.*)</body>', s, flags=re.S).group(1)
+    body = re.sub(r'<script.*?</script>', '', body, flags=re.S)
+    scope = f'.rs-{did}'
+    return f'<style>{scope_css(css, scope)}</style><div class="rs rs-{did}">{body}</div>'
 
 
 # ---------- 유저 스토리 맵 ----------
@@ -219,7 +261,7 @@ def usm_html(path):
         out += (f'<div class="stats"><div class="stat"><b>{len(st)}</b>스토리</div><div class="stat"><b>{cnt("MVP")}</b>MVP</div>'
                 f'<div class="stat"><b>{cnt("보류")}</b>보류</div><div class="stat"><b>{cnt("확인 필요")}</b>확인 필요</div>'
                 f'<div class="stat"><b>{sum(1 for s in st if s["프로토타입"] == "있음")}</b>프로토타입 있음</div></div>'
-                '<div class="legend"><span><i class="sw mvp"></i>MVP</span><span><i class="sw hold"></i>보류</span>'
+                '<div class="alegend"><span><i class="sw mvp"></i>MVP</span><span><i class="sw hold"></i>보류</span>'
                 '<span><i class="sw check"></i>확인 필요</span><span><i class="sw red"></i>빨간 선 = MVP 선</span><span>카드를 누르면 아래 상세로 가요</span></div>')
         out += '<div class="map"><table><tr><th class="rowlab">활동</th>'
         for i, a in enumerate(acts):
@@ -238,7 +280,7 @@ def usm_html(path):
             out += '</tr>'
         out += '</table></div><div class="stories">'
         for s in st:
-            out += (f'<div class="story" id="s-{s["ID"]}"><h3><span class="pill {rel(s["릴리스"])}">{E(s["릴리스"])}</span>'
+            out += (f'<div class="astory" id="s-{s["ID"]}"><h3><span class="apill {rel(s["릴리스"])}">{E(s["릴리스"])}</span>'
                     f'{s["ID"]} · {E(s["카드 제목"])}</h3><p class="us">{E(s["유저 스토리"])}</p><dl>'
                     f'<dt>활동 · 단계</dt><dd>{E(s["활동 (Backbone)"])} · {E(s["단계 (Task)"])}</dd>')
             for f in F:
@@ -265,8 +307,8 @@ css = open(os.path.join(ROOT, 'archive_style.css'), encoding='utf-8').read()
 # 탭을 CSS만으로 움직이는 규칙(고른 탭의 내용만 보이기)
 rules = []
 for sid, _, _, _, docs in STEPS:
-    rules.append(f'#tab-{sid}:checked ~ .steps label[for=tab-{sid}]{{color:var(--text);border-bottom-color:var(--text)}}'
-                 f'#tab-{sid}:checked ~ .steps label[for=tab-{sid}] .num{{background:var(--text);color:#fff}}'
+    rules.append(f'#tab-{sid}:checked ~ .asteps label[for=tab-{sid}]{{color:var(--text);border-bottom-color:var(--text)}}'
+                 f'#tab-{sid}:checked ~ .asteps label[for=tab-{sid}] .num{{background:var(--text);color:#fff}}'
                  f'#tab-{sid}:checked ~ .panels #panel-{sid}{{display:block}}')
     for did, *_ in docs:
         rules.append(f'#doc-{did}:checked + label{{background:var(--text);color:#fff;border-color:var(--text)}}'
@@ -280,7 +322,7 @@ for i, (sid, num, name, sub, docs) in enumerate(STEPS):
     tabs += f'<input type="radio" name="step" id="tab-{sid}" {"checked" if i == 0 else ""}>'
     panels_html = ''
     if sid == 'prototype':
-        panels_html = ('<div class="page"><div class="doc-head"><h1>프로토타입</h1><dl class="props"><dt>설명</dt><dd>서비스 플로우를 화면으로 확인하는 프로토타입. 모바일 크기 기준</dd>'
+        panels_html = ('<div class="apage"><div class="doc-head"><h1>프로토타입</h1><dl class="props"><dt>설명</dt><dd>서비스 플로우를 화면으로 확인하는 프로토타입. 모바일 크기 기준</dd>'
                        '<dt>원본</dt><dd><code>prototype/app.html</code></dd></dl></div>'
                        '<a class="bigbtn" href="../prototype/app.html" target="_blank" rel="noopener">app.html 새 탭에서 열기 ↗</a>'
                        '<p class="note">미리보기 창에서는 이 링크가 열리지 않을 수 있어요. 그럴 땐 prototype/app.html 파일을 따로 열어 주세요.</p></div>')
@@ -297,11 +339,11 @@ for i, (sid, num, name, sub, docs) in enumerate(STEPS):
                      f'<dt>종류</dt><dd>{kind_name}</dd><dt>원본</dt><dd><code>docs/{rel}</code></dd>'
                      f'<dt>최종 수정</dt><dd>{updated(path)}</dd></dl></div>')
             if kind == 'md':
-                body = f'<div class="page">{headh}{md_to_html(did, open(path, encoding="utf-8").read())}</div>'
+                body = f'<div class="apage">{headh}{md_to_html(did, open(path, encoding="utf-8").read())}</div>'
             elif kind == 'xlsx':
-                body = f'<div class="page wide"><div class="narrow">{headh}</div>{usm_html(path)}</div>'
+                body = f'<div class="apage wide"><div class="narrow">{headh}</div>{usm_html(path)}</div>'
             else:
-                body = f'<div class="page wide"><div class="narrow">{headh}</div>{research_html(path)}</div>'
+                body = f'<div class="apage wide"><div class="narrow">{headh}</div>{research_html(did, path)}</div>'
             panels_html += f'<div class="subpanel" id="docp-{did}">{body}</div>' if len(docs) > 1 else body
         if len(docs) > 1:
             panels_html += '</div></div>'
@@ -322,11 +364,11 @@ page = f'''<!doctype html>
 <style>{css}</style>
 </head>
 <body>
-<header class="top">
+<header class="atop">
   <div class="brand"><span class="mark">T</span><b>트래블메이커 기획 아카이브</b><span class="built">생성 {date.today()} · 원본은 docs/ 폴더</span></div>
 </header>
 {tabs}
-<nav class="steps" aria-label="기획 단계">{labels}</nav>
+<nav class="asteps" aria-label="기획 단계">{labels}</nav>
 <main class="panels">{panels}</main>
 <script>
 // 주소(#) ↔ 탭 연동. 스크립트가 없어도 탭은 CSS만으로 동작한다.
