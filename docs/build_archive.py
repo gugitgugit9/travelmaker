@@ -132,10 +132,10 @@ def shrink_images(s):
             im = Image.open(io.BytesIO(raw)).convert('RGB')
         except Exception:
             return mo.group(0)
-        if im.width > 720:
-            im = im.resize((720, round(im.height * 720 / im.width)), Image.LANCZOS)
+        if im.width > 560:
+            im = im.resize((560, round(im.height * 560 / im.width)), Image.LANCZOS)
         buf = io.BytesIO()
-        im.save(buf, 'JPEG', quality=55, optimize=True, progressive=True)
+        im.save(buf, 'JPEG', quality=45, optimize=True, progressive=True)
         if buf.tell() >= len(raw):
             return mo.group(0)
         return 'data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode()
@@ -347,8 +347,13 @@ for i, (sid, num, name, sub, docs) in enumerate(STEPS):
             panels_html += f'<div class="subpanel" id="docp-{did}">{body}</div>' if len(docs) > 1 else body
         if len(docs) > 1:
             panels_html += '</div></div>'
-    panels += f'<section class="panel" id="panel-{sid}">{panels_html}</section>'
+    sec = f'<section class="panel" id="panel-{sid}">{panels_html}</section>'
+    if sid == 'research':
+        tail_panel = sec   # 이미지가 많아 파일 맨 끝에 둔다(미리보기가 큰 파일의 뒷부분을 자르는 경우 대비)
+    else:
+        panels += sec
 
+panels += tail_panel
 labels = ''.join(f'<label for="tab-{sid}"><span class="num">{num}</span>{E(name)}<small>{E(sub)}</small></label>'
                  for sid, num, name, sub, _ in STEPS)
 docmap = {did: [sid, len(docs) > 1] for sid, _, _, _, docs in STEPS for did, *_ in docs}
@@ -362,14 +367,6 @@ page = f'''<!doctype html>
 <title>트래블메이커 기획 아카이브</title>
 <!-- 이 파일은 docs/build_archive.py가 만든다. 직접 고치지 말고 원본 문서를 고친 뒤 다시 만든다. -->
 <style>{css}</style>
-</head>
-<body>
-<header class="atop">
-  <div class="brand"><span class="mark">T</span><b>트래블메이커 기획 아카이브</b><span class="built">생성 {date.today()} · 원본은 docs/ 폴더</span></div>
-</header>
-{tabs}
-<nav class="asteps" aria-label="기획 단계">{labels}</nav>
-<main class="panels">{panels}</main>
 <script>
 // 주소(#) ↔ 탭 연동. 스크립트가 없어도 탭은 CSS만으로 동작한다.
 const DOCMAP = {json.dumps(docmap, ensure_ascii=False)};
@@ -384,7 +381,7 @@ function openHash() {{
   if (el && !el.matches('input')) setTimeout(() => el.scrollIntoView({{ block: 'start' }}), 0);
   else window.scrollTo(0, 0);
 }}
-window.addEventListener('hashchange', openHash); openHash();
+window.addEventListener('hashchange', openHash); document.addEventListener('DOMContentLoaded', openHash);
 document.addEventListener('change', e => {{
   const r = e.target; if (!r.matches('input[type=radio]')) return;
   // 탭을 바꾸면 내용의 맨 위부터 보이게
@@ -392,7 +389,7 @@ document.addEventListener('change', e => {{
   if (r.name === 'step') {{ try {{ history.replaceState(null, '', '#' + r.id.slice(4)); }} catch (err) {{}} }}
 }});
 // 다이어그램: 인터넷에서 도구를 불러와 그린다. 못 불러오면 원문이 그대로 보인다.
-(function () {{
+document.addEventListener('DOMContentLoaded', function () {{
   if (!document.querySelector('pre.mermaid')) return;
   const s = document.createElement('script');
   s.src = 'https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js';
@@ -403,8 +400,16 @@ document.addEventListener('change', e => {{
     window.addEventListener('hashchange', () => setTimeout(window.drawMM, 0));
     window.drawMM(); }} catch (e) {{}} }};
   document.head.appendChild(s);
-}})();
+}});
 </script>
+</head>
+<body>
+<header class="atop">
+  <div class="brand"><span class="mark">T</span><b>트래블메이커 기획 아카이브</b><span class="built">생성 {date.today()} · 원본은 docs/ 폴더</span></div>
+</header>
+{tabs}
+<nav class="asteps" aria-label="기획 단계">{labels}</nav>
+<main class="panels">{panels}</main>
 </body>
 </html>
 '''
