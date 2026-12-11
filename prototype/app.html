@@ -205,10 +205,6 @@ button:disabled{cursor:default}
 .solo-own{margin-top:12px;display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-size:13px;color:var(--n-strong1)}
 .solo-own button{min-height:44px;padding:0 6px;font-size:13px;font-weight:700;color:var(--primary)}
 .own.add{border-style:dashed;color:var(--primary);border-color:var(--primary-weak2)}
-.name-sheet .field{margin-top:16px;height:56px;border-radius:16px;border:2px solid var(--n-main);display:flex;align-items:center;padding:0 14px}
-.name-sheet .field:focus-within{border-color:var(--primary)}
-.name-sheet input{flex:1;min-width:0;border:0;outline:0;font-size:17px;background:none}
-.name-sheet .now-members{margin-top:12px;font-size:13px;color:var(--n-strong1)}
 .info-card{border-radius:16px;padding:14px 8px 14px 16px;display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
 .info-card.link{background:var(--primary-weak);border:1px solid var(--primary-weak2)}
 .info-card.mate{background:var(--n-weak);border:1px solid var(--n-weak2);cursor:pointer;width:100%;text-align:left}
@@ -221,12 +217,6 @@ button:disabled{cursor:default}
 
 /* 공유 툴팁 · 5칸 내비 */
 .d-head{position:relative}
-.tip{position:absolute;right:52px;top:50px;z-index:15;width:248px;background:var(--n-main);color:var(--white);border-radius:14px;padding:12px 36px 12px 14px;font-size:13px;line-height:19px;box-shadow:0 6px 20px rgba(0,0,0,.18);animation:tipIn .35s var(--ease) both .4s}
-.tip::before{content:"";position:absolute;top:-6px;right:18px;width:12px;height:12px;background:var(--n-main);transform:rotate(45deg);border-radius:2px}
-.tip b{display:block;font-size:14px}.tip span{color:var(--n-weak3)}
-.tip button{position:absolute;right:2px;top:2px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:var(--n-weak3)}
-@keyframes tipIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.tip{animation:none}}
 .nav.nav5{display:grid;grid-template-columns:repeat(5,1fr);padding-left:4px;padding-right:4px}
 .nav.nav5 button{min-width:0}
 .nav.nav5 .plus{width:52px;height:52px;border-radius:18px;margin-top:-16px}
@@ -494,9 +484,6 @@ button:disabled{cursor:default}
 .add-dash{margin-top:12px;border-style:dashed!important;color:var(--primary)}
 .mtag{display:inline-flex;height:20px;padding:0 6px;border-radius:6px;font-size:11px;font-weight:700;align-items:center;margin-right:4px;background:var(--n-weak1);color:var(--n-strong1)}
 .mtag.over{background:var(--accent-weak);color:var(--accent)}
-.wish{width:100%;text-align:left;border:1px solid var(--n-weak3);border-radius:16px;padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;background:var(--white)}
-.wish.nw{border-color:var(--primary-weak2);background:var(--primary-weak)}
-.wish b{flex:1;font-size:16px}
 .stay-card+.stay-card{margin-top:10px}
 #trip{padding-bottom:0}
 .empty .ill{font-size:34px}
@@ -741,10 +728,8 @@ button:disabled{cursor:default}
           <div class="tt"><h1 class="trip-title"></h1><p id="dMeta"></p></div>
           <button class="icon-btn" id="shareBtn" aria-label="공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
           <button class="icon-btn" data-todo="2-2 더보기 → 일행 관리" aria-label="더보기"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
-          <div class="tip" id="tip" role="status" hidden><b>일행에게 일정을 보낼 땐 여기!</b><span>앱 설치 없이 바로 열려요</span>
-            <button id="tipX" aria-label="닫기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
         </div>
-        <div class="tabs" id="dTabs"><button data-tab="plan">일정</button><button data-tab="wish">가고 싶은 곳</button><button data-tab="stay">항공·숙소</button><button data-tab="docs">문서</button></div>
+        <div class="tabs" id="dTabs"><button data-tab="plan">일정</button><button data-tab="stay">항공·숙소</button><button data-tab="docs">문서</button></div>
         <div class="d-body" id="dBody"></div>
         <div class="d-snack" id="dSnack"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg><span id="dSnackMsg"></span></div>
       </section>
@@ -877,21 +862,8 @@ button:disabled{cursor:default}
         <div class="grab"></div>
         <button class="x" data-share-close aria-label="닫기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
         <h2>일행에게 일정 보내기</h2>
-        <p class="s">받은 사람은 앱 설치 없이 링크로 일정과 내 서류를 봐요. 처음 열 때 자기 이름을 골라요.</p>
+        <p class="s">받은 사람은 앱 설치 없이 링크로 일정과 내 서류를 봐요. 처음 열 때 자기 이름을 적고 들어와요.</p>
         <div class="sns"><button class="kakao" data-share="카톡">카톡으로 보내기</button><button class="google" data-share="링크">링크 복사</button></div>
-      </div>
-      <!-- 이름 추가 (주인 선택의 + 이름 추가) -->
-      <div class="login-dim" id="nameDim"></div>
-      <div class="login-sheet name-sheet" id="nameSheet" role="dialog" aria-label="일행 이름 추가">
-        <div class="grab"></div>
-        <button class="x" data-name-close aria-label="닫기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-        <h2>일행 이름 추가</h2>
-        <p class="s">이 서류의 주인으로 고를 수 있어요. 일행은 링크를 열 때 직접 이름을 적을 수도 있어요.</p>
-        <form id="nameForm">
-          <label class="field"><input id="nameInput" placeholder="예: 엄마, 민지" maxlength="10" autocomplete="off" aria-label="일행 이름"></label>
-          <p class="now-members" id="nowMembers"></p>
-          <button class="btn-primary" style="margin-top:16px" id="nameAdd" type="submit" disabled>추가</button>
-        </form>
       </div>
       <!-- 로그인 시트 (공유할 때 · 저장 권유) -->
       <div class="login-dim" id="loginDim"></div>
@@ -1112,8 +1084,8 @@ button:disabled{cursor:default}
 
 
   /* ---------- 일정 상세 시트 (플로우 2-2-1) ----------
-   * ItemSheet.open({ host, days:[{label}], day, item, getList(d)→배열(그대로 고침), mode:'edit'|'wish'|'view',
-   *                  onChange(), onAddToDay(day,item) (wish 전용) })
+   * ItemSheet.open({ host, days:[{label}], day, item, getList(d)→배열(그대로 고침), mode:'edit'|'view',
+   *                  onChange() })
    * - 시트 안 변경은 [저장]으로 한꺼번에 반영. 삭제만 바로 + 되돌리기
    */
   const LINK_MAX=5;
@@ -1199,7 +1171,6 @@ button:disabled{cursor:default}
   .is-prev .ov{color:#E5000F}
   .is-save{width:100%;height:52px;border-radius:16px;background:#4154FF;color:#fff;font-size:16px;font-weight:700}
   .is-save:disabled{background:#DADBDF}
-  .is-wish{width:100%;height:52px;border-radius:16px;background:#4154FF;color:#fff;font-size:16px;font-weight:700;margin-top:8px}
   .is-dlg{position:absolute;inset:0;z-index:90;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;padding:24px}
   .is-dlg div{background:#fff;border-radius:20px;padding:22px 20px 16px;width:100%;max-width:300px}
   .is-dlg b{display:block;font-size:17px}
@@ -1267,8 +1238,8 @@ button:disabled{cursor:default}
       return parts.length||ov ? `저장하면 ${parts.join(' · ')||'이렇게 바뀌어요'}${ov?' · <span class="ov">📌 일정과 시간 겹침</span>':''}` : '';
     }
     function render(){
-      const ro=mode==='view', wish=mode==='wish';
-      const timeBlock = wish||ro ? '' : `
+      const ro=mode==='view';
+      const timeBlock = ro ? '' : `
         <div class="is-lbl">일차</div>
         <div class="is-chips">${opt.days.map((x,i)=>`<button type="button" class="${i===d.day?'on':''}" data-is-day="${i}">${esc(x.label)}</button>`).join('')}</div>
         <div class="is-row" style="margin-top:8px"><span class="k">📌 시간 고정<small>켜면 앞 일정이 바뀌어도 이 시간을 지켜요</small></span>
@@ -1292,8 +1263,7 @@ button:disabled{cursor:default}
         <div class="is-head">${ro?`<div class="is-place-ro">${esc(d.place)}</div>`:`<input class="is-place" id="isPlace" value="${esc(d.place)}" aria-label="장소 / 할 일" maxlength="30">`}
           <button type="button" class="is-x" data-is="close" aria-label="닫기">${X}</button></div>
         <div class="is-body">
-          ${(ro||wish)&&d.start!=null?`<p class="is-sub">${d.fixed?'📌 ':''}${fmt(d.start)} – ${fmt(d.start+d.dur)}</p>`:''}
-          ${wish?`<p class="is-sub">가고 싶은 곳 · 날짜와 시간이 아직 없어요</p>`:''}
+          ${ro&&d.start!=null?`<p class="is-sub">${d.fixed?'📌 ':''}${fmt(d.start)} – ${fmt(d.start+d.dur)}</p>`:''}
           ${timeBlock}
           <div class="is-lbl">링크 <small>${d.links.length}/${LINK_MAX}</small></div>
           ${d.links.length?`<ul class="is-links">${links}</ul>`:(ro?'<p class="is-hint">링크가 없어요</p>':'')}
@@ -1303,7 +1273,6 @@ button:disabled{cursor:default}
           ${ro?`<p class="is-memo-ro">${esc(d.memo)||'<span style="color:#B6B7BB">메모가 없어요</span>'}</p>`:`<textarea class="is-memo" id="isMemo" placeholder="예약번호, 입구 위치, 주문할 메뉴" maxlength="200">${esc(d.memo)}</textarea>`}
           ${mode==='edit'?`<div class="is-row"><span class="k">순서</span><span class="is-order"><button type="button" data-is-mv="-1" ${d.day!==srcDay||d.idx<=0?'disabled':''}>↑ 위로</button><button type="button" data-is-mv="1" ${d.day!==srcDay||d.idx>=list.length-1?'disabled':''}>↓ 아래로</button></span></div>
             <button type="button" class="is-del" data-is="del">이 일정 삭제</button>`:''}
-          ${wish?`<div class="is-lbl">일정에 넣기 <small>그날 맨 끝에 이어 붙어요</small></div><div class="is-chips">${opt.days.map((x,i)=>`<button type="button" data-is-wish="${i}">${esc(x.label)}</button>`).join('')}</div>`:''}
         </div>
         ${mode==='view'?'':`<div class="is-foot"><p class="is-prev" id="isPrev">${preview()}</p><button type="button" class="is-save" data-is="save" ${dirty()&&d.place.trim()?'':'disabled'}>저장</button></div>`}`;
       bind();
@@ -1354,7 +1323,6 @@ button:disabled{cursor:default}
       const dd=t.closest('[data-is-dd]'); if(dd){ d.dur=Math.max(15,d.dur+ +dd.dataset.isDd); render(); return; }
       const mv=t.closest('[data-is-mv]'); if(mv){ d.idx=Math.max(0,Math.min(srcList().length-1,d.idx+ +mv.dataset.isMv)); render(); return; }
       const ld=t.closest('[data-is-ldel]'); if(ld){ d.links.splice(+ld.dataset.isLdel,1); err=''; render(); return; }
-      const wd=t.closest('[data-is-wish]'); if(wd){ const day=+wd.dataset.isWish; Object.assign(src,{place:d.place,memo:d.memo,links:d.links}); close(true); opt.onAddToDay&&opt.onAddToDay(day,src); return; }
       const a=t.closest('[data-is]'); if(!a) return;
       const k=a.dataset.is;
       if(k==='close') close(false);
@@ -1402,7 +1370,7 @@ const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(
 
 /* ---------- 저장되는 state ---------- */
 const DEF = () => ({
-  onboarded:false, loggedIn:false, user:'new', tipDone:false, nudgeDone:false,
+  onboarded:false, loggedIn:false, user:'new', nudgeDone:false,
   ai:'ok', trips:[], cur:null,
 });
 function load(){
@@ -1414,7 +1382,7 @@ function persist(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e)
 
 /* ---------- 저장하지 않는 화면 상태 ---------- */
 const T = { example:null, draft:{dest:null,start:null,end:null}, viewY:TODAY.getFullYear(), viewM:TODAY.getMonth(),
-            way:null, target:null, source:null, sample:'hotel', shot:'usj', owners:{}, nameFor:null,
+            way:null, target:null, source:null, sample:'hotel', shot:'usj', owners:{}, mday:null,
             tab:'plan', day:null, detailMsg:null, loginMode:null, agree:{}, undo:null };
 
 /* ---------- 여행 ---------- */
@@ -1433,7 +1401,7 @@ const dayLabels = t => Array.from({length:nDays(t)}, (_,i) => ({label:`${i+1}일
 const tripTitle = t => { const n = nDays(t) - 1; return n === 0 ? `${t.dest} 당일치기` : `${t.dest} ${n}박 ${n+1}일`; };
 const plan = (t,d) => (t.plan[d] = t.plan[d] || []);
 function newTrip(dest, start, end){
-  return { id:uid('t'), dest, start:iso(start), end:iso(end), members:['나'], plan:{}, wish:[], stay:[], docs:[], raws:[], mateNew:false, mateSeen:false };
+  return { id:uid('t'), dest, start:iso(start), end:iso(end), members:['나'], plan:{}, stay:[], docs:[], raws:[], mateNew:false, mateSeen:false };
 }
 
 /* 예시 여행: 열 때마다 새로 만든다 (state에 넣지 않음) */
@@ -1452,7 +1420,6 @@ function makeExample(){
           {id:'e14',place:'우메다 스카이 빌딩 전망대',start:P('19:30'),dur:120,fixed:false,links:[],memo:''},
           {id:'e15',place:'호텔 복귀',start:P('21:30'),dur:30,fixed:false,docId:'d-hotel',links:[],memo:''} ],
       2:[], 3:[ {id:'e31',place:'호텔 체크아웃',start:P('11:00'),dur:60,fixed:true,from:'booking',tags:['숙소'],links:[],memo:''} ] },
-    wish:[ {id:'w1',place:'구로몬 시장',links:[{url:'https://www.instagram.com/p/kuromon-market',title:''}],memo:''} ],
     stay:[ {label:`호텔 난바 그랜드 (예시) · ${md(s0)}–${md(s3)}`, sub:'체크인 15:00 · 체크아웃 11:00 · 예약번호 HN-0412 (예시)'} ],
     docs:[ {id:'d-vjw-나',name:'비짓재팬 QR',ic:'qr',owners:['나']}, {id:'d-vjw-엄마',name:'비짓재팬 QR',ic:'qr',owners:['엄마']},
            {id:'d-vjw-아빠',name:'비짓재팬 QR',ic:'qr',owners:['아빠']}, {id:'d-vjw-민지',name:'비짓재팬 QR',ic:'qr',owners:['민지']},
@@ -1468,7 +1435,7 @@ const sceneTrip = () => newTrip('오사카', addDays(TODAY, 14), addDays(TODAY, 
 function startScene(k){
   if(!['onboarding','create','home'].includes(k)){ location.replace('#home'); return; }
   const keep = { ai:S.ai, user:S.user };
-  S = Object.assign(DEF(), keep);   // 비로그인 · 공유 툴팁 · 저장 권유 초기화
+  S = Object.assign(DEF(), keep);   // 비로그인 · 저장 권유 초기화
   Object.assign(T, { example:null, draft:{dest:null,start:null,end:null}, viewY:TODAY.getFullYear(), viewM:TODAY.getMonth(),
     target:null, source:null, owners:{}, tab:'plan', day:null, detailMsg:null, loginMode:null, agree:{}, undo:null });
   if(k !== 'onboarding') S.onboarded = true;
@@ -1531,7 +1498,7 @@ document.addEventListener('click', e => {
 });
 
 /* ---------- 시트 공통 ---------- */
-const SHEETS = { way:['wayDim','waySheet'], pick:['pickDim','pickSheet'], share:['shareDim','shareSheet'], name:['nameDim','nameSheet'], login:['loginDim','loginSheet'] };
+const SHEETS = { way:['wayDim','waySheet'], pick:['pickDim','pickSheet'], share:['shareDim','shareSheet'], login:['loginDim','loginSheet'] };
 function openS(k){ SHEETS[k].forEach(id => $(id).classList.add('on')); }
 function closeS(k){ SHEETS[k].forEach(id => $(id).classList.remove('on')); $('frame').scrollTop = 0; }
 function closeAllSheets(){ Object.keys(SHEETS).forEach(closeS); }
@@ -1559,7 +1526,8 @@ function setSlide(n){
     if(i === n-1) s.querySelectorAll('.anim-1,.anim-2,.anim-3').forEach(a => { a.style.animation='none'; a.offsetHeight; a.style.animation=''; }); });
 }
 const leaveOnb = () => { S.onboarded = true; save(); go('create'); };
-$('makeBtn').onclick = leaveOnb; $('skipBtn').onclick = leaveOnb;
+$('makeBtn').onclick = leaveOnb;
+$('skipBtn').onclick = () => { S.onboarded = true; save(); go('home'); };  /* 아직 정해진 여행이 없는 사용자 → 홈(여행 없음) */
 $('closeBtn').onclick = () => { S.onboarded = true; save(); go('home'); };
 $('dots').onclick = e => { const b = e.target.closest('button'); if(!b) return; pauseUntil = Date.now()+8000; setSlide([...b.parentNode.children].indexOf(b)+1); };
 (function swipe(){
@@ -1656,7 +1624,7 @@ function renderHome(){
   b.innerHTML = `<header class="hhead"><p class="day">${t.example ? '예시 여행' : '다가오는 여행'}</p><h1>${esc(tripTitle(t))}</h1></header>
     <button class="dcard" type="button" data-nav="trip">
       <span class="dtop">${badge}<span class="drange">${dateRange(t)}${t.members.length > 1 ? ` · ${t.members.length}명` : ''}</span></span>
-      <span class="dsum"><span><b>${c.plan}</b>일정</span><span><b>${c.docs}</b>서류</span><span><b>${t.wish.length}</b>가고 싶은 곳</span></span>
+      <span class="dsum"><span><b>${c.plan}</b>일정</span><span><b>${c.docs}</b>서류</span></span>
       ${first ? `<span class="dfirst"><small>첫 일정</small>${dayFull(t, first.i)} ${first.it.fixed?'📌 ':''}${fmt(first.it.start)} · ${esc(first.it.place)}</span>` : `<span class="dfirst"><small>첫 일정</small>아직 없어요 · 여행 상세에서 채워요</span>`}
       <span class="dgo">여행 상세 보기 ›</span>
     </button>${note}
@@ -1687,11 +1655,10 @@ function renderTrip(){
   const t = trip(); if(!t) return;
   document.querySelectorAll('.trip-title').forEach(e => e.textContent = tripTitle(t));
   $('dMeta').textContent = dateRange(t) + (t.members.length > 1 ? ` · ${t.members.length}명` : '');
-  $('tip').hidden = S.tipDone || !!t.example;
   if(T.detailMsg){ $('dSnackMsg').textContent = T.detailMsg; T.detailMsg = null; const sn = $('dSnack'); sn.classList.add('show'); clearTimeout(sn._t); sn._t = setTimeout(() => sn.classList.remove('show'), 3000); setTimeout(checkNudge, 1600); }
   const n = nDays(t); if(T.day == null || T.day >= n) T.day = 0;
   const planCnt = Object.values(t.plan).flat().length;
-  const cnt = { plan:planCnt + t.raws.length, wish:t.wish.length, stay:t.stay.length, docs:t.docs.length };
+  const cnt = { plan:planCnt + t.raws.length, stay:t.stay.length, docs:t.docs.length };
   document.querySelectorAll('#dTabs button').forEach(b => { const k = b.dataset.tab; b.classList.toggle('on', k === T.tab);
     b.innerHTML = b.textContent.replace(/\d+$/,'') + (cnt[k] ? `<span class="cnt">${cnt[k]}</span>` : ''); });
   let h = '';
@@ -1713,9 +1680,6 @@ function renderTrip(){
         : '<p class="empty-day">이날은 아직 일정이 없어요</p>';
       h += '<button class="btn-ghost add-dash" data-quick>+ 일정 추가</button>';
     }
-  } else if(T.tab === 'wish'){
-    h += t.wish.length ? t.wish.map(w => `<button class="wish ${w.nw?'nw':''}" data-wish="${w.id}"><b>${esc(w.place)}</b><span class="mtag">일정에 넣기 ›</span></button>`).join('')
-      : `<div class="empty"><div class="ill">📍</div><h3>가고 싶은 곳이 없어요</h3><p>날짜 · 시간 없이 담긴 장소가 여기 모여요</p></div>`;
   } else if(T.tab === 'stay'){
     h += t.stay.length ? t.stay.map(s => `<div class="stay-card ${s.nw?'new':''}"><span class="type stay">${s.kind==='flight'?'항공':'숙소'}</span><h3>${esc(s.label)}</h3>${s.sub?`<div class="meta">${esc(s.sub)}</div>`:''}</div>`).join('')
       + '<p class="empty-day">자세한 항공 · 숙소 화면은 2-2에서 만들어요</p>'
@@ -1740,7 +1704,6 @@ $('dBody').addEventListener('click', e => {
   const t = trip();
   const d = e.target.closest('[data-day]'); if(d){ T.day = +d.dataset.day; renderTrip(); return; }
   const it = e.target.closest('[data-item]'); if(it){ const x = plan(t, T.day).find(y => y.id === it.dataset.item); if(x) openItem(T.day, x, renderTrip); return; }
-  const w = e.target.closest('[data-wish]'); if(w){ openWish(w.dataset.wish); return; }
   if(e.target.closest('[data-quick]')){ openQuick(T.day || 0, () => { renderTrip(); setTimeout(checkNudge, 900); }); return; }
   const aw = e.target.closest('[data-addway]'); if(aw){ T.target = t; go(aw.dataset.addway === 'paste' ? 'add-paste' : 'add-photo'); return; }
   if(e.target.closest('[data-mate]')){ t.mateSeen = true; save(); T.tab = 'docs'; renderTrip(); }
@@ -1751,14 +1714,6 @@ function openItem(day, item, after, tgt){
   const t = tgt || trip();
   ItemSheet.open({ host:$('frame'), mode:'edit', days:dayLabels(t), day, item, getList:k => plan(t, k),
     onChange:ev => { if(ev.type === 'save' && $('trip').classList.contains('on')) T.day = ev.day; save(); after && after(); QuickAdd.refresh(); } });
-}
-function openWish(id){
-  const t = trip(), w = t.wish.find(x => x.id === id); if(!w) return;
-  ItemSheet.open({ host:$('frame'), mode:'wish', days:dayLabels(t), day:0, item:w, getList:() => t.wish,
-    onAddToDay:(day, item) => { t.wish.splice(t.wish.indexOf(item), 1); const l = plan(t, day);
-      const live = l.filter(x => x.start != null && !x.skipped);
-      l.push(Object.assign(item, { start:live.length ? Math.max(...live.map(end)) : 9*60, dur:60, fixed:false, nw:true }));
-      cascade(l, anchorOf(l)); save(); T.tab = 'plan'; T.day = day; renderTrip(); ItemSheet.snack($('frame'), `${day+1}일차 맨 끝에 넣었어요 · 시간은 일정을 눌러 바꿀 수 있어요`); } });
 }
 function openQuick(day, after, tgt){
   const t = tgt || trip();
@@ -1806,7 +1761,7 @@ $('pasteText').addEventListener('input', updPaste);
 $('pasteBtn').onclick = () => { $('pasteText').value = SAMPLES[T.sample](T.target || trip()); updPaste(); toast('복사한 내용을 붙여넣었어요'); };
 document.querySelector('.sample-row').addEventListener('click', e => { const b = e.target.closest('[data-sample]'); if(!b) return; T.sample = b.dataset.sample;
   document.querySelectorAll('[data-sample]').forEach(x => x.classList.toggle('on', x === b)); if($('pasteText').value) { $('pasteText').value = SAMPLES[T.sample](T.target || trip()); updPaste(); } });
-$('readBtn').onclick = () => { T.source = 'paste'; T.owners = {}; go('reading'); };
+$('readBtn').onclick = () => { T.source = 'paste'; T.owners = {}; T.mday = null; go('reading'); };
 function enterPhoto(){ if(!T.target) T.target = trip();
   const t = T.target, e = EX(t), d1 = Math.min(1, e.last), d2 = Math.min(2, e.last);
   const shot = (k, title, sub, w) => `<button class="ph usj ${T.shot===k?'sel':''}" data-shot="${k}"><span class="tick">✓</span><b>${esc(title)}</b>${w.map(x=>`<i style="width:${x}%"></i>`).join('')}<b>${sub}</b></button>`;
@@ -1816,7 +1771,7 @@ function enterPhoto(){ if(!T.target) T.target = trip();
     + '<div class="ph">풍경 사진</div><div class="ph">음식 사진</div><div class="ph">셀카</div>'; }
 $('gallery').addEventListener('click', e => { const p = e.target.closest('[data-shot]'); if(!p){ if(e.target.closest('.ph')) toast('프로토타입에서는 위 3장만 읽을 수 있어요'); return; }
   T.shot = p.dataset.shot; document.querySelectorAll('#gallery [data-shot]').forEach(x => x.classList.toggle('sel', x === p)); });
-$('shotRead').onclick = () => { T.source = 'shot'; T.owners = {}; go('reading'); };
+$('shotRead').onclick = () => { T.source = 'shot'; T.owners = {}; T.mday = null; go('reading'); };
 
 /* 읽는 중 → 결과 / 실패 / 네트워크 오류 */
 let loadT = [];
@@ -1836,12 +1791,12 @@ const KIND = () => T.source === 'paste' ? (T.sample === 'flight' ? 'flight' : 'h
 const MULTI = { flight:true, usj:true, harukas:true, hotel:false };
 function ownerBlock(key){
   const t = T.target;
-  if(t.members.length === 1) return `<div class="solo-own">내 서류로 저장돼요 · <button data-addname="${key}">+ 일행 추가</button></div>`;
+  if(t.members.length === 1) return `<div class="solo-own">내 서류로 저장돼요</div>`;
   const set = T.owners[key], all = set.includes('*');
   return `<div class="owner-q">누구 서류인가요? <span>여러 명 고를 수 있어요</span></div><div class="owners">`
     + `<button class="own all ${all?'on':''}" data-own="${key}" data-who="*">모두</button>`
     + t.members.map(m => `<button class="own ${!all&&set.includes(m)?'on':''}" data-own="${key}" data-who="${esc(m)}">${esc(m)}</button>`).join('')
-    + `<button class="own add" data-addname="${key}">+ 이름 추가</button></div>`;
+    + `</div>`;
 }
 function ensureOwner(key){ if(!T.owners[key]) T.owners[key] = (T.target.members.length > 1 && MULTI[KIND()]) ? ['*'] : ['나']; }
 function renderResult(){
@@ -1863,11 +1818,14 @@ function renderResult(){
   if(k === 'harukas'){ ensureOwner('doc');
     c = card('plan','장소·일정', e.tower, `${dayFull(t,d2)} 10:00 입장 → 📌 10:00으로 넣을게요`)
       + card('doc','서류', `${e.tower} 입장권 (예시)`, `${e.ppl}매`, ownerBlock('doc')); }
-  if(k === 'market'){ c = card('plan','장소·일정', `${e.food} (예시)`, '날짜 · 시간 정보가 없어요','<p class="own-note" style="color:var(--n-strong1)">→ 가고 싶은 곳에 넣을게요. 나중에 일정에 넣을 수 있어요</p>'); }
+  if(k === 'market'){ c = card('plan','장소·일정', `${e.food} (예시)`, '날짜 · 시간 정보가 없어요',
+      `<div class="owner-q">며칠째에 넣을까요? <span>그날 일정 맨 끝에 이어 붙어요</span></div><div class="owners">`
+      + dayLabels(t).map((x,i) => `<button class="own ${T.mday===i?'on':''}" data-mday="${i}">${i+1}일차</button>`).join('') + `</div>`); }
   $('rcards').innerHTML = c;
+  $('saveBtn').disabled = k === 'market' && T.mday == null;
 }
 $('rcards').addEventListener('click', e => {
-  const ad = e.target.closest('[data-addname]'); if(ad){ T.nameFor = ad.dataset.addname; $('nameInput').value=''; $('nameAdd').disabled = true; $('nowMembers').textContent = '지금 일행: ' + T.target.members.join(' · '); openS('name'); setTimeout(() => $('nameInput').focus({preventScroll:true}), 250); return; }
+  const md = e.target.closest('[data-mday]'); if(md){ T.mday = +md.dataset.mday; renderResult(); return; }
   const b = e.target.closest('[data-own]'); if(!b) return;
   const key = b.dataset.own, set = T.owners[key], who = b.dataset.who, all = set.includes('*');
   if(who === '*') T.owners[key] = all ? ['나'] : ['*'];
@@ -1876,13 +1834,6 @@ $('rcards').addEventListener('click', e => {
   else set.push(who);
   renderResult();
 });
-$('nameInput').addEventListener('input', () => $('nameAdd').disabled = !$('nameInput').value.trim());
-$('nameForm').addEventListener('submit', e => { e.preventDefault(); const v = $('nameInput').value.trim(), t = T.target; if(!v) return;
-  if(t.members.includes(v)){ toast(`'${v}'은(는) 이미 일행에 있어요`); return; }
-  const wasAlone = t.members.length === 1; t.members.push(v); if(wasAlone) t.mateNew = true;
-  const set = T.owners[T.nameFor]; if(set && !set.includes('*')) set.push(v);
-  save(); closeS('name'); renderResult(); toast(wasAlone ? '일행이 생겼어요 · 서류 주인을 골라주세요' : `'${v}'을(를) 일행에 추가했어요`); });
-document.querySelector('[data-name-close]').onclick = () => closeS('name'); $('nameDim').onclick = () => closeS('name');
 $('saveBtn').onclick = () => {
   const t = T.target, k = KIND(), e = EX(t), last = e.last, put = (d, it) => plan(t, d).push(Object.assign({id:uid('i'),dur:60,fixed:false,memo:'',links:[],nw:true}, it));
   const own = T.owners.doc ? clone(T.owners.doc) : ['나'];
@@ -1892,7 +1843,8 @@ $('saveBtn').onclick = () => {
     put(last,{place:`${t.dest} 출발 · 예시항공 TM123`,start:16*60+40,dur:115,fixed:true,from:'booking',tags:['항공']}); T.tab='stay'; }
   if(k === 'usj'){ const id = uid('d'), d = Math.min(1,last); t.docs.push({id,name:`${e.theme} 입장권 (예시)`,ic:'ticket',owners:own}); put(d,{place:e.theme,start:null,tags:['서류'],docId:id}); T.tab='plan'; T.day=d; }
   if(k === 'harukas'){ const id = uid('d'), d = Math.min(2,last); t.docs.push({id,name:`${e.tower} 입장권 (예시)`,ic:'ticket',owners:own}); put(d,{place:e.tower,start:600,dur:90,fixed:true,tags:['서류'],docId:id}); T.tab='plan'; T.day=d; }
-  if(k === 'market'){ t.wish.push({id:uid('w'),place:`${e.food} (예시)`,nw:true,links:[{url:'https://www.instagram.com/p/example-food-list',title:''}],memo:''}); T.tab='wish'; }
+  if(k === 'market'){ const d = T.mday, l = plan(t, d), live = l.filter(x => x.start != null && !x.skipped);
+    put(d,{place:`${e.food} (예시)`,start:live.length ? Math.max(...live.map(end)) : 9*60,links:[{url:'https://www.instagram.com/p/example-food-list',title:''}]}); T.tab='plan'; T.day=d; }
   Object.keys(t.plan).forEach(d => { const l = t.plan[d]; l.sort((a,b)=>(a.start??1e9)-(b.start??1e9)); cascade(l, anchorOf(l)); });
   save(); finishAdd(t, '저장했어요 · ' + (t.example ? '예시 여행이라 저장되지 않아요' : '이 기기에 저장돼요'));
 };
@@ -1950,12 +1902,11 @@ $('termList').addEventListener('click', e => { const b = e.target.closest('[data
 $('agreeAll').onclick = () => { const all = TERMS.every(k => T.agree[k]); TERMS.forEach(k => T.agree[k] = !all); renderTerms(); };
 $('termsNext').onclick = () => finishLogin(true);
 $('termsBack').onclick = () => { location.replace(T.loginMode === 'my' ? '#my' : '#trip'); setTimeout(() => openLogin(T.loginMode || 'share'), 80); };
-$('shareBtn').onclick = () => { $('tip').hidden = true;
+$('shareBtn').onclick = () => {
   if(trip().example){ openS('share'); return; }
   if(!S.loggedIn) openLogin('share'); else openS('share'); };
-$('tipX').onclick = () => { $('tip').hidden = true; S.tipDone = true; save(); };
 $('shareSheet').addEventListener('click', e => { if(e.target.closest('[data-share-close]')){ closeS('share'); return; }
-  const s = e.target.closest('[data-share]'); if(!s) return; S.tipDone = true; save(); closeS('share');
+  const s = e.target.closest('[data-share]'); if(!s) return; closeS('share');
   toast(s.dataset.share === '카톡' ? '카톡 공유 창으로 넘어가요 (프로토타입에서는 생략)' : '링크를 복사했어요'); });
 $('shareDim').onclick = () => closeS('share');
 
