@@ -7,6 +7,8 @@
     python3 docs/build_archive.py
 
 필요한 것: Python 3, openpyxl (pip install openpyxl)
+마크다운 표시 도구(marked)는 docs/vendor/에 있어 파일 안에 그대로 들어간다. 인터넷 없이 열린다.
+다이어그램(mermaid)만 인터넷에서 불러오고, 못 불러오면 원문을 보여 준다.
 """
 import json, os, re, subprocess, html
 from datetime import date
@@ -94,6 +96,7 @@ data = json.dumps({'built': str(date.today()), 'docs': docs}, ensure_ascii=False
 data = data.replace('</', '<\\/')   # 문서 안의 </script>가 아카이브를 깨지 않게
 
 tpl = open(os.path.join(ROOT, 'archive_template.html'), encoding='utf-8').read()
-out = tpl.replace('/*__DATA__*/null', data)
+marked = open(os.path.join(ROOT, 'vendor', 'marked-12.0.2.min.js'), encoding='utf-8').read()
+out = tpl.replace('/*__MARKED__*/', marked).replace('/*__DATA__*/null', data)
 open(OUT, 'w', encoding='utf-8').write(out)
 print('built', OUT, f'{len(out)/1024:.0f}KB', len(docs), 'docs')
