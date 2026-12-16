@@ -191,7 +191,7 @@
 
   /* ---------- 일정 상세 시트 (플로우 2-2-1) ----------
    * ItemSheet.open({ host, days:[{label}], day, item, getList(d)→배열(그대로 고침), mode:'edit'|'view',
-   *                  onChange() })
+   *                  onChange(), extra:{label, sub, onTap}(선택 · 예: 예약 보기) })
    * - 시트 안 변경은 [저장]으로 한꺼번에 반영. 삭제만 바로 + 되돌리기
    */
   const LINK_MAX=5;
@@ -268,6 +268,10 @@
   .is-memo{width:100%;min-height:72px;border-radius:12px;border:1px solid #DADBDF;padding:10px 12px;font:inherit;font-size:14px;line-height:20px;resize:none;outline:0}
   .is-memo:focus{border:2px solid #4154FF;padding:9px 11px}
   .is-memo-ro{font-size:14px;line-height:21px;color:#1B1C1F;white-space:pre-line}
+  .is-extra{width:100%;min-height:52px;margin-top:4px;display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:14px;background:#F5F6FF;color:#1B1C1F;text-align:left;font-size:14px;font-weight:700}
+  .is-extra small{display:block;font-size:12px;font-weight:500;color:#6E6F73;margin-top:2px}
+  .is-extra span{flex:1}
+  .is-extra i{font-style:normal;color:#4154FF;font-size:18px}
   .is-order{display:flex;gap:6px}
   .is-order button{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid #DADBDF;background:#fff;font-size:14px;font-weight:600}
   .is-order button:disabled{color:#B6B7BB}
@@ -370,6 +374,7 @@
           <button type="button" class="is-x" data-is="close" aria-label="닫기">${X}</button></div>
         <div class="is-body">
           ${ro&&d.start!=null?`<p class="is-sub">${d.fixed?'📌 ':''}${fmt(d.start)} – ${fmt(d.start+d.dur)}</p>`:''}
+          ${opt.extra?`<button type="button" class="is-extra" data-is="extra"><span>${esc(opt.extra.label)}${opt.extra.sub?`<small>${esc(opt.extra.sub)}</small>`:''}</span><i>›</i></button>`:''}
           ${timeBlock}
           <div class="is-lbl">링크 <small>${d.links.length}/${LINK_MAX}</small></div>
           ${d.links.length?`<ul class="is-links">${links}</ul>`:(ro?'<p class="is-hint">링크가 없어요</p>':'')}
@@ -432,6 +437,7 @@
       const a=t.closest('[data-is]'); if(!a) return;
       const k=a.dataset.is;
       if(k==='close') close(false);
+      if(k==='extra'){ close(false); if(!el.classList.contains('on')) opt.extra.onTap(); return; }
       if(k==='pin'){ d.fixed=!d.fixed; render(); }
       if(k==='settime'){ const live=opt.getList(d.day).filter(timed); d.start= live.length?Math.max(...live.map(end)):9*60; render(); }
       if(k==='addlink') addLink(el.querySelector('#isLink').value);

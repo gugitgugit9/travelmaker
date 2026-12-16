@@ -502,6 +502,12 @@ button:disabled{cursor:default}
 .bk-ref .copy{margin-left:auto;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--n-weak3);font-size:13px;font-weight:600;color:var(--n-main)}
 .bk-doc{margin-top:4px;width:100%;min-height:44px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:12px;background:var(--n-weak);font-size:13px;font-weight:600;text-align:left}
 .bk-doc span{flex:1;color:var(--n-strong1);font-weight:500}
+.bk-orig{margin-top:12px;border-top:1px solid var(--n-weak2);padding-top:10px}
+.bk-orig h4{font-size:13px;font-weight:700;color:var(--n-strong1);margin-bottom:6px}
+.bk-orig h4 small{font-weight:500;margin-left:4px}
+.bk-orig .bk-doc{margin-top:6px}
+.bk-orig .none{font-size:13px;color:var(--n-strong1);margin:2px 0 6px}
+.bk-orig .add{margin-top:6px;width:100%;min-height:44px;border:1px dashed var(--n-weak3);border-radius:12px;font-size:13px;font-weight:600;color:var(--n-strong1)}
 .bk-top{margin-bottom:12px}
 .dup{margin-top:16px;border-radius:16px;padding:14px;background:var(--accent-weak);border:1px solid #FBD5D7}
 .dup b{display:block;font-size:15px;color:var(--accent)}
@@ -656,7 +662,7 @@ button.dthumb{display:block;text-align:left}
         <a href="#start-create" data-scene="create" title="A2-1~A2-3 목적지 · 날짜 · 건너뛰기">② 여행 만들기</a>
         <a href="#start-collect" data-scene="collect" title="A3-1 · A3-3 빈 여행에서 일정 담기">③ 일정 담기</a>
         <a href="#start-plan" data-scene="plan" title="A4-1~A4-4 날짜별 보기 · 일정 고치기 · 링크 · 메모">④ 일정 정리</a>
-        <a href="#start-docs" data-scene="docs" title="A5-1~A5-4 예약 메일 · 서류 넣기 · 주인 정하기">⑤ 예약 · 서류</a>
+        <a href="#start-docs" data-scene="docs" title="A5-1~A5-4 예약 메일 · 예약 원본 · 서류 넣기 · 주인 정하기">⑤ 예약 · 서류</a>
         <a href="#start-share" data-scene="share" title="A6-1 · A6-2 링크 보내기 · 계정에 저장">⑥ 일행에게 공유</a>
         <button class="off" aria-disabled="true" data-scene-off="⑦ 현장 운영 · 여행 중 홈의 진입 · 종료 방식을 기획 중이에요" title="A7-1~A7-4 · 진입/종료 기획 중">⑦ 현장 운영</button>
         <button class="off" aria-disabled="true" data-scene-off="⑧ 여행 후 · 지난 여행 화면은 아직 만들지 않았어요" title="A8-1 · 아직">⑧ 여행 후</button>
@@ -992,7 +998,7 @@ button.dthumb{display:block;text-align:left}
         <p class="s">받은 사람은 앱 설치 없이 링크로 일정과 내 서류를 봐요. 처음 열 때 자기 이름을 적고 들어와요.</p>
         <div class="sns"><button class="kakao" data-share="카톡">카톡으로 보내기</button><button class="google" data-share="링크">링크 복사</button></div>
       </div>
-      <!-- 6-5 서류 뷰어 (문서 탭 · 항공·숙소 탭에서 열림) -->
+      <!-- 6-5 서류 뷰어 (문서 탭 서류 · 항공·숙소 탭 예약 원본에서 열림) -->
       <div class="viewer" id="viewer" role="dialog" aria-label="서류 뷰어">
         <div class="vw-top"><button id="vwClose" aria-label="닫기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="vw-cnt" id="vwCnt"></span><button id="vwInfo">정보</button></div>
         <div class="vw-who" id="vwWho"></div>
@@ -1004,8 +1010,8 @@ button.dthumb{display:block;text-align:left}
       <div class="login-sheet tall" id="daSheet" role="dialog" aria-label="서류 추가">
         <div class="grab"></div>
         <button class="x" data-da-close aria-label="닫기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-        <h2>서류 추가</h2>
-        <p class="s">공항 · 입구에서 바로 꺼낼 서류를 넣어 두세요.</p>
+        <h2 id="daTitle">서류 추가</h2>
+        <p class="s" id="daSub">공항 · 입구에서 각자 꺼내 보여줄 서류(QR · 입장권 · 여권 사본)를 넣어 두세요.</p>
         <div id="daForm"></div>
         <button class="btn-primary" id="daSave" disabled>저장</button>
       </div>
@@ -1249,7 +1255,7 @@ button.dthumb{display:block;text-align:left}
 
   /* ---------- 일정 상세 시트 (플로우 2-2-1) ----------
    * ItemSheet.open({ host, days:[{label}], day, item, getList(d)→배열(그대로 고침), mode:'edit'|'view',
-   *                  onChange() })
+   *                  onChange(), extra:{label, sub, onTap}(선택 · 예: 예약 보기) })
    * - 시트 안 변경은 [저장]으로 한꺼번에 반영. 삭제만 바로 + 되돌리기
    */
   const LINK_MAX=5;
@@ -1326,6 +1332,10 @@ button.dthumb{display:block;text-align:left}
   .is-memo{width:100%;min-height:72px;border-radius:12px;border:1px solid #DADBDF;padding:10px 12px;font:inherit;font-size:14px;line-height:20px;resize:none;outline:0}
   .is-memo:focus{border:2px solid #4154FF;padding:9px 11px}
   .is-memo-ro{font-size:14px;line-height:21px;color:#1B1C1F;white-space:pre-line}
+  .is-extra{width:100%;min-height:52px;margin-top:4px;display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:14px;background:#F5F6FF;color:#1B1C1F;text-align:left;font-size:14px;font-weight:700}
+  .is-extra small{display:block;font-size:12px;font-weight:500;color:#6E6F73;margin-top:2px}
+  .is-extra span{flex:1}
+  .is-extra i{font-style:normal;color:#4154FF;font-size:18px}
   .is-order{display:flex;gap:6px}
   .is-order button{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid #DADBDF;background:#fff;font-size:14px;font-weight:600}
   .is-order button:disabled{color:#B6B7BB}
@@ -1428,6 +1438,7 @@ button.dthumb{display:block;text-align:left}
           <button type="button" class="is-x" data-is="close" aria-label="닫기">${X}</button></div>
         <div class="is-body">
           ${ro&&d.start!=null?`<p class="is-sub">${d.fixed?'📌 ':''}${fmt(d.start)} – ${fmt(d.start+d.dur)}</p>`:''}
+          ${opt.extra?`<button type="button" class="is-extra" data-is="extra"><span>${esc(opt.extra.label)}${opt.extra.sub?`<small>${esc(opt.extra.sub)}</small>`:''}</span><i>›</i></button>`:''}
           ${timeBlock}
           <div class="is-lbl">링크 <small>${d.links.length}/${LINK_MAX}</small></div>
           ${d.links.length?`<ul class="is-links">${links}</ul>`:(ro?'<p class="is-hint">링크가 없어요</p>':'')}
@@ -1490,6 +1501,7 @@ button.dthumb{display:block;text-align:left}
       const a=t.closest('[data-is]'); if(!a) return;
       const k=a.dataset.is;
       if(k==='close') close(false);
+      if(k==='extra'){ close(false); if(!el.classList.contains('on')) opt.extra.onTap(); return; }
       if(k==='pin'){ d.fixed=!d.fixed; render(); }
       if(k==='settime'){ const live=opt.getList(d.day).filter(timed); d.start= live.length?Math.max(...live.map(end)):9*60; render(); }
       if(k==='addlink') addLink(el.querySelector('#isLink').value);
@@ -1538,9 +1550,14 @@ const DEF = () => ({
   ai:'ok', trips:[], cur:null,
 });
 function load(){
-  try{ const t = localStorage.getItem(KEY); if(t){ const o = Object.assign(DEF(), JSON.parse(t)); delete o.sim; return o; } }catch(e){}
+  try{ const t = localStorage.getItem(KEY); if(t){ const o = Object.assign(DEF(), JSON.parse(t)); delete o.sim; migrate(o); return o; } }catch(e){}
   return DEF();
 }
+/* 예전 저장 데이터: 예약마다 서류 탭에 따로 만든 확인서 · e-티켓(docId)을 예약 원본(orig)으로 옮긴다 */
+function migrate(o){ (o.trips || []).forEach(t => (t.stay || []).forEach(s => {
+  if(!s.docId) return; const d = (t.docs || []).find(x => x.id === s.docId);
+  s.orig = (s.orig || []).concat(d ? [{id:d.id, name:d.name, ic:d.ic, kind:d.kind || 'image', url:d.url}] : []);
+  if(d) t.docs = t.docs.filter(x => x !== d); delete s.docId; })); }
 let S = load();
 function persist(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 
@@ -1574,21 +1591,26 @@ function makeExample(){
   const s0 = addDays(TODAY, 14), s3 = addDays(TODAY, 17);
   const t = { id:'example', example:true, dest:'오사카', start:iso(s0), end:iso(s3), members:['나','엄마','아빠','민지'],
     plan:{
-      0:[ {id:'e01',place:'간사이 공항 도착',start:P('10:30'),dur:60,fixed:true,from:'booking',tags:['항공'],links:[],memo:''},
-          {id:'e02',place:'라피트 특급 → 난바',start:P('11:30'),dur:60,fixed:false,links:[],memo:''},
+      0:[ {id:'e01',place:'인천 → 오사카 · 예시항공 TM121',start:P('08:30'),dur:120,fixed:true,from:'booking',bookingId:'b-air',bkey:'leg0',tags:['항공'],links:[],memo:''},
+          {id:'e02',place:'라피트 특급 → 난바',start:P('10:30'),dur:60,fixed:false,links:[],memo:''},
           {id:'e03',place:'호텔 체크인 · 짐 맡기기',start:P('15:00'),dur:60,fixed:true,from:'booking',bookingId:'b-hotel',bkey:'in',tags:['숙소'],links:[],memo:''} ],
       1:[ {id:'e11',place:'호텔 출발 · 난바역',start:P('08:20'),dur:40,fixed:false,links:[],memo:''},
           {id:'e12',place:'유니버설 스튜디오 재팬',start:P('09:00'),dur:510,fixed:true,tags:['서류'],docId:'d-usj',links:[],memo:'입장 게이트 앞에서 모이기. 입장권은 사람별로 따로 보여줘야 해요.'},
           {id:'e13',place:'도톤보리 저녁',start:P('17:30'),dur:120,fixed:false,memo:'구리코 간판 앞에서 사진 찍기',
             links:[{url:'https://blog.naver.com/osaka_eats/223401',title:'도톤보리 오코노미야키 맛집 정리'},{url:'https://maps.app.goo.gl/dotonbori-osaka',title:''}]},
           {id:'e14',place:'우메다 스카이 빌딩 전망대',start:P('19:30'),dur:120,fixed:false,links:[],memo:''},
-          {id:'e15',place:'호텔 복귀',start:P('21:30'),dur:30,fixed:false,docId:'d-hotel',links:[],memo:''} ],
-      2:[], 3:[ {id:'e31',place:'호텔 체크아웃',start:P('11:00'),dur:60,fixed:true,from:'booking',bookingId:'b-hotel',bkey:'out',tags:['숙소'],links:[],memo:''} ] },
-    stay:[ {id:'b-hotel', kind:'hotel', name:'호텔 난바 그랜드 (예시)', ref:'HN-0412 (예시)', d1:0, t1:P('15:00'), d2:3, t2:P('11:00'), docId:'d-hotel'} ],
+          {id:'e15',place:'호텔 복귀',start:P('21:30'),dur:30,fixed:false,links:[],memo:''} ],
+      2:[], 3:[ {id:'e31',place:'호텔 체크아웃',start:P('11:00'),dur:60,fixed:true,from:'booking',bookingId:'b-hotel',bkey:'out',tags:['숙소'],links:[],memo:''},
+                {id:'e32',place:'오사카 → 인천 · 예시항공 TM124',start:P('15:30'),dur:120,fixed:true,from:'booking',bookingId:'b-air',bkey:'leg1',tags:['항공'],links:[],memo:''} ] },
+    /* 예약 원본(확인서 · e-티켓)은 서류 탭이 아니라 예약 카드 안에 둔다 */
+    stay:[ {id:'b-air', kind:'flight', air:'예시항공', ref:'TM5Q2K (예시)', pax:4, legs:[ {no:'TM121', from:'인천', to:'오사카', d:0, dep:P('08:30'), arr:P('10:30')},
+             {no:'TM124', from:'오사카', to:'인천', d:3, dep:P('15:30'), arr:P('17:30')} ],
+             orig:['나','엄마','아빠','민지'].map(m => ({id:'o-air-'+m, name:`e-티켓 · ${m}`, ic:'plane', kind:'image'}))},
+           {id:'b-hotel', kind:'hotel', name:'호텔 난바 그랜드 (예시)', ref:'HN-0412 (예시)', d1:0, t1:P('15:00'), d2:3, t2:P('11:00'),
+             orig:[ {id:'o-hotel', name:'호텔 예약 확인서', ic:'hotel', kind:'image'} ]} ],
     docs:[ {id:'d-vjw-나',name:'비짓재팬 QR',ic:'qr',owners:['나']}, {id:'d-vjw-엄마',name:'비짓재팬 QR',ic:'qr',owners:['엄마']},
            {id:'d-vjw-아빠',name:'비짓재팬 QR',ic:'qr',owners:['아빠']}, {id:'d-vjw-민지',name:'비짓재팬 QR',ic:'qr',owners:['민지']},
-           {id:'d-air-나',name:'항공권 · 귀국편',ic:'plane',owners:['나']}, {id:'d-air-엄마',name:'항공권 · 귀국편',ic:'plane',owners:['엄마']},
-           {id:'d-usj',name:'유니버설 스튜디오 입장권',ic:'ticket',owners:['*']}, {id:'d-hotel',name:'호텔 예약 확인서',ic:'hotel',owners:['나']} ],
+           {id:'d-usj',name:'유니버설 스튜디오 입장권',ic:'ticket',owners:['*']} ],
     raws:[], mateNew:false, mateSeen:true };
   return t;
 }
@@ -1655,7 +1677,7 @@ function sceneOf(h){
   if(['splash','onboarding'].includes(h)) return 'start';
   if(['create','create-date','template'].includes(h) || (h === 'home' && !trip())) return 'create';   // 홈 '여행 없음' = 건너뛰기 · 예시 일정(A2-3)
   if(h === 'terms') return 'share';
-  if(h === 'add-paste' || (['reading','result','fail','neterr'].includes(h) && T.source === 'paste')) return 'docs';   // 예약 메일 붙여넣기
+  if(h === 'add-paste' || (['reading','result','fail','neterr'].includes(h) && (T.source === 'paste' || T.shot === 'eticket' && T.source === 'shot'))) return 'docs';   // 예약 메일 붙여넣기
   if(['add','add-photo','reading','result','fail','neterr'].includes(h)) return 'collect';
   if(h === 'trip'){ const t = trip(); if(!t) return '';
     if(['loginSheet','shareSheet'].some(id => $(id).classList.contains('on'))) return 'share';   // 공유 · 로그인 · 저장 권유
@@ -1882,9 +1904,11 @@ const DOC_IC = {
 };
 const ownerLabel = (t,d) => d.owners.includes('*') ? '모두' : d.owners.join('·');
 
-/* ---------- 예약 (항공 · 숙소) — A5-1 ----------
- * 숙소 {id, kind:'hotel', name, ref, d1, t1, d2, t2, docId}
- * 항공 {id, kind:'flight', air, ref, pax, legs:[{no, from, to, d, dep, arr}], docId}
+/* ---------- 예약 (항공 · 숙소) — A5-1 · A5-2 ----------
+ * 숙소 {id, kind:'hotel', name, ref, d1, t1, d2, t2, orig}
+ * 항공 {id, kind:'flight', air, ref, pax, legs:[{no, from, to, d, dep, arr}], orig}
+ * orig = 예약 원본 [{id, name, ic, kind:'image'|'link', url}] (확인서 · e-티켓 · 캡처). 서류 탭에는 나오지 않고 예약 카드 안에서만 연다.
+ *   예약 = 예약 탭, 각자 찍히고 보여주는 원본(QR · 입장권 · 여권) = 서류 탭
  * 예약에서 만든 일정은 bookingId · bkey('in' 'out' 'leg0' 'leg1')로 이어져 있고, 예약을 고치면 함께 바뀐다. */
 const LEG_NAME = ['가는 편','오는 편'];
 const refKey = r => (r || '').replace(/\(예시\)|\s/g, '').toUpperCase();
@@ -1919,11 +1943,14 @@ function bkSummary(t, b){   // 결과 확인 · 항공·숙소 탭 공통 본문
 const bkTitle = b => b.kind === 'hotel' ? b.name : `${b.air} ${b.legs.length > 1 ? '왕복' : '편도'}`;
 function stayCard(t, s){
   if(!s.kind || !s.id) return `<div class="stay-card"><span class="type stay">${s.kind==='flight'?'항공':'숙소'}</span><h3>${esc(s.label||'')}</h3>${s.sub?`<div class="meta">${esc(s.sub)}</div>`:''}</div>`;   // 예전 형식
-  const doc = t.docs.find(d => d.id === s.docId);
-  return `<div class="stay-card ${s.nw?'new':''}"><div class="rc-top"><span class="type stay">${s.kind==='flight'?'항공':'숙소'}</span><button class="edit" data-bkedit="${s.id}">수정</button></div>
+  const og = s.orig || [];
+  return `<div class="stay-card ${s.nw?'new':''}" id="bk-${s.id}"><div class="rc-top"><span class="type stay">${s.kind==='flight'?'항공':'숙소'}</span><button class="edit" data-bkedit="${s.id}">수정</button></div>
     <h3>${esc(bkTitle(s))}</h3>${bkSummary(t, s)}
     ${s.ref?`<div class="bk-ref">예약번호 <b>${esc(s.ref)}</b><button class="copy" data-copy="${esc(s.ref)}">복사</button></div>`:''}
-    ${doc?`<button class="bk-doc" data-viewdoc="${doc.id}">📄 서류 1개<span>${esc(doc.name)}</span>›</button>`:''}</div>`;
+    <div class="bk-orig"><h4>원본<small>${og.length ? `${og.length}개 · 누르면 크게 열려요` : '확인서 · e-티켓'}</small></h4>
+      ${og.length ? og.map(o => `<button class="bk-doc" data-vworig="${s.id}" data-oid="${o.id}">${o.kind==='link'?'🔗':'📄'} ${esc(o.name)}<span>${o.kind==='link'?esc(srcOf(o.url).name):''}</span>›</button>`).join('')
+        : '<p class="none">붙여넣은 글로 만든 예약이라 원본이 없어요</p>'}
+      <button class="add" data-origadd="${s.id}">+ 원본 추가</button></div></div>`;
 }
 
 /* ---------- 서류 (A5-3 · A5-4 · 6-5) ----------
@@ -1934,14 +1961,18 @@ const docThumb = d => d.kind === 'link' ? `<div class="im lk"><i>🔗</i>${esc(s
 const docWho = (t, d) => t.members.length === 1 ? '내 서류' : d.owners.includes('*') ? '모두 · 일행 전원' : d.owners.join(' · ');
 
 /* 서류 뷰어: 어두운 전체 화면 · n/전체 · 밀어서 넘기기 · [정보] → 서류 정보 시트 */
-function openViewer(t, ids, i){ if(!ids.length) return; T.vw = {t, ids, i:Math.max(0, i)}; renderViewer(); $('viewer').classList.add('on'); }
+function openViewer(t, ids, i, bk){ if(!ids.length) return; T.vw = {t, ids, i:Math.max(0, i), bk}; renderViewer(); $('viewer').classList.add('on'); }
+/* 뷰어 · 서류 정보가 다루는 목록: 서류 탭 서류(t.docs) 또는 예약 원본(booking.orig) */
+const bkOf = (t, id) => t.stay.find(s => s.id === id);
+const poolOf = (t, bk) => bk ? ((bkOf(t, bk) || {}).orig || []) : t.docs;
 function closeViewer(){ $('viewer').classList.remove('on'); T.vw = null; }
 function renderViewer(){
   const V = T.vw; if(!V) return; const t = V.t;
-  V.ids = V.ids.filter(id => t.docs.some(d => d.id === id)); if(!V.ids.length){ closeViewer(); return; }
-  V.i = Math.min(V.i, V.ids.length - 1); const d = t.docs.find(x => x.id === V.ids[V.i]);
+  const pool = poolOf(t, V.bk);
+  V.ids = V.ids.filter(id => pool.some(d => d.id === id)); if(!V.ids.length){ closeViewer(); return; }
+  V.i = Math.min(V.i, V.ids.length - 1); const d = pool.find(x => x.id === V.ids[V.i]);
   $('vwCnt').textContent = `${V.i + 1} / ${V.ids.length}`;
-  $('vwWho').innerHTML = `<small>${esc(docWho(t, d))}</small><b>${esc(d.name)}</b>`;
+  $('vwWho').innerHTML = `<small>${esc(V.bk ? `${bkTitle(bkOf(t, V.bk))} · 예약 원본 · 예약번호 ${bkOf(t, V.bk).ref || '없음'}` : docWho(t, d))}</small><b>${esc(d.name)}</b>`;
   $('vwStage').innerHTML = d.kind === 'link'
     ? `<div class="vw-card lk"><i>🔗</i><b>${esc(srcOf(d.url).name)}</b><small>${esc(d.url)}</small><button class="btn-primary" data-openlink>링크 열기</button></div>`
     : `<div class="vw-card">${DOC_IC[d.ic]||DOC_IC.hotel}</div>`;
@@ -1954,21 +1985,25 @@ $('vwStage').addEventListener('click', e => { if(e.target.closest('[data-openlin
 (() => { let x0 = null; const st = $('vwStage');
   st.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive:true});
   st.addEventListener('touchend', e => { if(x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if(Math.abs(dx) > 50) vwMove(dx < 0 ? 1 : -1); }); })();
-$('vwInfo').onclick = () => { const V = T.vw; if(V) openDocInfo(V.t, V.ids[V.i]); };
+$('vwInfo').onclick = () => { const V = T.vw; if(V) openDocInfo(V.t, V.ids[V.i], V.bk); };
 
 /* 서류 추가 시트: 사진 또는 링크 → 이름 → 주인 → 저장 (AI를 거치지 않음) */
 const DA_PICS = [ {k:'qr', ic:'qr', label:'QR 캡처'}, {k:'voucher', ic:'ticket', label:'바우처 캡처'}, {k:'paper', ic:'hotel', label:'서류 사진'} ];
-const DA_SUG = ['비짓재팬 QR','항공권','입장권','바우처','여행자 보험 증서'];
-function openDocAdd(){ T.da = {kind:null, pick:null, url:'', name:'', owners:['나']}; renderDocAdd(); openS('da'); }
+const DA_SUG = ['비짓재팬 QR','입장권','여권 사본','여행자 보험 증서'];
+const ORIG_SUG = ['예약 확인서','e-티켓','바우처'];
+function openDocAdd(bk){ T.da = {kind:null, pick:null, url:'', name:'', owners:['나'], bk:bk || null};
+  $('daTitle').textContent = bk ? '예약 원본 추가' : '서류 추가';
+  $('daSub').textContent = bk ? `${bkTitle(bkOf(trip(), bk))}의 확인서 · e-티켓을 넣어 두면 예약 카드에서 바로 열려요.` : '공항 · 입구에서 각자 꺼내 보여줄 서류(QR · 입장권 · 여권 사본)를 넣어 두세요.';
+  renderDocAdd(); openS('da'); }
 function renderDocAdd(){
   const D = T.da, t = trip();
   let h = `<div class="da-kind"><button class="${D.kind==='image'?'on':''}" data-dakind="image">🖼 사진에서 고르기<small>캡처 · 사진</small></button><button class="${D.kind==='link'?'on':''}" data-dakind="link">🔗 링크 붙여넣기<small>바우처 · 예약 페이지</small></button></div>`;
-  if(D.kind !== 'link') h += `<div class="da-tip"><span>날짜가 있는 입장권 · 예약 확인서는 <b>캡처로 담으면</b> 일정도 함께 만들어져요</span><button data-dagocap>캡처로 담기 ›</button></div>`;
+  if(D.kind !== 'link' && !D.bk) h += `<div class="da-tip"><span>날짜가 있는 입장권 · 예약 확인서는 <b>캡처로 담으면</b> 일정도 함께 만들어져요</span><button data-dagocap>캡처로 담기 ›</button></div>`;
   if(D.kind === 'image') h += `<div class="da-gal">${DA_PICS.map(p => `<button class="da-ph ${D.pick===p.k?'on':''}" data-dapick="${p.k}">${DOC_IC[p.ic]}${p.label}</button>`).join('')}</div><p class="da-hint">실제 앱에서는 휴대폰 사진 고르기 창이 열려요</p>`;
   if(D.kind === 'link') h += `<label class="bk-lbl">링크 주소</label><input class="bk-in" id="daUrl" inputmode="url" placeholder="https://" value="${esc(D.url)}"><button class="da-paste" data-dapaste>복사한 링크 붙여넣기</button><div class="da-src" id="daSrc"></div>`;
   if(D.kind){
     h += `<label class="bk-lbl">서류 이름</label><input class="bk-in" id="daName" placeholder="예: 비짓재팬 QR" value="${esc(D.name)}">
-      <div class="da-sug">${DA_SUG.map(s => `<button data-dasug="${esc(s)}">${esc(s)}</button>`).join('')}</div>` + ownChips(t, D.owners, 'data-daown');
+      <div class="da-sug">${(D.bk ? ORIG_SUG : DA_SUG).map(s => `<button data-dasug="${esc(s)}">${esc(s)}</button>`).join('')}</div>` + (D.bk ? '' : ownChips(t, D.owners, 'data-daown'));
   }
   $('daForm').innerHTML = h; updDocAdd();
 }
@@ -1989,31 +2024,35 @@ $('daSheet').addEventListener('click', e => { if(e.target.closest('[data-da-clos
 $('daDim').onclick = () => closeS('da');
 $('daSave').onclick = () => { const D = T.da, t = trip(); if(!D || $('daSave').disabled) return;
   const pic = DA_PICS.find(p => p.k === D.pick);
+  if(D.bk){ const b = bkOf(t, D.bk); if(!b) return; b.orig = b.orig || [];
+    b.orig.push(Object.assign({id:uid('o'), name:D.name.trim()}, D.kind === 'link' ? {kind:'link', ic:'ticket', url:D.url} : {kind:'image', ic:pic.ic}));
+    save(); closeS('da'); T.tab = 'stay'; renderTrip(); toast('예약에 원본을 넣었어요' + (t.example ? ' · 예시 여행이라 저장되지 않아요' : '')); return; }
   t.docs.push(Object.assign({id:uid('d'), name:D.name.trim(), owners:clone(D.owners), nw:true},
     D.kind === 'link' ? {kind:'link', ic:'ticket', url:D.url} : {kind:'image', ic:pic.ic}));
   save(); closeS('da'); T.tab = 'docs'; renderTrip();
   toast('서류를 저장했어요' + (t.example ? ' · 예시 여행이라 저장되지 않아요' : '')); setTimeout(checkNudge, 900); };
 
 /* 서류 정보 시트: 이름 · 주인 바꾸기([저장]으로 한꺼번에) · 삭제(확인 창) */
-function openDocInfo(t, id){ const d = t.docs.find(x => x.id === id); if(!d) return;
-  T.di = {t, id, name:d.name, owners:clone(d.owners)}; renderDocInfo(); openS('di'); }
-function renderDocInfo(){ const I = T.di, t = I.t, d = t.docs.find(x => x.id === I.id);
+function openDocInfo(t, id, bk){ const d = poolOf(t, bk).find(x => x.id === id); if(!d) return;
+  T.di = {t, id, bk, name:d.name, owners:clone(d.owners || ['나'])}; $('diDel').textContent = bk ? '이 원본 삭제' : '이 서류 삭제'; renderDocInfo(); openS('di'); }
+function renderDocInfo(){ const I = T.di, t = I.t, d = poolOf(t, I.bk).find(x => x.id === I.id);
   $('diForm').innerHTML = `<label class="bk-lbl">서류 이름</label><input class="bk-in" id="diName" value="${esc(I.name)}">`
     + (d.kind === 'link' ? `<label class="bk-lbl">링크</label><div class="di-link">${esc(d.url)}</div>` : '')
-    + ownChips(t, I.owners, 'data-diown', '내 서류예요 · 일행이 링크로 들어오면 주인을 고를 수 있어요');
+    + (I.bk ? `<p class="solo-own">${esc(bkTitle(bkOf(t, I.bk)))}의 원본이에요 · 예약 내용은 항공 · 숙소 탭 [수정]에서 고쳐요</p>` : ownChips(t, I.owners, 'data-diown', '내 서류예요 · 일행이 링크로 들어오면 주인을 고를 수 있어요'));
   updDocInfo(); }
-function updDocInfo(){ const I = T.di, d = I.t.docs.find(x => x.id === I.id);
-  $('diSave').disabled = !I.name.trim() || (I.name.trim() === d.name && JSON.stringify(I.owners) === JSON.stringify(d.owners)); }
+function updDocInfo(){ const I = T.di, d = poolOf(I.t, I.bk).find(x => x.id === I.id);
+  $('diSave').disabled = !I.name.trim() || (I.name.trim() === d.name && JSON.stringify(I.owners) === JSON.stringify(d.owners || ['나'])); }
 $('diForm').addEventListener('input', e => { if(e.target.id === 'diName'){ T.di.name = e.target.value; updDocInfo(); } });
 $('diForm').addEventListener('click', e => { const o = e.target.closest('[data-diown]'); if(o){ T.di.owners = toggleOwner(T.di.owners, o.dataset.who); renderDocInfo(); } });
 $('diSheet').addEventListener('click', e => { if(e.target.closest('[data-di-close]')) closeS('di'); });
 $('diDim').onclick = () => closeS('di');
-$('diSave').onclick = () => { const I = T.di, t = I.t, d = t.docs.find(x => x.id === I.id); if(!d || $('diSave').disabled) return;
-  const moved = JSON.stringify(I.owners) !== JSON.stringify(d.owners);
-  d.name = I.name.trim(); d.owners = clone(I.owners); save(); closeS('di'); renderViewer(); if($('trip').classList.contains('on')) renderTrip();
+$('diSave').onclick = () => { const I = T.di, t = I.t, d = poolOf(t, I.bk).find(x => x.id === I.id); if(!d || $('diSave').disabled) return;
+  const moved = !I.bk && JSON.stringify(I.owners) !== JSON.stringify(d.owners);
+  d.name = I.name.trim(); if(!I.bk) d.owners = clone(I.owners); save(); closeS('di'); renderViewer(); if($('trip').classList.contains('on')) renderTrip();
   toast(moved ? `주인을 바꿨어요 · ${docWho(t, d)}` : '서류 이름을 바꿨어요'); };
 $('diDel').onclick = () => { const I = T.di; if(!I) return; const t = I.t;
-  confirmDlg('이 서류를 지울까요?', '지운 서류는 되돌릴 수 없어요.', '지우기', () => {
+  confirmDlg(I.bk ? '이 원본을 지울까요?' : '이 서류를 지울까요?', I.bk ? '예약 정보와 일정은 그대로 남아요. 지운 원본은 되돌릴 수 없어요.' : '지운 서류는 되돌릴 수 없어요.', '지우기', () => {
+    if(I.bk){ const b = bkOf(t, I.bk); if(b) b.orig = (b.orig || []).filter(o => o.id !== I.id); save(); closeS('di'); renderViewer(); if($('trip').classList.contains('on')) renderTrip(); toast('원본을 지웠어요'); return; }
     t.docs = t.docs.filter(d => d.id !== I.id);
     Object.values(t.plan).flat().forEach(x => { if(x.docId === I.id){ delete x.docId; x.tags = (x.tags||[]).filter(g => g !== '서류'); } });
     save(); closeS('di'); renderViewer(); if($('trip').classList.contains('on')) renderTrip(); toast('서류를 지웠어요'); }); };
@@ -2055,7 +2094,7 @@ function renderTrip(){
     h += t.stay.length ? '<button class="btn-ghost add-dash bk-top" data-addway="paste">+ 예약 메일 붙여넣기</button>' + t.stay.map(s => stayCard(t, s)).join('')
       : `<div class="empty"><div class="ill">🏨</div><h3>항공 · 숙소 정보가 없어요</h3><p>예약 확인 메일을 붙여넣으면<br>항공편과 숙소를 정리해 드려요</p><button class="btn-ghost" data-addway="paste">예약 메일 붙여넣기</button></div>`;
   } else {
-    if(!t.docs.length) h += `<div class="empty"><div class="ill">📄</div><h3>아직 서류가 없어요</h3><p>항공권 · QR · 바우처 사진이나 링크를 넣어 두면<br>현장에서 바로 꺼낼 수 있어요</p><button class="btn-primary" data-docadd>서류 추가</button></div>`;
+    if(!t.docs.length) h += `<div class="empty"><div class="ill">📄</div><h3>아직 서류가 없어요</h3><p>QR · 입장권 · 여권 사본처럼 각자 꺼내 보여줄 것을 넣어 두면<br>현장에서 바로 꺼낼 수 있어요</p><p class="none" style="margin-top:8px">항공 · 숙소 확인서는 항공 · 숙소 탭의 예약 카드에 있어요</p><button class="btn-primary" data-docadd>서류 추가</button></div>`;
     else {
       const th = (d, g) => `<button class="dthumb" data-doc="${d.id}" data-grp="${esc(g)}">${docThumb(d)}<b>${esc(d.name)}</b></button>`;
       if(t.members.length === 1) h += `<div class="doc-list">${t.docs.map(d => th(d, '')).join('')}</div>`;
@@ -2081,7 +2120,8 @@ $('dBody').addEventListener('click', e => {
   if(e.target.closest('[data-mate]')){ t.mateSeen = true; save(); T.tab = 'docs'; renderTrip(); return; }
   const be = e.target.closest('[data-bkedit]'); if(be){ openBk('stay', be.dataset.bkedit); return; }
   const cp = e.target.closest('[data-copy]'); if(cp){ try{ navigator.clipboard && navigator.clipboard.writeText(cp.dataset.copy).catch(() => {}); }catch(err){} toast('예약번호를 복사했어요'); return; }
-  const vd = e.target.closest('[data-viewdoc]'); if(vd){ openViewer(t, [vd.dataset.viewdoc], 0); return; }
+  const vo = e.target.closest('[data-vworig]'); if(vo){ const ids = (bkOf(t, vo.dataset.vworig).orig || []).map(o => o.id); openViewer(t, ids, ids.indexOf(vo.dataset.oid), vo.dataset.vworig); return; }
+  const oa = e.target.closest('[data-origadd]'); if(oa){ openDocAdd(oa.dataset.origadd); return; }
   const dc = e.target.closest('[data-doc]'); if(dc){ const ids = docGroup(t, dc.dataset.grp).map(d => d.id); openViewer(t, ids, ids.indexOf(dc.dataset.doc)); return; }
   if(e.target.closest('[data-docadd]')){ openDocAdd(); return; }
 });
@@ -2089,7 +2129,11 @@ $('dBody').addEventListener('click', e => {
 /* 일정 상세 시트 · 이어서 추가 시트 (공통 Schedule 코드) */
 function openItem(day, item, after, tgt){
   const t = tgt || trip();
-  ItemSheet.open({ host:$('frame'), mode:'edit', days:dayLabels(t), day, item, getList:k => plan(t, k),
+  const b = item.bookingId && bkOf(t, item.bookingId);
+  const extra = b ? { label:'예약 보기', sub:`예약번호 ${b.ref || '없음'} · 원본 ${(b.orig||[]).length}개`,
+    onTap:() => { T.tab = 'stay'; if(!$('trip').classList.contains('on')) go('trip'); else renderTrip();
+      setTimeout(() => { const c = document.getElementById('bk-' + b.id); if(c) c.scrollIntoView({block:'center'}); }, 120); } } : null;
+  ItemSheet.open({ host:$('frame'), mode:'edit', days:dayLabels(t), day, item, getList:k => plan(t, k), extra,
     onChange:ev => { if(ev.type === 'save' && $('trip').classList.contains('on')) T.day = ev.day; save(); after && after(); QuickAdd.refresh(); } });
 }
 function openQuick(day, after, tgt){
@@ -2147,11 +2191,12 @@ $('readBtn').onclick = () => { T.source = 'paste'; T.owners = {}; T.mday = null;
 function enterPhoto(){ if(!T.target) T.target = trip();
   const t = T.target, e = EX(t), d1 = Math.min(1, e.last), d2 = Math.min(2, e.last);
   const shot = (k, title, sub, w) => `<button class="ph usj ${T.shot===k?'sel':''}" data-shot="${k}"><span class="tick">✓</span><b>${esc(title)}</b>${w.map(x=>`<i style="width:${x}%"></i>`).join('')}<b>${sub}</b></button>`;
-  $('gallery').innerHTML = shot('usj', `${e.theme} 입장권 (예시)`, `${md(dayDate(t,d1))} · 날짜만 · ${e.ppl}매`, [80,60])
+  $('gallery').innerHTML = shot('eticket', '예시항공 e-티켓 (예시)', `${md(dayDate(t,0))} 09:10 · 왕복 · ${e.ppl}명`, [80,60])
+    + shot('usj', `${e.theme} 입장권 (예시)`, `${md(dayDate(t,d1))} · 날짜만 · ${e.ppl}매`, [80,60])
     + shot('harukas', `${e.tower} 입장권 (예시)`, `${md(dayDate(t,d2))} 10:00 · ${e.ppl}매`, [80])
     + shot('market', `${e.food} (예시)`, '날짜 · 시간 없음', [70])
-    + '<div class="ph">풍경 사진</div><div class="ph">음식 사진</div><div class="ph">셀카</div>'; }
-$('gallery').addEventListener('click', e => { const p = e.target.closest('[data-shot]'); if(!p){ if(e.target.closest('.ph')) toast('프로토타입에서는 위 3장만 읽을 수 있어요'); return; }
+    + '<div class="ph">풍경 사진</div><div class="ph">음식 사진</div>'; }
+$('gallery').addEventListener('click', e => { const p = e.target.closest('[data-shot]'); if(!p){ if(e.target.closest('.ph')) toast('프로토타입에서는 위 4장만 읽을 수 있어요'); return; }
   T.shot = p.dataset.shot; document.querySelectorAll('#gallery [data-shot]').forEach(x => x.classList.toggle('sel', x === p)); });
 $('shotRead').onclick = () => { T.source = 'shot'; T.owners = {}; T.mday = null; T.bk = null; go('reading'); };
 
@@ -2169,7 +2214,7 @@ function runReading(retry){
 $('retry').onclick = () => { T.retry = true; location.replace('#reading'); };
 
 /* 결과: 유형별 분기 + 서류 주인 규칙 (일행이 나뿐이면 칩 숨김) */
-const KIND = () => T.source === 'paste' ? (T.sample === 'flight' ? 'flight' : 'hotel') : T.shot;
+const KIND = () => T.source === 'paste' ? (T.sample === 'flight' ? 'flight' : 'hotel') : T.shot === 'eticket' ? 'flight' : T.shot;
 const MULTI = { flight:true, usj:true, harukas:true, hotel:false };
 /* 서류 주인 칩 (결과 확인 · 서류 추가 · 서류 정보 공통). 일행이 나뿐이면 칩 대신 한 줄 */
 function ownChips(t, set, attr, solo='내 서류로 저장돼요'){
@@ -2193,19 +2238,15 @@ function renderResult(){
   if(!T.source || !T.target){ location.replace('#trip'); return; }
   const k = KIND(), t = T.target, e = EX(t), L = e.last, d1 = Math.min(1, L), d2 = Math.min(2, L);
   $('srcLine').innerHTML = T.source === 'paste' ? `<span>붙여넣은 글 · <b>${k==='flight'?'항공권 e-티켓':'숙소 예약 확인 메일'}</b> → ${esc(tripTitle(t))}</span>`
-    : `<span>캡처 1장 · <b>${esc({usj:`${e.theme} 입장권`,harukas:`${e.tower} 입장권`,market:e.food}[k])} (예시)</b> → ${esc(tripTitle(t))}</span>`;
+    : `<span>캡처 1장 · <b>${esc({usj:`${e.theme} 입장권`,harukas:`${e.tower} 입장권`,market:e.food,flight:'예시항공 e-티켓'}[k])} (예시)</b> → ${esc(tripTitle(t))}</span>`;
   let c = '';
   const card = (type, label, title, meta, extra='', edit='data-todo="결과 수정 화면"') => `<div class="rcard"><div class="rc-top"><span class="type ${type}">${label}</span><button class="edit" ${edit}>수정</button></div><h3>${esc(title)}</h3>${meta?`<div class="meta">${meta}</div>`:''}${extra}</div>`;
   let dup = false;
   if(k === 'hotel' || k === 'flight'){ if(!T.bk) T.bk = bkDraft(t, k); dup = sameRef(t, T.bk.ref); }
   const bkCard = () => card('stay','항공·숙소', bkTitle(T.bk), `예약번호 ${esc(T.bk.ref || '없음')}`, bkSummary(t, T.bk)
-      + `<p class="own-note" style="color:var(--n-strong1)">→ 항공·숙소 탭 + 일정에 📌 ${T.bk.kind==='hotel'?'체크인 · 체크아웃':'출발 시간'}으로 넣을게요</p>`, 'data-bkdraft');
-  if(k === 'hotel'){ ensureOwner('doc');
-    c = bkCard()
-      + card('doc','서류','숙소 예약 확인서','문서 탭에 원본과 함께 저장돼요', ownerBlock('doc')); }
-  if(k === 'flight'){ ensureOwner('doc');
-    c = bkCard()
-      + card('doc','서류','항공권 e-티켓',`탑승객 ${e.ppl}명`, ownerBlock('doc')); }
+      + `<p class="own-note" style="color:var(--n-strong1)">→ 항공·숙소 탭 + 일정에 📌 ${T.bk.kind==='hotel'?'체크인 · 체크아웃':'출발 시간'}으로 넣을게요`
+      + `<br>${T.source === 'shot' ? '캡처한 이미지는 이 예약의 원본으로 함께 저장돼요' : '확인서 · e-티켓 원본은 저장한 뒤 예약 카드에서 넣을 수 있어요'}</p>`, 'data-bkdraft');
+  if(k === 'hotel' || k === 'flight') c = bkCard();
   if(k === 'usj'){ ensureOwner('doc');
     c = card('plan','장소·일정', e.theme, `${dayFull(t,d1)} · 시간은 캡처에 없어요`)
       + card('doc','서류', `${e.theme} 입장권 (예시)`, `1일권 · ${e.ppl}매`, ownerBlock('doc')); }
@@ -2231,8 +2272,8 @@ $('saveBtn').onclick = () => {
   const t = T.target, k = KIND(), e = EX(t), last = e.last, put = (d, it) => plan(t, d).push(Object.assign({id:uid('i'),dur:60,fixed:false,memo:'',links:[],nw:true}, it));
   const own = T.owners.doc ? clone(T.owners.doc) : ['나'];
   if(k === 'hotel' || k === 'flight'){ if(!T.bk || sameRef(t, T.bk.ref)) return;
-    const b = Object.assign(clone(T.bk), {id:uid('b'), docId:uid('d'), nw:true});
-    t.docs.push({id:b.docId, name:k === 'hotel' ? '숙소 예약 확인서' : '항공권 e-티켓', ic:k === 'hotel' ? 'hotel' : 'plane', owners:own});
+    const b = Object.assign(clone(T.bk), {id:uid('b'), nw:true,
+      orig: T.source === 'shot' ? [{id:uid('o'), name:'e-티켓 캡처', ic:'plane', kind:'image'}] : []});
     t.stay.push(b); bkItems(b).forEach(([d,it]) => put(d, Object.assign(it, {fixed:true, from:'booking', bookingId:b.id}))); T.tab='stay'; T.bk = null; }
   if(k === 'usj'){ const id = uid('d'), d = Math.min(1,last); t.docs.push({id,name:`${e.theme} 입장권 (예시)`,ic:'ticket',owners:own}); put(d,{place:e.theme,start:null,tags:['서류'],docId:id}); T.tab='plan'; T.day=d; }
   if(k === 'harukas'){ const id = uid('d'), d = Math.min(2,last); t.docs.push({id,name:`${e.tower} 입장권 (예시)`,ic:'ticket',owners:own}); put(d,{place:e.tower,start:600,dur:90,fixed:true,tags:['서류'],docId:id}); T.tab='plan'; T.day=d; }
