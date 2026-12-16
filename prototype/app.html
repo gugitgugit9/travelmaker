@@ -485,7 +485,7 @@ button:disabled{cursor:default}
 .mtag{display:inline-flex;height:20px;padding:0 6px;border-radius:6px;font-size:11px;font-weight:700;align-items:center;margin-right:4px;background:var(--n-weak1);color:var(--n-strong1)}
 .mtag.over{background:var(--accent-weak);color:var(--accent)}
 .stay-card+.stay-card{margin-top:10px}
-/* 항공 · 숙소 탭 (A-13) */
+/* 항공 · 숙소 탭 (A5-1) */
 .stay-card .rc-top + h3{margin-top:10px}
 .bk-sub{font-size:13px;color:var(--n-strong1);margin-top:4px;font-weight:500}
 .legs{margin-top:12px;display:flex;flex-direction:column;gap:10px}
@@ -516,7 +516,7 @@ button:disabled{cursor:default}
 .bk-in:focus{outline:0;border:2px solid var(--primary);padding:0 13px}
 select.bk-in{appearance:auto}
 #bkSave{margin-top:24px}
-/* 문서 탭 · 서류 추가 · 서류 정보 (A-15 · A-16) */
+/* 문서 탭 · 서류 추가 · 서류 정보 (A5-3 · A5-4) */
 button.dthumb{display:block;text-align:left}
 .grp .row-docs{overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}
 .grp .row-docs::-webkit-scrollbar{display:none}
@@ -652,14 +652,14 @@ button.dthumb{display:block;text-align:left}
       <div class="scene-now"><b id="tag">app</b><span id="tagSub"></span></div>
       <nav class="scenes" aria-label="장면 바로가기">
         <!-- 유저 스토리 맵(일정 담당자 A)의 활동 순서. 누를 때마다 그 장면용 데이터로 새로 시작 -->
-        <a href="#start-onboarding" data-scene="start" title="A-01 · A-02 앱 첫 실행 · 가입 없이 시작">① 처음 시작</a>
-        <a href="#start-create" data-scene="create" title="A-03~A-05 목적지 · 날짜 · 건너뛰기">② 여행 만들기</a>
-        <a href="#start-collect" data-scene="collect" title="A-06 · A-08 빈 여행에서 일정 담기">③ 일정 담기</a>
-        <a href="#start-plan" data-scene="plan" title="A-09~A-12 날짜별 보기 · 일정 고치기 · 링크 · 메모">④ 일정 정리</a>
-        <a href="#start-docs" data-scene="docs" title="A-13~A-16 예약 메일 · 서류 넣기 · 주인 정하기">⑤ 예약 · 서류</a>
-        <a href="#start-share" data-scene="share" title="A-20 · A-21 링크 보내기 · 계정에 저장">⑥ 일행에게 공유</a>
-        <button class="off" aria-disabled="true" data-scene-off="⑦ 현장 운영 · 여행 중 홈의 진입 · 종료 방식을 기획 중이에요" title="A-23~A-26 · 진입/종료 기획 중">⑦ 현장 운영</button>
-        <button class="off" aria-disabled="true" data-scene-off="⑧ 여행 후 · 지난 여행 화면은 아직 만들지 않았어요" title="A-27 · 아직">⑧ 여행 후</button>
+        <a href="#start-onboarding" data-scene="start" title="A1-1 · A1-2 앱 첫 실행 · 가입 없이 시작">① 처음 시작</a>
+        <a href="#start-create" data-scene="create" title="A2-1~A2-3 목적지 · 날짜 · 건너뛰기">② 여행 만들기</a>
+        <a href="#start-collect" data-scene="collect" title="A3-1 · A3-3 빈 여행에서 일정 담기">③ 일정 담기</a>
+        <a href="#start-plan" data-scene="plan" title="A4-1~A4-4 날짜별 보기 · 일정 고치기 · 링크 · 메모">④ 일정 정리</a>
+        <a href="#start-docs" data-scene="docs" title="A5-1~A5-4 예약 메일 · 서류 넣기 · 주인 정하기">⑤ 예약 · 서류</a>
+        <a href="#start-share" data-scene="share" title="A6-1 · A6-2 링크 보내기 · 계정에 저장">⑥ 일행에게 공유</a>
+        <button class="off" aria-disabled="true" data-scene-off="⑦ 현장 운영 · 여행 중 홈의 진입 · 종료 방식을 기획 중이에요" title="A7-1~A7-4 · 진입/종료 기획 중">⑦ 현장 운영</button>
+        <button class="off" aria-disabled="true" data-scene-off="⑧ 여행 후 · 지난 여행 화면은 아직 만들지 않았어요" title="A8-1 · 아직">⑧ 여행 후</button>
         <button class="scene-reset" id="sceneReset" title="저장한 여행 · 로그인 · 프로토타입 설정을 모두 지우고 처음부터">↺ 초기화</button>
       </nav>
     </div>
@@ -1653,7 +1653,7 @@ function route(){
 /* 장면 바 표시: 지금 화면이 어느 장면 흐름에 있는지 */
 function sceneOf(h){
   if(['splash','onboarding'].includes(h)) return 'start';
-  if(['create','create-date','template'].includes(h) || (h === 'home' && !trip())) return 'create';   // 홈 '여행 없음' = 건너뛰기(A-05)
+  if(['create','create-date','template'].includes(h) || (h === 'home' && !trip())) return 'create';   // 홈 '여행 없음' = 건너뛰기 · 예시 일정(A2-3)
   if(h === 'terms') return 'share';
   if(h === 'add-paste' || (['reading','result','fail','neterr'].includes(h) && T.source === 'paste')) return 'docs';   // 예약 메일 붙여넣기
   if(['add','add-photo','reading','result','fail','neterr'].includes(h)) return 'collect';
@@ -1882,7 +1882,7 @@ const DOC_IC = {
 };
 const ownerLabel = (t,d) => d.owners.includes('*') ? '모두' : d.owners.join('·');
 
-/* ---------- 예약 (항공 · 숙소) — A-13 ----------
+/* ---------- 예약 (항공 · 숙소) — A5-1 ----------
  * 숙소 {id, kind:'hotel', name, ref, d1, t1, d2, t2, docId}
  * 항공 {id, kind:'flight', air, ref, pax, legs:[{no, from, to, d, dep, arr}], docId}
  * 예약에서 만든 일정은 bookingId · bkey('in' 'out' 'leg0' 'leg1')로 이어져 있고, 예약을 고치면 함께 바뀐다. */
@@ -1926,7 +1926,7 @@ function stayCard(t, s){
     ${doc?`<button class="bk-doc" data-viewdoc="${doc.id}">📄 서류 1개<span>${esc(doc.name)}</span>›</button>`:''}</div>`;
 }
 
-/* ---------- 서류 (A-15 · A-16 · 6-5) ----------
+/* ---------- 서류 (A5-3 · A5-4 · 6-5) ----------
  * 서류 {id, name, ic, owners:['나'|이름|'*'], kind:'image'|'link', url}. kind가 없으면 이미지(예전 데이터) */
 const docGroup = (t, g) => !g ? t.docs : g === '*' ? t.docs.filter(d => d.owners.includes('*')) : t.docs.filter(d => !d.owners.includes('*') && d.owners.includes(g));
 const srcOf = url => Schedule.linkSource(url) || {name:'링크', ic:'🔗'};
