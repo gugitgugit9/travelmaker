@@ -532,6 +532,9 @@ button.dthumb{display:block;text-align:left}
 .da-ph.on::after{content:"✓";position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:var(--primary);color:var(--white);font-size:13px;display:flex;align-items:center;justify-content:center}
 .da-ph svg{width:44px;height:44px}
 .da-hint{margin-top:8px;font-size:12px;color:var(--n-strong1)}
+.da-tip{margin-top:12px;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:var(--primary-weak);font-size:13px;line-height:19px;color:var(--n-main)}
+.da-tip span{flex:1;word-break:keep-all}
+.da-tip button{flex:none;min-height:44px;padding:0 4px;font-size:13px;font-weight:700;color:var(--primary)}
 .da-paste{margin-top:8px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--n-weak3);font-size:13px;font-weight:700}
 .da-src{margin-top:6px;font-size:13px;color:var(--n-strong1);min-height:18px}
 .da-sug{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -1840,6 +1843,7 @@ function openDocAdd(){ T.da = {kind:null, pick:null, url:'', name:'', owners:['�
 function renderDocAdd(){
   const D = T.da, t = trip();
   let h = `<div class="da-kind"><button class="${D.kind==='image'?'on':''}" data-dakind="image">🖼 사진에서 고르기<small>캡처 · 사진</small></button><button class="${D.kind==='link'?'on':''}" data-dakind="link">🔗 링크 붙여넣기<small>바우처 · 예약 페이지</small></button></div>`;
+  if(D.kind !== 'link') h += `<div class="da-tip"><span>날짜가 있는 입장권 · 예약 확인서는 <b>캡처로 담으면</b> 일정도 함께 만들어져요</span><button data-dagocap>캡처로 담기 ›</button></div>`;
   if(D.kind === 'image') h += `<div class="da-gal">${DA_PICS.map(p => `<button class="da-ph ${D.pick===p.k?'on':''}" data-dapick="${p.k}">${DOC_IC[p.ic]}${p.label}</button>`).join('')}</div><p class="da-hint">실제 앱에서는 휴대폰 사진 고르기 창이 열려요</p>`;
   if(D.kind === 'link') h += `<label class="bk-lbl">링크 주소</label><input class="bk-in" id="daUrl" inputmode="url" placeholder="https://" value="${esc(D.url)}"><button class="da-paste" data-dapaste>복사한 링크 붙여넣기</button><div class="da-src" id="daSrc"></div>`;
   if(D.kind){
@@ -1855,6 +1859,7 @@ function updDocAdd(){ const D = T.da; if(!D) return;
 $('daForm').addEventListener('input', e => { if(e.target.id === 'daName') T.da.name = e.target.value; if(e.target.id === 'daUrl') T.da.url = e.target.value.trim(); updDocAdd(); });
 $('daForm').addEventListener('click', e => { const D = T.da;
   const k = e.target.closest('[data-dakind]'); if(k){ D.kind = k.dataset.dakind; renderDocAdd(); return; }
+  if(e.target.closest('[data-dagocap]')){ closeS('da'); T.target = trip(); go('add-photo'); return; }
   const p = e.target.closest('[data-dapick]'); if(p){ D.pick = p.dataset.dapick; renderDocAdd(); return; }
   if(e.target.closest('[data-dapaste]')){ D.url = 'https://www.example-rentacar.com/voucher/TM-5521'; renderDocAdd(); toast('복사한 링크를 붙여넣었어요'); return; }
   const s = e.target.closest('[data-dasug]'); if(s){ D.name = s.dataset.dasug; renderDocAdd(); return; }
