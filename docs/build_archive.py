@@ -254,7 +254,7 @@ def usm_html(path):
     F = ['화면 (플로우 박스 · 섹션)', '사용자 흐름 (User Flow)', '상호작용 (Interaction)', '피드백 (Feedback)',
          '상태 (State)', '주석 (Annotations)', '수용 기준', '프로토타입', '근거 문서']
     for k, name in tabs[:3]:
-        st = [s for s in S if s['ID'].startswith(k + '-')]
+        st = [s for s in S if s['ID'][:1] == k]
         acts = list(dict.fromkeys(s['활동 (Backbone)'] for s in st))
         cnt = lambda r: sum(1 for s in st if s['릴리스'] == r)
         out += f'<div class="subpanel" id="usmp-{k}">'
