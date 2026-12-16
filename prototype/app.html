@@ -1792,14 +1792,14 @@ $('dateNext').onclick = () => {
 const TI = (place, s, dur, x={}) => Object.assign({place, start:s, dur}, x);
 const TEMPLATES = {
   osaka:{ dest:'오사카', ic:'🏯', title:'부모님과 오사카 3박 4일', who:'4명 · 부모님과', days:4, pick:'유니버설 스튜디오 · 오사카성 · 도톤보리',
-    plan:[ [TI('간사이 공항 → 난바 이동','11:00',60), TI('도톤보리 점심','12:30',90,{memo:'줄이 길면 옆 가게로'}), TI('호텔 체크인 · 쉬기','15:00',120), TI('구로몬 시장 저녁','18:00',90)],
-           [TI('유니버설 스튜디오 재팬','09:00',510,{memo:'입장권은 사람별로 보여줘야 해요'}), TI('호텔 복귀','18:00',30)],
-           [TI('오사카성','09:30',120,{memo:'천수각 엘리베이터가 있어 부모님도 편해요'}), TI('우메다 점심','12:00',60), TI('호텔에서 쉬기','14:00',120), TI('우메다 스카이 빌딩 전망대','17:30',90)],
-           [TI('호텔 체크아웃','10:00',60), TI('난바 → 간사이 공항 이동','11:00',60)] ] },
+    plan:[ [TI('도톤보리 점심','12:30',90,{memo:'줄이 길면 옆 가게로'}), TI('구로몬 시장 저녁','18:00',90)],
+           [TI('유니버설 스튜디오 재팬','09:00',510,{memo:'입장권은 사람별로 보여줘야 해요'})],
+           [TI('오사카성','09:30',120,{memo:'천수각 엘리베이터가 있어 부모님도 편해요'}), TI('우메다 스카이 빌딩 전망대','17:30',90)],
+           [TI('난바 → 간사이 공항 이동','11:00',60)] ] },
   fukuoka:{ dest:'후쿠오카', ic:'🍜', title:'혼자 후쿠오카 2박 3일', who:'1명 · 혼자', days:3, pick:'다자이후 · 나카스 포장마차 · 모모치 해변',
-    plan:[ [TI('하카타역 도착 · 짐 맡기기','11:00',30), TI('캐널시티 라멘 점심','11:30',60), TI('다자이후 텐만구','13:30',180,{memo:'니시테츠 전철로 이동'}), TI('나카스 포장마차 저녁','19:00',90)],
-           [TI('오호리 공원 산책','09:00',90), TI('후쿠오카 타워','11:00',90), TI('모모치 해변','12:30',60), TI('텐진 쇼핑','15:00',150)],
-           [TI('체크아웃 · 하카타역','10:00',60), TI('공항 이동','11:00',60)] ] },
+    plan:[ [TI('다자이후 텐만구','13:30',180,{memo:'니시테츠 전철로 이동'}), TI('나카스 포장마차 저녁','19:00',90)],
+           [TI('오호리 공원 산책','09:00',90), TI('모모치 해변','14:00',90)],
+           [TI('하카타역 → 공항 이동','11:00',60)] ] },
 };
 const tplCount = tp => tp.plan.flat().length;
 function renderTpl(){
@@ -2324,7 +2324,7 @@ function finishLogin(isNew, via){
 function checkNudge(){
   const t = trip(); if(!t || t.example || S.loggedIn || S.nudgeDone || !$('trip').classList.contains('on')) return;
   if(document.querySelector('.qa.on, .is.on, .login-sheet.on, .cf-dim')) return;   // 다른 시트가 열려 있으면 기다린다
-  const c = counts(t); if(c.docs >= 1) openLogin('nudge-doc'); else if(c.plan >= 5) openLogin('nudge-plan');
+  if(counts(t).docs >= 1) openLogin('nudge-doc');   // 저장 권유는 첫 서류를 넣었을 때 한 번 (일정 수로는 묻지 않음)
 }
 $('loginSheet').addEventListener('click', e => {
   const lg = e.target.closest('[data-login]');
