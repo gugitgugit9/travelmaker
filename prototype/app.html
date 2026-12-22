@@ -643,6 +643,94 @@ button.dthumb{display:block;text-align:left}
 .hdocs span{font-size:13px;font-weight:600;border:1px solid var(--n-weak3);border-radius:10px;padding:8px 10px}
 .home-body{padding-bottom:120px}
 .hdocs small{font-weight:500;color:var(--n-strong1)}
+
+/* ---------- 3-1 조회자 웹 (B · 모바일 브라우저 · 가입 없음) ---------- */
+#vweb{background:var(--white)}
+.vw-proto{display:flex;align-items:center;gap:6px;padding:6px 12px;background:#1B1C1F;color:#fff;font-size:12px;font-weight:700;overflow-x:auto;white-space:nowrap;scrollbar-width:none;flex:none}
+.vw-proto span{opacity:.7;margin:0 2px 0 6px}
+.vw-proto button{min-height:32px;padding:0 10px;border-radius:9999px;background:rgba(255,255,255,.14);color:#fff;font-size:12px;font-weight:700;flex:none}
+.vw-proto button.on{background:#fff;color:#1B1C1F}
+.url-bar{flex:none;padding:6px 12px;background:var(--n-weak1);border-bottom:1px solid var(--n-weak2)}
+.url-bar span{display:block;background:var(--white);border-radius:10px;padding:7px 12px;font-size:13px;color:var(--n-strong1);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vweb-body{padding:0 20px 28px}
+/* 이름 적기: 부모님 세대 고려 · 큰 글자와 큰 입력칸 */
+.vn{padding:28px 0 8px;display:flex;flex-direction:column}
+.vn-ill{font-size:44px}
+.vn-from{margin-top:16px;font-size:19px;line-height:28px;font-weight:600;word-break:keep-all}
+.vn h1{font-size:28px;line-height:36px;font-weight:700;margin-top:4px}
+.vn-date{font-size:17px;color:var(--n-strong1);margin-top:4px}
+.vn label{margin-top:32px;font-size:19px;font-weight:700}
+.vn-in{margin-top:10px;width:100%;min-height:64px;border:2px solid var(--n-weak3);border-radius:16px;padding:0 18px;font-size:22px;font-weight:600;outline:none}
+.vn-in:focus{border-color:var(--primary)}
+.vn-go{margin-top:16px;min-height:64px;border-radius:16px;background:var(--primary);color:var(--white);font-size:20px;font-weight:700}
+.vn-go:disabled{background:var(--n-weak3)}
+.vn-note{margin-top:14px;font-size:15px;line-height:22px;color:var(--n-strong1);word-break:keep-all}
+/* 상단: 마지막 업데이트 · 일행 프로필 · 내 이름 */
+.vh{position:sticky;top:0;z-index:3;background:var(--white);padding:12px 0 12px;border-bottom:1px solid var(--n-weak2);margin:0 -20px;padding-left:20px;padding-right:20px}
+.vh-row{display:flex;align-items:center;gap:8px}
+.vh-upd{font-size:13px;color:var(--n-strong1);flex:1;min-width:0}
+.vh-upd b{color:var(--n-main);font-weight:600}
+.pf{display:flex;flex:none}
+.pf i{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:700;color:#fff;background:var(--n-weak4);border:2px solid var(--white);margin-left:-8px}
+.pf i:first-child{margin-left:0}
+.pf i.on{background:var(--primary)}
+.pf i.on.c2{background:#12B886}
+.vh-me{margin-top:8px;min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-radius:9999px;background:var(--n-weak1);font-size:15px;font-weight:600}
+.vh-me small{font-size:13px;color:var(--n-strong1);font-weight:500}
+.vt{padding:18px 0 4px}
+.vt .st{font-size:15px;font-weight:700;color:var(--primary)}
+.vt h1{font-size:26px;line-height:34px;font-weight:700;margin-top:4px}
+.vt p{font-size:16px;color:var(--n-strong1);margin-top:2px}
+.vs-h{font-size:19px;font-weight:700;margin-top:28px;display:flex;align-items:baseline;gap:8px}
+.vs-h small{font-size:14px;font-weight:500;color:var(--n-strong1)}
+/* 내 서류: 크게 · 바로 열기 */
+.vdocs{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.vdoc{min-height:64px;display:flex;align-items:center;gap:14px;padding:10px 16px;border:1.5px solid var(--n-weak3);border-radius:16px;text-align:left;width:100%}
+.vdoc .im{width:44px;height:44px;flex:none;border-radius:10px;background:var(--n-weak1);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.vdoc .im svg{width:30px;height:30px}
+.vdoc b{flex:1;font-size:18px;font-weight:700;min-width:0;word-break:keep-all}
+.vdoc b small{display:block;font-size:13px;font-weight:500;color:var(--n-strong1);margin-top:2px}
+.vdoc em{font-style:normal;font-size:15px;font-weight:700;color:var(--primary);flex:none}
+.vdoc.mine{border-color:var(--primary-weak2);background:var(--primary-weak)}
+.vnone{margin-top:10px;font-size:15px;line-height:22px;color:var(--n-strong1);background:var(--n-weak);border-radius:14px;padding:14px 16px;word-break:keep-all}
+.vmates{margin-top:10px}
+.vmates summary{min-height:48px;display:flex;align-items:center;font-size:15px;font-weight:600;color:var(--n-strong1);cursor:pointer;list-style:none}
+.vmates summary::-webkit-details-marker{display:none}
+.vmates summary::after{content:'›';margin-left:auto;font-size:20px;transform:rotate(90deg)}
+.vmates[open] summary::after{transform:rotate(-90deg)}
+.vmates h5{font-size:14px;font-weight:700;margin:10px 0 6px}
+.vmates .vdoc{min-height:56px}
+.vmates .vdoc b{font-size:16px}
+/* 여행 중: 지금 · 다음 */
+.vnow{margin-top:12px;border:1.5px solid var(--primary-weak2);border-radius:20px;padding:18px;background:var(--white)}
+.vnow-open{display:block;width:100%;text-align:left}
+.vnow-top{display:flex;align-items:center;gap:8px}
+.chip-now{background:var(--primary);color:#fff;font-size:13px;font-weight:700;border-radius:9999px;padding:3px 10px}
+.vnow-top .t{font-size:16px;font-weight:600;color:var(--n-strong1)}
+.vnow h3{font-size:24px;line-height:31px;font-weight:700;margin-top:10px;word-break:keep-all}
+.vnow .memo{margin-top:6px;font-size:16px;line-height:24px;color:var(--n-strong1);word-break:keep-all}
+.vnow .more{display:inline-block;margin-top:6px;font-size:14px;font-weight:600;color:var(--n-strong1)}
+.vnow-act{margin-top:12px;width:100%;min-height:56px;border-radius:14px;background:var(--primary);color:#fff;font-size:17px;font-weight:700}
+.vnow-empty{font-size:17px;line-height:26px;color:var(--n-strong1)}
+.vnext{width:100%;text-align:left;display:flex;align-items:center;gap:12px;background:var(--n-weak);border-radius:16px;padding:14px 16px;margin-top:8px;min-height:60px}
+.vnext .l{font-size:13px;font-weight:700;color:var(--n-strong1);flex:none}
+.vnext .t{font-size:15px;font-weight:600;color:var(--n-strong1);flex:none}
+.vnext .p{font-size:17px;font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 일정 목록 (보기 전용) */
+.vweb-body .daychips{margin-top:12px}
+.vweb-body .tl .c b{font-size:17px}
+.vweb-body .tl li.now .c{border-color:var(--primary);background:var(--primary-weak)}
+.vweb-body .tl li.done .c{opacity:.55}
+.mtag.now{background:var(--primary);color:#fff}
+.vend{margin-top:20px;border:1.5px dashed var(--n-weak4);border-radius:16px;padding:18px;font-size:15px;line-height:23px;color:var(--n-strong1);word-break:keep-all}
+.vend b{display:block;color:var(--n-main);font-size:17px;margin-bottom:4px}
+.vme-banner{margin-top:32px;width:100%;min-height:48px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;background:var(--n-weak1);font-size:14px;font-weight:600;color:var(--n-strong1)}
+/* 공유 시트: 동행자 화면 미리 보기 (프로토타입) */
+.sh-peek{margin-top:16px;width:100%;min-height:48px;border-radius:12px;border:1px dashed var(--n-weak4);font-size:14px;font-weight:600;color:var(--n-strong1)}
+.vwn-in{margin-top:16px;width:100%;min-height:60px;border:2px solid var(--n-weak3);border-radius:14px;padding:0 16px;font-size:20px;font-weight:600;outline:none}
+.vwn-in:focus{border-color:var(--primary)}
+.vwn-save{margin-top:12px;width:100%;min-height:56px;border-radius:14px;background:var(--primary);color:#fff;font-size:18px;font-weight:700}
+.vwn-save:disabled{background:var(--n-weak3)}
 /* 마이 */
 .my-login{width:100%;height:48px;border-radius:14px;background:var(--primary);color:var(--white);font-size:15px;font-weight:700;margin-top:12px}
 .proto-set{margin-top:8px;padding:14px;border-radius:16px;border:1px dashed var(--n-weak4);display:flex;flex-direction:column;gap:6px}
@@ -867,6 +955,13 @@ button.dthumb{display:block;text-align:left}
         <div class="d-snack" id="dSnack"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg><span id="dSnackMsg"></span></div>
       </section>
 
+      <!-- 3-1 조회자 웹 (B): 공유 링크를 연 동행자의 모바일 브라우저 · 앱 설치 · 가입 없음 · 보기 전용 -->
+      <section class="screen" id="vweb" data-tag="3-1 조회자 웹">
+        <div class="vw-proto" id="vwProto"></div>
+        <div class="url-bar"><span id="vwUrl"></span></div>
+        <div class="body vweb-body" id="vwebBody"></div>
+      </section>
+
       <!-- 2-4 마이 (최소) -->
       <section class="screen" id="my" data-tag="2-4 마이 (최소)">
         <div class="body my-body" id="myBody"></div>
@@ -997,6 +1092,17 @@ button.dthumb{display:block;text-align:left}
         <h2>일행에게 일정 보내기</h2>
         <p class="s">받은 사람은 앱 설치 없이 링크로 일정과 내 서류를 봐요. 처음 열 때 자기 이름을 적고 들어와요.</p>
         <div class="sns"><button class="kakao" data-share="카톡">카톡으로 보내기</button><button class="google" data-share="링크">링크 복사</button></div>
+        <button class="sh-peek" data-share-peek>프로토타입 · 동행자가 링크를 열면 보이는 화면</button>
+      </div>
+      <!-- 3-1 조회자 웹 · 내 이름 고치기 시트 -->
+      <div class="login-dim" id="vwnDim"></div>
+      <div class="login-sheet" id="vwnSheet" role="dialog" aria-label="내 이름 고치기">
+        <div class="grab"></div>
+        <button class="x" data-vwn-close aria-label="닫기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <h2>내 이름 고치기</h2>
+        <p class="s">일행에게 보이는 이름이에요. 내 서류는 그대로 내 것으로 남아요.</p>
+        <input class="vwn-in" id="vwnIn" maxlength="10" autocomplete="off">
+        <button class="vwn-save" id="vwnSave">저장</button>
       </div>
       <!-- 6-5 서류 뷰어 (문서 탭 서류 · 항공·숙소 탭 예약 원본에서 열림) -->
       <div class="viewer" id="viewer" role="dialog" aria-label="서류 뷰어">
@@ -1569,7 +1675,7 @@ const T = { example:null, draft:{dest:null,start:null,end:null}, viewY:TODAY.get
 /* ---------- 여행 ---------- */
 const userTrip = () => S.trips.find(t => t.id === S.cur) || S.trips[0] || null;
 const trip = () => T.example || userTrip();
-const save = () => persist();   // 예시 여행 · 미리보기 변경은 T에만 있어서 저장되지 않음
+const save = () => { const u = trip(); if(u && !u.example && !$('vweb').classList.contains('on')) u.upd = Date.now(); persist(); };   // 예시 여행 · 미리보기 변경은 T에만 있어서 저장되지 않음 · 조회자 화면 '마지막 업데이트'용 시각 기록
 const dOf = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
 const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const nDays = t => Math.round((dOf(t.end) - dOf(t.start)) / 864e5) + 1;
@@ -1611,7 +1717,7 @@ function makeExample(){
     docs:[ {id:'d-vjw-나',name:'비짓재팬 QR',ic:'qr',owners:['나']}, {id:'d-vjw-엄마',name:'비짓재팬 QR',ic:'qr',owners:['엄마']},
            {id:'d-vjw-아빠',name:'비짓재팬 QR',ic:'qr',owners:['아빠']}, {id:'d-vjw-민지',name:'비짓재팬 QR',ic:'qr',owners:['민지']},
            {id:'d-usj',name:'유니버설 스튜디오 입장권',ic:'ticket',owners:['*']} ],
-    raws:[], mateNew:false, mateSeen:true };
+    raws:[], mateNew:false, mateSeen:true, upd:Date.now() - 3*36e5 };
   return t;
 }
 
@@ -1642,10 +1748,10 @@ function startScene(k){
 }
 
 /* ---------- 화면 전환 (해시) ---------- */
-const ROUTES = { splash:'splash', onboarding:'onb', create:'dest', 'create-date':'date', home:'home', template:'tpl', trip:'trip', my:'my',
+const ROUTES = { viewer:'vweb', splash:'splash', onboarding:'onb', create:'dest', 'create-date':'date', home:'home', template:'tpl', trip:'trip', my:'my',
   add:'trip', 'add-paste':'paste', 'add-photo':'photo', reading:'loading', result:'result', fail:'fail', neterr:'neterr', terms:'terms', example:'home' };
 const NAV_ON = { home:'home', trip:'trip', my:'my' };
-const NEEDS_TRIP = ['trip','add','add-paste','add-photo','reading','result','fail','neterr'];
+const NEEDS_TRIP = ['viewer','trip','add','add-paste','add-photo','reading','result','fail','neterr'];
 function go(h){ location.hash = h; }
 function route(){
   let h = location.hash.slice(1).split('?')[0];
@@ -1669,14 +1775,14 @@ function route(){
   document.querySelectorAll('.qa.on, .qa-dim.on, .is.on, .is-dim.on').forEach(n => n.classList.remove('on'));
   document.querySelectorAll('.is-dlg, .cf-dim').forEach(n => n.remove());
   ({ splash:enterSplash, onb:enterOnb, dest:renderDest, date:renderCal, home:renderHome, trip:()=>renderTrip(),
-     my:renderMy, tpl:renderTpl, paste:enterPaste, photo:enterPhoto, loading:runReading, result:renderResult, fail:renderFail, terms:renderTerms }[id] || (()=>{}))();
+     my:renderMy, vweb:renderVweb, tpl:renderTpl, paste:enterPaste, photo:enterPhoto, loading:runReading, result:renderResult, fail:renderFail, terms:renderTerms }[id] || (()=>{}))();
   if(h === 'add') setTimeout(openWay, 60);
 }
 /* 장면 바 표시: 지금 화면이 어느 장면 흐름에 있는지 */
 function sceneOf(h){
   if(['splash','onboarding'].includes(h)) return 'start';
   if(['create','create-date','template'].includes(h) || (h === 'home' && !trip())) return 'create';   // 홈 '여행 없음' = 건너뛰기 · 예시 일정(A2-3)
-  if(h === 'terms') return 'share';
+  if(h === 'terms' || h === 'viewer') return 'share';   // 조회자 웹 = 공유 링크를 받은 쪽
   if(h === 'add-paste' || (['reading','result','fail','neterr'].includes(h) && (T.source === 'paste' || T.shot === 'eticket' && T.source === 'shot'))) return 'docs';   // 예약 메일 붙여넣기
   if(['add','add-photo','reading','result','fail','neterr'].includes(h)) return 'collect';
   if(h === 'trip'){ const t = trip(); if(!t) return '';
@@ -1707,7 +1813,7 @@ document.addEventListener('click', e => {
 });
 
 /* ---------- 시트 공통 ---------- */
-const SHEETS = { way:['wayDim','waySheet'], pick:['pickDim','pickSheet'], share:['shareDim','shareSheet'], login:['loginDim','loginSheet'], bk:['bkDim','bkSheet'], da:['daDim','daSheet'], di:['diDim','diSheet'] };
+const SHEETS = { way:['wayDim','waySheet'], pick:['pickDim','pickSheet'], share:['shareDim','shareSheet'], vwn:['vwnDim','vwnSheet'], login:['loginDim','loginSheet'], bk:['bkDim','bkSheet'], da:['daDim','daSheet'], di:['diDim','diSheet'] };
 function openS(k){ SHEETS[k].forEach(id => $(id).classList.add('on')); paintScene(); }
 function closeS(k){ SHEETS[k].forEach(id => $(id).classList.remove('on')); $('frame').scrollTop = 0; paintScene(); }
 function closeAllSheets(){ Object.keys(SHEETS).forEach(closeS); const v = document.getElementById('viewer'); if(v){ v.classList.remove('on'); T.vw = null; } }
@@ -1961,7 +2067,7 @@ const docThumb = d => d.kind === 'link' ? `<div class="im lk"><i>🔗</i>${esc(s
 const docWho = (t, d) => t.members.length === 1 ? '내 서류' : d.owners.includes('*') ? '모두 · 일행 전원' : d.owners.join(' · ');
 
 /* 서류 뷰어: 어두운 전체 화면 · n/전체 · 밀어서 넘기기 · [정보] → 서류 정보 시트 */
-function openViewer(t, ids, i, bk){ if(!ids.length) return; T.vw = {t, ids, i:Math.max(0, i), bk}; renderViewer(); $('viewer').classList.add('on'); }
+function openViewer(t, ids, i, bk, ro){ if(!ids.length) return; T.vw = {t, ids, i:Math.max(0, i), bk, ro:!!ro}; renderViewer(); $('viewer').classList.add('on'); }
 /* 뷰어 · 서류 정보가 다루는 목록: 서류 탭 서류(t.docs) 또는 예약 원본(booking.orig) */
 const bkOf = (t, id) => t.stay.find(s => s.id === id);
 const poolOf = (t, bk) => bk ? ((bkOf(t, bk) || {}).orig || []) : t.docs;
@@ -1972,7 +2078,10 @@ function renderViewer(){
   V.ids = V.ids.filter(id => pool.some(d => d.id === id)); if(!V.ids.length){ closeViewer(); return; }
   V.i = Math.min(V.i, V.ids.length - 1); const d = pool.find(x => x.id === V.ids[V.i]);
   $('vwCnt').textContent = `${V.i + 1} / ${V.ids.length}`;
-  $('vwWho').innerHTML = `<small>${esc(V.bk ? `${bkTitle(bkOf(t, V.bk))} · 예약 원본 · 예약번호 ${bkOf(t, V.bk).ref || '없음'}` : docWho(t, d))}</small><b>${esc(d.name)}</b>`;
+  const who = V.bk ? '' : V.ro ? (d.owners || []).includes('*') ? '일행 모두' : (d.owners || []).map(vwDisp).join(' · ') : docWho(t, d);   // 조회자 웹: 담당자는 계정 이름
+  $('vwWho').innerHTML = `<small>${esc(V.bk ? `${bkTitle(bkOf(t, V.bk))} · 예약 원본 · 예약번호 ${bkOf(t, V.bk).ref || '없음'}` : who)}</small><b>${esc(d.name)}</b>`;
+  $('vwInfo').style.visibility = V.ro ? 'hidden' : '';   // 조회자는 보기 전용: 이름 · 주인 바꾸기 없음
+  document.querySelector('#viewer .vw-off').textContent = V.ro ? '웹에서는 인터넷이 연결돼 있어야 열려요' : '인터넷이 없어도 열려요';
   $('vwStage').innerHTML = d.kind === 'link'
     ? `<div class="vw-card lk"><i>🔗</i><b>${esc(srcOf(d.url).name)}</b><small>${esc(d.url)}</small><button class="btn-primary" data-openlink>링크 열기</button></div>`
     : `<div class="vw-card">${DOC_IC[d.ic]||DOC_IC.hotel}</div>`;
@@ -2384,9 +2493,155 @@ $('shareBtn').onclick = () => {
   if(trip().example){ openS('share'); return; }
   if(!S.loggedIn) openLogin('share'); else openS('share'); };
 $('shareSheet').addEventListener('click', e => { if(e.target.closest('[data-share-close]')){ closeS('share'); return; }
+  if(e.target.closest('[data-share-peek]')){ openVweb('trip'); return; }
   const s = e.target.closest('[data-share]'); if(!s) return; closeS('share'); if(!trip().example){ trip().shared = true; save(); }
   toast(s.dataset.share === '카톡' ? '카톡 공유 창으로 넘어가요 (프로토타입에서는 생략)' : '링크를 복사했어요'); });
 $('shareDim').onclick = () => closeS('share');
+
+/* =====================================================================
+ * 3-1 조회자 웹 (B) — 공유 링크를 연 동행자의 화면. 앱 설치 · 가입 없음 · 보기 전용
+ *  - 이 기기에서 처음 열면 이름 적기 → 그 이름으로 일행이 된다 (정의서 8-1, 기기에 기억)
+ *  - 여행 상태는 날짜대로(출발 전 · 여행 중 · 종료). 위쪽 프로토타입 줄에서 출발 전 · 여행 중처럼 볼 수 있다
+ *  - 예약(항공 · 숙소)은 📌 예약 일정의 일정 상세 시트 [예약 보기]로 원본(e-티켓 · 확인서)을 연다
+ *  - 웹은 오프라인을 지원하지 않는다 (정의서 8-2)
+ * ===================================================================== */
+const OWNER = '서연';   // 담당자 계정 이름 (예시). 조회자 화면에서 담당자('나')는 계정 이름으로 보인다
+const vwDisp = n => n === '나' ? OWNER : n;
+const ro_ = n => { const c = String(n).slice(-1).charCodeAt(0) - 0xAC00; const j = c >= 0 && c < 11172 ? c % 28 : 0; return n + (j && j !== 8 ? '으로' : '로'); };   // 엄마로 · 민준으로
+const vwMe = t => t.example ? T.vwExName : (S.vwNames || {})[t.id];
+function setVwMe(t, n){ if(t.example){ T.vwExName = n; return; }
+  S.vwNames = S.vwNames || {}; if(n == null) delete S.vwNames[t.id]; else S.vwNames[t.id] = n; }
+/* 일행 들어오기 (조회자 이름 적기 · 마이의 "링크로 들어온 것처럼 하기" 공통) */
+function joinMember(t, name){ if(t.members.includes(name)) return false; t.members.push(name);
+  if(t.members.length === 2){ t.mateNew = true; t.mateSeen = false; } return true; }
+function openVweb(back){ T.vwBack = back; T.vwDay = null; go('viewer'); }
+function vwState(t){ const m = T.vwMode || 'auto'; if(m !== 'auto') return m;
+  return TODAY < dOf(t.start) ? 'before' : TODAY > dOf(t.end) ? 'end' : 'during'; }
+/* 여행 중의 '지금': 날짜대로면 실제 시각, '여행 중처럼'이면 일정 있는 날(2일차 먼저)의 두 번째 일정이 막 시작한 때 */
+function vwNow(t){
+  if((T.vwMode || 'auto') === 'auto'){ const n = new Date(); return { day:Math.round((TODAY - dOf(t.start)) / 864e5), min:n.getHours()*60 + n.getMinutes() }; }
+  const order = [1, 0].concat(Array.from({length:nDays(t)}, (_,i) => i).slice(2)).filter(i => i < nDays(t));
+  const day = order.find(i => (t.plan[i] || []).some(x => x.start != null)) ?? 0;
+  const l = (t.plan[day] || []).filter(x => x.start != null), x = l[1] || l[0];
+  return { day, min: x ? x.start + 10 : 600 };
+}
+const updTxt = t => { const d = new Date(t.upd || Date.now()); return `${mdw(d)} ${fmt(d.getHours()*60 + d.getMinutes())}`; };
+const vwMine = (t, me) => t.docs.filter(d => d.owners.includes('*') || d.owners.includes(me));
+const vwDoc = (d, grp, sub, mine) => `<button class="vdoc ${mine?'mine':''}" data-vwdoc="${d.id}" data-vwgrp="${esc(grp)}"><span class="im">${d.kind === 'link' ? '🔗' : (DOC_IC[d.ic] || DOC_IC.hotel)}</span><b>${esc(d.name)}${sub?`<small>${esc(sub)}</small>`:''}</b><em>열기 ›</em></button>`;
+function vwDocsHtml(t, me){
+  const mine = vwMine(t, me);
+  let h = `<h2 class="vs-h">내 서류 <small>공항 · 입구에서 바로 보여 주세요</small></h2>`;
+  h += mine.length ? `<div class="vdocs">${mine.map(d => vwDoc(d, 'mine', d.owners.includes('*') ? '일행 모두' : '', true)).join('')}</div>`
+    : `<p class="vnone">아직 내 서류가 없어요. ${esc(OWNER)}님이 서류 주인을 ${esc(ro_(me))} 정하면 여기에 보여요.</p>`;
+  const others = t.members.filter(m => m !== me).map(m => [m, t.docs.filter(d => !d.owners.includes('*') && !d.owners.includes(me) && d.owners.includes(m))]).filter(([,l]) => l.length);
+  if(others.length) h += `<details class="vmates"><summary>일행 서류도 보기 · ${others.map(([m]) => esc(vwDisp(m))).join(' · ')}</summary>`
+    + others.map(([m, l]) => `<h5>${esc(vwDisp(m))}</h5><div class="vdocs" style="margin-top:0">${l.map(d => vwDoc(d, m)).join('')}</div>`).join('') + '</details>';
+  return h;
+}
+function vwListHtml(t, day, now){
+  const list = plan(t, day);
+  let h = '<div class="daychips">' + dayLabels(t).map((d,i) => `<button class="daychip ${i===day?'on':''}" data-vwday="${i}">${d.label}${(t.plan[i]||[]).length?'<i></i>':''}</button>`).join('') + '</div>';
+  if(!list.length) return h + '<p class="empty-day">이날은 아직 일정이 없어요</p>';
+  const today = now && now.day === day;
+  return h + '<ol class="tl">' + list.map((x,k) => {
+    const isNow = today && x.start != null && x.start <= now.min && now.min < end(x), done = today && x.start != null && end(x) <= now.min;
+    return `<li class="${isNow?'now':done?'done':''}"><span class="n">${k+1}</span><button type="button" class="c" data-vwitem="${x.id}" style="text-align:left;display:block;width:100%">
+      <small>${x.start==null?'시간 미정':`${x.fixed?'📌 ':''}${fmt(x.start)} – ${fmt(end(x))}`}</small><b>${esc(x.place)}</b>
+      ${x.memo?`<small style="display:block;margin-top:2px">${esc(x.memo)}</small>`:''}${(x.links||[]).length?`<small style="display:block;margin-top:2px">🔗 링크 ${x.links.length}개</small>`:''}
+      <div class="tags">${isNow?'<span class="mtag now">지금</span>':''}${(x.tags||[]).map(g=>`<span class="mtag">${esc(g)}</span>`).join('')}</div></button></li>`; }).join('') + '</ol>';
+}
+function vwNowHtml(t, now, me){
+  const l = plan(t, now.day).filter(x => x.start != null && x.status !== 'skipped');
+  const cur = l.find(x => x.start <= now.min && now.min < end(x)), next = l.find(x => x.start > now.min);
+  let h = `<h2 class="vs-h">지금 <small>${dayFull(t, now.day)} · ${fmt(now.min)}</small></h2><div class="vnow">`;
+  if(cur){
+    const d = cur.docId && vwMine(t, me).find(x => x.id === cur.docId), b = cur.bookingId && bkOf(t, cur.bookingId);
+    h += `<button class="vnow-open" data-vwitem="${cur.id}" data-vwiday="${now.day}"><div class="vnow-top"><span class="chip-now">지금</span><span class="t">${cur.fixed?'📌 ':''}${fmt(cur.start)} – ${fmt(end(cur))}</span></div>
+      <h3>${esc(cur.place)}</h3>${cur.memo?`<p class="memo">${esc(cur.memo)}</p>`:''}<span class="more">자세히 보기 ›</span></button>`
+      + (d ? `<button class="vnow-act" data-vwdoc="${d.id}" data-vwgrp="mine">${esc(d.name)} 열기</button>` : '')
+      + (b && (b.orig||[]).length ? `<button class="vnow-act" data-vwbk="${b.id}">예약 원본 열기 · ${esc(bkTitle(b))}</button>` : '');
+  } else h += `<p class="vnow-empty">${next ? '다음 일정까지 여유 시간이에요.' : '오늘 일정을 모두 마쳤어요.<br>다른 날 일정은 아래에서 볼 수 있어요.'}</p>`;
+  h += '</div>';
+  if(next) h += `<button class="vnext" data-vwitem="${next.id}" data-vwiday="${now.day}"><span class="l">다음</span><span class="t">${fmt(next.start)}</span><span class="p">${esc(next.place)}</span></button>`;
+  return h;
+}
+function renderVweb(){
+  const t = trip(); if(!t) return; const me = vwMe(t), st = vwState(t), mode = T.vwMode || 'auto';
+  $('vwUrl').textContent = '🔒 travelmaker.link/t/' + String(t.id).slice(-6);
+  $('vwProto').innerHTML = '<button data-vwexit>← 담당자 앱으로</button><span>프로토타입</span>' + [['auto','날짜대로'],['before','출발 전처럼'],['during','여행 중처럼']].map(([k,l]) => `<button class="${mode===k?'on':''}" data-vwmode="${k}">${l}</button>`).join('')
+    + (me ? '<button data-vwforget>처음 여는 사람으로</button>' : '');
+  const B = $('vwebBody');
+  if(!me){   // 이름 적기 (처음 한 번) — 목록에서 고르지 않고 직접 적는다
+    B.innerHTML = `<div class="vn"><div class="vn-ill">✈️</div><p class="vn-from">${esc(OWNER)}님이 여행 일정을 보냈어요</p><h1>${esc(tripTitle(t))}</h1><p class="vn-date">${dateRange(t)}</p>
+      <label for="vnIn">일행에게 보일 이름을 적어 주세요</label><input class="vn-in" id="vnIn" maxlength="10" autocomplete="off" placeholder="예: 엄마, 민지">
+      <button class="vn-go" id="vnGo" disabled>일정 보기</button><p class="vn-note">가입하지 않아도 돼요. 이 휴대폰에 이름이 기억돼서 다음부터는 바로 열려요.</p></div>`;
+    const inp = $('vnIn'), go_ = $('vnGo');
+    inp.oninput = () => { go_.disabled = !inp.value.trim(); };
+    inp.onkeydown = e => { if(e.key === 'Enter' && inp.value.trim()) go_.click(); };
+    go_.onclick = () => { const n = inp.value.trim(); if(!n) return;
+      if(n === '나' || n === OWNER){ toast('다른 이름을 적어 주세요'); return; }
+      const added = joinMember(t, n); setVwMe(t, n); if(!t.example) persist();
+      renderVweb(); toast(added ? `${ro_(n)} 들어왔어요 · ${OWNER}님 화면에도 보여요` : `${ro_(n)} 다시 들어왔어요`); };
+    return;
+  }
+  const mates = ['나'].concat(t.members.filter(m => m !== '나'));
+  const pf = mates.slice(0, 4).map(m => `<i class="${m===me?'on':''}" title="${esc(vwDisp(m))}${m===me?' · 나':''}">${esc(vwDisp(m).slice(0,1))}</i>`).join('') + (mates.length > 4 ? `<i>+${mates.length-4}</i>` : '');
+  let h = `<div class="vh"><div class="vh-row"><span class="vh-upd">마지막 업데이트 <b>${updTxt(t)}</b></span><div class="pf" aria-label="일행 ${mates.length}명 · 컬러는 지금 보고 있는 사람">${pf}</div></div>
+    <button class="vh-me" data-vwrename>${esc(ro_(me))} 보는 중 <small>· 이름 고치기</small></button></div>`;
+  const dd = Math.round((dOf(t.start) - TODAY) / 864e5);
+  if(st === 'end'){
+    h += `<div class="vt"><span class="st">지난 여행</span><h1>${esc(tripTitle(t))}</h1><p>${dateRange(t)}</p></div>
+      <div class="vend"><b>확인 필요 · 종료된 여행</b>여행이 끝난 뒤 링크를 열었을 때 무엇을 보여줄지는 아직 정하지 않았어요 (플로우 3-1). 위쪽 프로토타입 줄에서 출발 전 · 여행 중처럼 볼 수 있어요.</div>`;
+  } else if(st === 'during'){
+    const now = vwNow(t); if(T.vwDay == null) T.vwDay = now.day;
+    h += `<div class="vt"><span class="st">여행 중 · ${now.day+1}일차</span><h1>${esc(tripTitle(t))}</h1><p>${dateRange(t)}</p></div>`
+      + vwDocsHtml(t, me) + vwNowHtml(t, now, me)
+      + `<h2 class="vs-h">${T.vwDay === now.day ? '오늘 일정' : '일정'}</h2>` + vwListHtml(t, T.vwDay, now);
+  } else {
+    if(T.vwDay == null) T.vwDay = 0;
+    h += `<div class="vt"><span class="st">${dd > 0 ? `출발 D-${dd}` : '곧 출발'}</span><h1>${esc(tripTitle(t))}</h1><p>${dateRange(t)} · ${esc(OWNER)}님이 정리한 일정</p></div>`
+      + `<h2 class="vs-h">전체 일정</h2>` + vwListHtml(t, T.vwDay, null) + vwDocsHtml(t, me);
+  }
+  h += `<button class="vme-banner" data-vwmake>나도 여행 일정 만들기 · 앱 설치 ›</button>`;
+  B.innerHTML = h;
+}
+/* 일정 상세 시트 · 보기 전용 (2-2-1 같은 시트) */
+function openItemView(t, day, item){
+  const b = item.bookingId && bkOf(t, item.bookingId);
+  const extra = b ? { label:'예약 보기', sub:`예약번호 ${b.ref || '없음'} · 원본 ${(b.orig||[]).length}개`, onTap:() => openBkOrig(t, b) } : null;
+  ItemSheet.open({ host:$('frame'), mode:'view', days:dayLabels(t), day, item, getList:k => plan(t, k), extra, onChange:() => {} });
+}
+/* 예약 원본 열기: 내 이름의 e-티켓부터 */
+function openBkOrig(t, b){ const og = b.orig || []; if(!og.length){ toast('이 예약은 원본이 없어요'); return; }
+  const me = vwMe(t), i = og.findIndex(o => me && o.name.includes(me));
+  openViewer(t, og.map(o => o.id), Math.max(0, i), b.id, true); }
+$('vwebBody').addEventListener('click', e => {
+  const t = trip(); if(!t) return;
+  const dy = e.target.closest('[data-vwday]'); if(dy){ T.vwDay = +dy.dataset.vwday; renderVweb(); return; }
+  const dc = e.target.closest('[data-vwdoc]'); if(dc){ const g = dc.dataset.vwgrp, me = vwMe(t);
+    const l = g === 'mine' ? vwMine(t, me) : t.docs.filter(d => !d.owners.includes('*') && !d.owners.includes(me) && d.owners.includes(g));
+    const ids = l.map(d => d.id); openViewer(t, ids, ids.indexOf(dc.dataset.vwdoc), null, true); return; }
+  const bk = e.target.closest('[data-vwbk]'); if(bk){ openBkOrig(t, bkOf(t, bk.dataset.vwbk)); return; }
+  const it = e.target.closest('[data-vwitem]'); if(it){ const day = it.dataset.vwiday != null ? +it.dataset.vwiday : T.vwDay;
+    const x = plan(t, day).find(y => y.id === it.dataset.vwitem); if(x) openItemView(t, day, x); return; }
+  if(e.target.closest('[data-vwrename]')){ $('vwnIn').value = vwMe(t); $('vwnSave').disabled = false; openS('vwn'); setTimeout(() => $('vwnIn').focus(), 300); return; }
+  if(e.target.closest('[data-vwmake]')){ toast('앱 설치 화면으로 넘어가요 (프로토타입에서는 생략)'); return; }
+});
+$('vwProto').addEventListener('click', e => {
+  const m = e.target.closest('[data-vwmode]'); if(m){ T.vwMode = m.dataset.vwmode; T.vwDay = null; renderVweb(); $('vwebBody').scrollTop = 0; return; }
+  if(e.target.closest('[data-vwforget]')){ setVwMe(trip(), null); if(!trip().example) persist(); renderVweb(); toast('이 휴대폰에서 처음 연 것처럼 돌아갔어요'); return; }
+  if(e.target.closest('[data-vwexit]')) go(T.vwBack || 'trip');
+});
+/* 내 이름 고치기: 일행 목록과 서류 주인 이름도 함께 바뀐다 */
+$('vwnIn').oninput = () => { $('vwnSave').disabled = !$('vwnIn').value.trim(); };
+$('vwnSave').onclick = () => { const t = trip(), me = vwMe(t), n = $('vwnIn').value.trim(); if(!n) return;
+  if(n === me){ closeS('vwn'); return; }
+  if(n === '나' || n === OWNER || t.members.includes(n)){ toast('일행에 같은 이름이 있어요'); return; }
+  const i = t.members.indexOf(me); if(i >= 0) t.members[i] = n; else t.members.push(n);
+  t.docs.forEach(d => { d.owners = d.owners.map(o => o === me ? n : o); });
+  setVwMe(t, n); if(!t.example) persist(); closeS('vwn'); renderVweb(); toast('이름을 바꿨어요 · 일행 화면에도 바로 보여요'); };
+$('vwnDim').onclick = () => closeS('vwn');
+$('vwnSheet').addEventListener('click', e => { if(e.target.closest('[data-vwn-close]')) closeS('vwn'); });
 
 /* =====================================================================
  * 2-4 마이 (최소): 로그인 · 여행 바꾸기 · 예시 여행 · 프로토타입 설정 · 처음부터 다시 하기
@@ -2401,7 +2656,7 @@ function renderMy(){
     <div class="trips">${S.trips.length ? S.trips.map(x => `<button class="trip" data-switch="${x.id}"><span><b>${esc(tripTitle(x))}</b><small>${dateRange(x)}</small></span>${u&&x.id===u.id&&!T.example?'<span class="st">지금 여행</span>':''}</button>`).join('') : '<p class="q-sub" style="margin:0">아직 만든 여행이 없어요.</p>'}
       <button class="trip add" data-goto-create><b>+ 새 여행 만들기</b></button></div>
     <h3 class="my-h">프로토타입 설정 <small>실제 앱에는 없어요</small></h3>
-    <div class="proto-set"><p>인식 결과</p>${SWITCHES}<p>로그인하는 사람은</p>${USERSW}<p>지금 여행의 일행</p>${mateCtl()}<p>예시 여행 (일행 4명 · 서류 주인 화면 보기)</p><button class="da-paste" style="margin:0" data-goto="example">예시 여행 열기 · 저장되지 않아요</button></div>
+    <div class="proto-set"><p>인식 결과</p>${SWITCHES}<p>로그인하는 사람은</p>${USERSW}<p>지금 여행의 일행</p>${mateCtl()}<p>동행자 화면 (공유 링크를 연 것처럼)</p>${trip() ? `<button class="da-paste" style="margin:0" data-vwopen>${esc(tripTitle(trip()))}${T.example?' · 예시 여행':''}을 동행자 화면으로 열기</button>` : '<p class="da-hint" style="margin:0">여행을 먼저 만들어 주세요</p>'}<p>예시 여행 (일행 4명 · 서류 주인 화면 보기)</p><button class="da-paste" style="margin:0" data-goto="example">예시 여행 열기 · 저장되지 않아요</button></div>
     <h3 class="my-h">설정</h3>
     <div class="my-list"><button data-todo="2-4 알림 설정">알림 설정</button><button data-todo="2-4 계정 · 로그인 연결">계정 · 로그인 연결</button><button data-todo="2-4 회원 탈퇴">회원 탈퇴</button>
       <button class="danger" data-goto="reset">처음부터 다시 하기<small>저장한 여행과 설정을 모두 지우고 앱 소개부터</small></button></div>`;
@@ -2415,11 +2670,11 @@ function mateCtl(){ const u = userTrip(); if(!u) return '<p class="da-hint" styl
     + (next ? `<button class="da-paste" style="margin:0" data-join="${next}">${next}가 링크로 들어온 것처럼 하기</button>` : '<p class="da-hint" style="margin:0">예시 일행이 모두 들어왔어요</p>')
     + (u.members.length > 1 ? `<button class="da-paste" data-unjoin>일행 나뿐으로 되돌리기</button>` : ''); }
 $('myBody').addEventListener('click', e => {
-  const jn = e.target.closest('[data-join]'); if(jn){ const u = userTrip(); u.members.push(jn.dataset.join);
-    if(u.members.length === 2){ u.mateNew = true; u.mateSeen = false; } save(); renderMy(); toast(`${jn.dataset.join}가 들어왔어요 · 내 여행에서 확인해 보세요`); return; }
+  const jn = e.target.closest('[data-join]'); if(jn){ const u = userTrip(); joinMember(u, jn.dataset.join); save(); renderMy(); toast(`${jn.dataset.join}가 들어왔어요 · 내 여행에서 확인해 보세요`); return; }
   if(e.target.closest('[data-unjoin]')){ const u = userTrip(); u.members = ['나']; u.mateNew = false;
     u.docs.forEach(d => { d.owners = d.owners.filter(o => o === '나' || o === '*'); if(!d.owners.length) d.owners = ['나']; }); save(); renderMy(); toast('일행을 나뿐으로 되돌렸어요'); return; }
   if(e.target.closest('[data-my-login]')){ openLogin('my'); return; }
+  if(e.target.closest('[data-vwopen]')){ openVweb('my'); return; }
   const sw = e.target.closest('[data-switch]'); if(sw){ T.example = null; S.cur = sw.dataset.switch; T.day = null; save(); toast('지금 여행을 바꿨어요'); go('home'); return; }
   if(e.target.closest('[data-goto-create]')){ go('create'); return; }
 });
