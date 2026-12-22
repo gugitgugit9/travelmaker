@@ -300,6 +300,7 @@
   const X='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 
   function snack(host,msg,undo){
+    if(!document.getElementById('is-style')){ const st=document.createElement('style'); st.id='is-style'; st.textContent=ISCSS; document.head.appendChild(st); }   // 시트를 열기 전에 불러도 모양이 잡히게
     let sn=host.querySelector('.is-snack');
     if(!sn){ sn=document.createElement('div'); sn.className='is-snack'; sn.setAttribute('role','status'); host.appendChild(sn); }
     sn.innerHTML=`<span>${msg}</span>${undo?'<button type="button">되돌리기</button>':''}`;
