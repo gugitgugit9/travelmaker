@@ -644,6 +644,36 @@ button.dthumb{display:block;text-align:left}
 .home-body{padding-bottom:120px}
 .hdocs small{font-weight:500;color:var(--n-strong1)}
 
+/* ---------- 2-2 내 여행 목록 · 내 여행 기록 · 여행 끝 저장 안내 (정의서 8-4) ---------- */
+.tl-sec{font-size:15px;font-weight:700;margin:24px 0 0;display:flex;align-items:baseline;gap:6px}
+.tl-sec small{font-size:12px;font-weight:500;color:var(--n-strong1)}
+.tl-cards{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.tl-card{border:1px solid var(--n-weak3);border-radius:16px;background:var(--white);overflow:hidden}
+.tl-card .op{width:100%;min-height:72px;display:flex;align-items:center;gap:12px;padding:12px 16px;text-align:left}
+.tl-card .tx{flex:1;min-width:0}
+.tl-card b{display:block;font-size:16px;font-weight:700}
+.tl-card small{display:block;font-size:13px;color:var(--n-strong1);margin-top:3px}
+.tl-card .bd{flex:none;font-size:12px;font-weight:700;border-radius:9999px;padding:4px 9px;background:var(--primary-weak);color:var(--primary)}
+.tl-card .bd.past{background:var(--n-weak1);color:var(--n-strong1)}
+.tl-card .bd.on{background:var(--primary);color:var(--white)}
+.tl-card .sv{width:100%;min-height:44px;border-top:1px solid var(--n-weak2);font-size:14px;font-weight:700;color:var(--primary);background:var(--n-weak)}
+.tl-none{margin-top:10px;font-size:14px;line-height:21px;color:var(--n-strong1);background:var(--n-weak);border-radius:14px;padding:14px 16px;word-break:keep-all}
+.tl-add{margin-top:10px;width:100%;min-height:52px;border-radius:14px;border:1px dashed var(--n-weak4);font-size:15px;font-weight:700;color:var(--primary)}
+.tl-rec{margin-top:28px;width:100%;min-height:60px;border-radius:16px;background:var(--n-weak1);display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:16px;font-weight:700}
+.tl-rec small{font-size:13px;font-weight:600;color:var(--n-strong1);margin-left:auto;margin-right:8px}
+.rec-saved{font-size:12px;color:var(--n-medium);margin-top:2px}
+.end-sum{margin-top:16px;background:var(--n-weak);border-radius:16px;padding:14px 16px;font-size:14px;line-height:22px}
+.end-sum b{display:block;font-size:16px}
+.end-note{margin-top:10px;font-size:13px;line-height:19px;color:var(--n-strong1);word-break:keep-all}
+.end-go{margin-top:16px;width:100%;min-height:56px;border-radius:16px;background:var(--primary);color:#fff;font-size:17px;font-weight:700}
+.end-keep{margin-top:6px;width:100%;min-height:48px;font-size:15px;font-weight:600;color:var(--n-strong1)}
+.past-bar{display:flex;align-items:center;gap:8px;margin:12px 0 0;padding:10px 12px 10px 16px;border-radius:14px;background:var(--n-weak1);font-size:14px;font-weight:600}
+.past-bar span{flex:1}
+.past-bar button{min-height:40px;padding:0 12px;border-radius:10px;background:var(--primary);color:#fff;font-size:13px;font-weight:700}
+.vrec-bk{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.vrec-bk div{border:1px solid var(--n-weak3);border-radius:14px;padding:12px 16px;font-size:15px}
+.vrec-bk small{display:block;font-size:13px;color:var(--n-strong1);margin-top:2px}
+
 /* ---------- 2-1 홈 · 여행 중 (현장 모드) ---------- */
 .fm-head{padding:8px 0 4px;display:flex;align-items:flex-end;gap:8px}
 .fm-head .tx{flex:1;min-width:0}
@@ -819,7 +849,7 @@ button.dthumb{display:block;text-align:left}
         <a href="#start-docs" data-scene="docs" title="A5-1~A5-4 예약 메일 · 예약 원본 · 서류 넣기 · 주인 정하기">⑤ 예약 · 서류</a>
         <a href="#start-share" data-scene="share" title="A6-1 · A6-2 링크 보내기 · 계정에 저장">⑥ 일행에게 공유</a>
         <a href="#start-field" data-scene="field" title="A7-2~A7-4 여행 중 홈(현장 모드) · 지금 · 다음 · 내 서류 · 건너뛰기 · 미루기 · 순서 바꾸기">⑦ 현장 운영</a>
-        <button class="off" aria-disabled="true" data-scene-off="⑧ 여행 후 · 지난 여행 화면은 아직 만들지 않았어요" title="A8-1 · 아직">⑧ 여행 후</button>
+        <a href="#start-after" data-scene="after" title="A8-1 여행이 끝난 다음 날 저장 안내 · 내 여행 목록 · 내 여행 기록">⑧ 여행 후</a>
         <button class="scene-reset" id="sceneReset" title="저장한 여행 · 로그인 · 프로토타입 설정을 모두 지우고 처음부터">↺ 초기화</button>
       </nav>
     </div>
@@ -1012,6 +1042,7 @@ button.dthumb{display:block;text-align:left}
       <!-- 2-2 여행 상세 -->
       <section class="screen" id="trip" data-tag="2-2 여행 상세">
         <div class="d-head">
+          <button class="icon-btn" id="dBack" aria-label="내 여행 목록으로" style="margin-top:4px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
           <div class="tt"><h1 class="trip-title"></h1><p id="dMeta"></p></div>
           <button class="icon-btn" id="shareBtn" aria-label="공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
           <button class="icon-btn" data-todo="2-2 더보기 → 일행 관리" aria-label="더보기"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
@@ -1026,6 +1057,16 @@ button.dthumb{display:block;text-align:left}
         <div class="vw-proto" id="vwProto"></div>
         <div class="url-bar"><span id="vwUrl"></span></div>
         <div class="body vweb-body" id="vwebBody"></div>
+      </section>
+
+      <!-- 2-2 내 여행 (항상 목록) · 정의서 8-4 -->
+      <section class="screen" id="tripsScr" data-tag="2-2 내 여행 · 여행 리스트">
+        <div class="body" id="tripsBody"></div>
+      </section>
+      <!-- 2-2 내 여행 기록 (저장한 지난 여행) · 정의서 8-4 -->
+      <section class="screen" id="recScr" data-tag="2-2 내 여행 기록">
+        <div class="bar"><button class="back" data-back aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button></div>
+        <div class="body" id="recBody"></div>
       </section>
 
       <!-- 2-4 마이 (최소) -->
@@ -1159,6 +1200,13 @@ button.dthumb{display:block;text-align:left}
         <p class="s">받은 사람은 앱 설치 없이 링크로 일정과 내 서류를 봐요. 처음 열 때 자기 이름을 적고 들어와요.</p>
         <div class="sns"><button class="kakao" data-share="카톡">카톡으로 보내기</button><button class="google" data-share="링크">링크 복사</button></div>
         <button class="sh-peek" data-share-peek>프로토타입 · 동행자가 링크를 열면 보이는 화면</button>
+      </div>
+      <!-- 2-1 여행이 끝난 다음 날 · 저장 안내 (정의서 8-4) -->
+      <div class="login-dim" id="endDim"></div>
+      <div class="login-sheet" id="endSheet" role="dialog" aria-label="여행 저장 안내">
+        <div class="grab"></div>
+        <button class="x" data-end-keep aria-label="닫기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <div id="endBody"></div>
       </div>
       <!-- 3-1 조회자 웹 · 내 이름 고치기 시트 -->
       <div class="login-dim" id="vwnDim"></div>
@@ -1740,7 +1788,7 @@ const T = { example:null, draft:{dest:null,start:null,end:null}, viewY:TODAY.get
             tab:'plan', day:null, detailMsg:null, loginMode:null, agree:{}, undo:null };
 
 /* ---------- 여행 ---------- */
-const userTrip = () => S.trips.find(t => t.id === S.cur) || S.trips[0] || null;
+const userTrip = () => S.trips.find(t => t.id === S.cur) || S.trips.find(t => !t.record) || null;   // 기록(정의서 8-4)은 직접 열었을 때만
 const trip = () => T.example || userTrip();
 const save = () => { const u = trip(); if(u && !u.example && !$('vweb').classList.contains('on')) u.upd = Date.now(); persist(); };   // 예시 여행 · 미리보기 변경은 T에만 있어서 저장되지 않음 · 조회자 화면 '마지막 업데이트'용 시각 기록
 const dOf = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
@@ -1799,7 +1847,7 @@ function fillScenePlan(t){ const P = parse, it = (place, s, dur, x={}) => Object
 function startScene(k){
   if(k === 'home') k = 'collect';   // 예전 주소(#start-home) 호환
   if(k === 'onboarding') k = 'start';
-  if(!['start','create','collect','plan','docs','share','field'].includes(k)){ location.replace('#home'); return; }
+  if(!['start','create','collect','plan','docs','share','field','after'].includes(k)){ location.replace('#home'); return; }
   const keep = { ai:S.ai, user:S.user, clock:S.clock };
   S = Object.assign(DEF(), keep);   // 비로그인 · 저장 권유 초기화
   Object.assign(T, { example:null, draft:{dest:null,start:null,end:null}, viewY:TODAY.getFullYear(), viewM:TODAY.getMonth(),
@@ -1810,15 +1858,16 @@ function startScene(k){
     if(k === 'share') t.docs.push({id:uid('d'), name:'비짓재팬 QR', ic:'qr', owners:['나'], kind:'image'});
     T.tab = k === 'docs' ? 'stay' : 'plan'; }
   if(k === 'field'){ const t = fieldTrip(); S.trips = [t]; S.cur = t.id; S.loggedIn = true; S.nudgeDone = true; }
+  if(k === 'after'){ S.trips = afterTrips(); S.cur = S.trips[0].id; S.loggedIn = true; S.nudgeDone = true; }
   save(); paintSwitch();
-  location.replace(k === 'start' ? '#splash' : k === 'create' ? '#create' : k === 'field' ? '#home' : '#trip');
+  location.replace(k === 'start' ? '#splash' : k === 'create' ? '#create' : ['field','after'].includes(k) ? '#home' : '#trip');
   if(k === 'share') setTimeout(() => { if(location.hash === '#trip') $('shareBtn').click(); }, 500);
 }
 
 /* ---------- 화면 전환 (해시) ---------- */
-const ROUTES = { viewer:'vweb', splash:'splash', onboarding:'onb', create:'dest', 'create-date':'date', home:'home', template:'tpl', trip:'trip', my:'my',
+const ROUTES = { trips:'tripsScr', records:'recScr', viewer:'vweb', splash:'splash', onboarding:'onb', create:'dest', 'create-date':'date', home:'home', template:'tpl', trip:'trip', my:'my',
   add:'trip', 'add-paste':'paste', 'add-photo':'photo', reading:'loading', result:'result', fail:'fail', neterr:'neterr', terms:'terms', example:'home' };
-const NAV_ON = { home:'home', trip:'trip', my:'my' };
+const NAV_ON = { home:'home', trip:'trip', tripsScr:'trip', recScr:'trip', my:'my' };
 const NEEDS_TRIP = ['viewer','trip','add','add-paste','add-photo','reading','result','fail','neterr'];
 function go(h){ location.hash = h; }
 let lastH = null;
@@ -1846,18 +1895,20 @@ function route(){
   document.querySelectorAll('.qa.on, .qa-dim.on, .is.on, .is-dim.on').forEach(n => n.classList.remove('on'));
   document.querySelectorAll('.is-dlg, .cf-dim').forEach(n => n.remove());
   ({ splash:enterSplash, onb:enterOnb, dest:renderDest, date:renderCal, home:renderHome, trip:()=>renderTrip(),
-     my:renderMy, vweb:renderVweb, tpl:renderTpl, paste:enterPaste, photo:enterPhoto, loading:runReading, result:renderResult, fail:renderFail, terms:renderTerms }[id] || (()=>{}))();
+     my:renderMy, vweb:renderVweb, tripsScr:renderTrips, recScr:renderRecords, tpl:renderTpl, paste:enterPaste, photo:enterPhoto, loading:runReading, result:renderResult, fail:renderFail, terms:renderTerms }[id] || (()=>{}))();
   if(h === 'add') setTimeout(openWay, 60);
 }
 /* 장면 바 표시: 지금 화면이 어느 장면 흐름에 있는지 */
 function sceneOf(h){
   if(['splash','onboarding'].includes(h)) return 'start';
-  if(['create','create-date','template'].includes(h) || (h === 'home' && !homeTrip())) return 'create';
-  if(h === 'home' && inTrip(homeTrip())) return 'field';   // 여행 중 홈 = 현장 모드   // 홈 '여행 없음' = 건너뛰기 · 예시 일정(A2-3)
+  if(h === 'records' || $('endSheet').classList.contains('on')) return 'after';   // 여행 후 · 저장 안내 · 내 여행 기록
+  if(['create','create-date','template'].includes(h) || (h === 'home' && !homeTrip())) return 'create';   // 홈 '여행 없음' = 건너뛰기 · 예시 일정(A2-3)
+  if(h === 'home' && inTrip(homeTrip())) return 'field';   // 여행 중 홈 = 현장 모드
+  if(h === 'trips') return 'plan';   // A4-4 여러 여행 관리
   if(h === 'terms' || h === 'viewer') return 'share';   // 조회자 웹 = 공유 링크를 받은 쪽
   if(h === 'add-paste' || (['reading','result','fail','neterr'].includes(h) && (T.source === 'paste' || T.shot === 'eticket' && T.source === 'shot'))) return 'docs';   // 예약 메일 붙여넣기
   if(['add','add-photo','reading','result','fail','neterr'].includes(h)) return 'collect';
-  if(h === 'trip'){ const t = trip(); if(!t) return '';
+  if(h === 'trip'){ const t = trip(); if(!t) return ''; if(!t.example && ended(t)) return 'after';
     if(['loginSheet','shareSheet'].some(id => $(id).classList.contains('on'))) return 'share';   // 공유 · 로그인 · 저장 권유
     if(T.tab !== 'plan') return 'docs';
     return Object.values(t.plan).flat().length || t.raws.length ? 'plan' : 'collect'; }
@@ -1878,14 +1929,14 @@ document.addEventListener('click', e => {
   const nv = t.closest('[data-nav]');
   if(nv){ const k = nv.dataset.nav;
     if(k === 'add'){ if(!trip()){ toast('먼저 여행을 만들어 주세요'); go('create'); } else openWay(); return; }
-    if(k === 'trip' && !trip()){ toast('아직 여행이 없어요'); go('home'); return; }
+    if(k === 'trip'){ go('trips'); return; }   // 하단 [내 여행] = 항상 목록 (정의서 8-4)
     go(k); return; }
   const td = t.closest('[data-todo]'); if(td){ toast(`${td.dataset.todo} — 아직 만들지 않은 화면이에요`); return; }
   const gt = t.closest('[data-goto]'); if(gt){ noteGoto(gt.dataset.goto); return; }
 });
 
 /* ---------- 시트 공통 ---------- */
-const SHEETS = { way:['wayDim','waySheet'], pick:['pickDim','pickSheet'], share:['shareDim','shareSheet'], vwn:['vwnDim','vwnSheet'], login:['loginDim','loginSheet'], bk:['bkDim','bkSheet'], da:['daDim','daSheet'], di:['diDim','diSheet'] };
+const SHEETS = { way:['wayDim','waySheet'], pick:['pickDim','pickSheet'], share:['shareDim','shareSheet'], vwn:['vwnDim','vwnSheet'], end:['endDim','endSheet'], login:['loginDim','loginSheet'], bk:['bkDim','bkSheet'], da:['daDim','daSheet'], di:['diDim','diSheet'] };
 function openS(k){ SHEETS[k].forEach(id => $(id).classList.add('on')); paintScene(); }
 function closeS(k){ SHEETS[k].forEach(id => $(id).classList.remove('on')); $('frame').scrollTop = 0; paintScene(); }
 function closeAllSheets(){ Object.keys(SHEETS).forEach(closeS); const v = document.getElementById('viewer'); if(v){ v.classList.remove('on'); T.vw = null; } }
@@ -2031,6 +2082,7 @@ $('exLeave').onclick = leaveExample;
 function renderHome(){
   const t = homeTrip(), b = $('homeBody');
   if(t && !t.example && t.id !== S.cur){ S.cur = t.id; persist(); }   // 홈에 보이는 여행 = 지금 여행 (여행 중 · 다가오는 여행 우선)
+  setTimeout(checkEnd, 500);   // 여행이 끝난 다음 날 저장 안내 (한 번)
   if(t && inTrip(t)){ renderField(t, b); return; }
   if(!t){
     b.innerHTML = `<header class="hhead"><p class="day">아직 여행이 없어요</p><h1>어디로 떠나세요?</h1></header>
@@ -2046,7 +2098,7 @@ function renderHome(){
   if(TODAY < s0){ const dd = Math.round((s0 - TODAY)/864e5); badge = `<span class="dday">D-${dd}</span>`; }
   else { badge = `<span class="dday past">지난 여행</span>`; note = `<p class="hnote"><span class="need">확인 필요</span>종료된 여행의 화면 · 편집 가능 여부는 아직 정하지 않았어요.</p>`; }   // 예시 여행만 해당 (사용자 여행은 끝나면 홈에 안 나옴)
   b.innerHTML = `<header class="hhead"><p class="day">${t.example ? '예시 여행' : '다가오는 여행'}</p><h1>${esc(tripTitle(t))}</h1></header>
-    <button class="dcard" type="button" data-nav="trip">
+    <button class="dcard" type="button" data-opentrip>
       <span class="dtop">${badge}<span class="drange">${dateRange(t)}${t.members.length > 1 ? ` · ${t.members.length}명` : ''}</span></span>
       <span class="dsum"><span><b>${c.plan}</b>일정</span><span><b>${c.docs}</b>서류</span></span>
       ${first ? `<span class="dfirst"><small>첫 일정</small>${dayFull(t, first.i)} ${first.it.fixed?'📌 ':''}${fmt(first.it.start)} · ${esc(first.it.place)}</span>` : `<span class="dfirst"><small>첫 일정</small>아직 없어요 · 여행 상세에서 채워요</span>`}
@@ -2174,6 +2226,83 @@ function fieldTrip(){
   return t;
 }
 
+/* =====================================================================
+ * 여행이 끝난 뒤 · 내 여행 목록 · 내 여행 기록 (정의서 8-4)
+ *  - 마지막 날 다음 날, 로그인한 사용자에게 홈에서 "이 여행을 저장할까요?" 한 번
+ *  - 저장하면 내 여행 기록으로 옮김(t.record) · 내 여행 목록에서 빠짐 · 서류는 남기지 않음
+ *  - 그대로 두면 아무것도 안 바뀜(지난 여행) · 카드 [기록에 저장]으로 나중에. 로그인 전엔 안내 · 버튼 없음
+ * ===================================================================== */
+const ended = t => TODAY > dOf(t.end);
+const iga = w => { const c = String(w).slice(-1).charCodeAt(0) - 0xAC00; return w + (c >= 0 && c < 11172 && c % 28 ? '이' : '가'); };
+const byStartT = l => l.slice().sort((a,b) => dOf(a.start) - dOf(b.start));
+function saveRecord(t){
+  t.record = { at:Date.now() }; t.docs = [];
+  if(S.cur === t.id){ const n = S.trips.find(x => !x.record); S.cur = n ? n.id : null; }
+  persist(); toast('내 여행 기록에 저장했어요');
+}
+function askSave(t, after){ confirmDlg('내 여행 기록에 저장할까요?', '저장하면 내 여행 목록에서 빠지고 내 여행 기록으로 옮겨져요. 서류(QR · 입장권 등)는 남지 않아요.', '저장', () => { saveRecord(t); after && after(); }); }
+/* 홈에 들어올 때: 끝난 여행 중 아직 묻지 않은 것을 한 번 */
+function checkEnd(){
+  if(!S.loggedIn || T.example || !$('home').classList.contains('on') || document.querySelector('.login-sheet.on')) return;
+  const t = S.trips.find(x => ended(x) && !x.record && !x.endAsked); if(!t) return;
+  t.endAsked = true; persist(); T.endT = t;
+  const n = Object.values(t.plan).flat().length;
+  $('endBody').innerHTML = `<h2>${esc(iga(tripTitle(t)))} 끝났어요</h2><p class="s">이 여행을 저장할까요?</p>
+    <div class="end-sum"><b>${esc(tripTitle(t))}</b>${dateRange(t)} · 일정 ${n}개${t.members.length > 1 ? ` · 일행 ${t.members.length}명` : ''}</div>
+    <p class="end-note">저장하면 내 여행 기록으로 옮겨지고, 쓰던 일정표는 비워져요. 일정 · 항공·숙소 · 일행은 남고 서류(QR · 입장권 등)는 남지 않아요.</p>
+    <button class="end-go" data-end-save>내 여행 기록에 저장</button><button class="end-keep" data-end-keep>그대로 두기</button>`;
+  openS('end');
+}
+$('endSheet').addEventListener('click', e => {
+  if(e.target.closest('[data-end-save]')){ closeS('end'); saveRecord(T.endT); renderHome(); return; }
+  if(e.target.closest('[data-end-keep]')){ closeS('end'); toast('그대로 뒀어요 · 내 여행의 지난 여행에서 언제든 저장할 수 있어요'); }
+});
+$('endDim').onclick = () => { closeS('end'); };
+$('dBack').onclick = () => go('trips');   // 여행 상세 ← 내 여행 목록
+
+function tCard(t){
+  const k = todayIdx(t), dd = Math.round((dOf(t.start) - TODAY) / 864e5), n = Object.values(t.plan).flat().length;
+  const bd = ended(t) ? '<span class="bd past">지난 여행</span>' : inTrip(t) ? `<span class="bd on">여행 중 · ${k+1}일차</span>` : `<span class="bd">D-${dd}</span>`;
+  return `<div class="tl-card"><button class="op" data-open="${t.id}"><span class="tx"><b>${esc(tripTitle(t))}</b><small>${dateRange(t)} · 일정 ${n}개${t.members.length > 1 ? ` · ${t.members.length}명` : ''}</small></span>${bd}</button>`
+    + (ended(t) && S.loggedIn ? `<button class="sv" data-saverec="${t.id}">내 여행 기록에 저장</button>` : '') + '</div>';
+}
+function renderTrips(){
+  const act = byStartT(S.trips.filter(t => !t.record && !ended(t))), past = S.trips.filter(t => !t.record && ended(t)).sort((a,b) => dOf(b.end) - dOf(a.end));
+  const recN = S.trips.filter(t => t.record).length;
+  let h = '<h1 class="q" style="margin-top:8px">내 여행</h1>';
+  h += `<h2 class="tl-sec">여행 중 · 다가오는 여행</h2>` + (act.length ? `<div class="tl-cards">${act.map(tCard).join('')}</div>` : '<p class="tl-none">다가오는 여행이 없어요.</p>')
+    + '<button class="tl-add" data-goto-create>+ 새 여행 만들기</button>';
+  if(past.length) h += `<h2 class="tl-sec">지난 여행 <small>${S.loggedIn ? '저장하면 내 여행 기록으로 옮겨져요' : '고쳐 쓸 수 있어요'}</small></h2><div class="tl-cards">${past.map(tCard).join('')}</div>`;
+  h += `<button class="tl-rec" data-gorec>내 여행 기록<small>${recN ? `${recN}개` : ''}</small>›</button>`;
+  $('tripsBody').innerHTML = h;
+}
+$('tripsBody').addEventListener('click', e => {
+  const o = e.target.closest('[data-open]'); if(o){ T.example = null; S.cur = o.dataset.open; T.tab = 'plan'; T.day = null; persist(); go('trip'); return; }
+  const sv = e.target.closest('[data-saverec]'); if(sv){ askSave(S.trips.find(t => t.id === sv.dataset.saverec), renderTrips); return; }
+  if(e.target.closest('[data-gorec]')){ go('records'); return; }
+  if(e.target.closest('[data-goto-create]')){ go('create'); }
+});
+function renderRecords(){
+  const l = S.trips.filter(t => t.record).sort((a,b) => dOf(b.end) - dOf(a.end));
+  $('recBody').innerHTML = '<h1 class="q">내 여행 기록</h1><p class="q-sub">끝난 여행을 저장해 둔 곳이에요. 눌러서 보고 고칠 수 있어요.</p>'
+    + (l.length ? `<div class="tl-cards" style="margin-top:16px">${l.map(t => { const n = Object.values(t.plan).flat().length, d = new Date(t.record.at);
+        return `<div class="tl-card"><button class="op" data-open="${t.id}"><span class="tx"><b>${esc(tripTitle(t))}</b><small>${dateRange(t)} · 일정 ${n}개${t.members.length > 1 ? ` · ${t.members.map(vwDisp).join(' · ')}` : ''}</small><span class="rec-saved">${mdw(d)} 저장</span></span><span class="bd past">기록</span></button></div>`; }).join('')}</div>`
+      : `<p class="tl-none" style="margin-top:16px">아직 저장한 여행이 없어요. 여행이 끝난 다음 날 "이 여행을 저장할까요?"에서 저장하거나, 내 여행의 지난 여행 카드에서 저장할 수 있어요.</p>`);
+}
+$('recBody').addEventListener('click', e => { const o = e.target.closest('[data-open]'); if(o){ T.example = null; S.cur = o.dataset.open; T.tab = 'plan'; T.day = null; persist(); go('trip'); } });
+
+/* 장면 ⑧ 여행 후: 어제 끝난 오사카 3박 4일(저장 전 · 안내가 뜸) + 지난달 저장한 후쿠오카 기록 */
+function afterTrips(){
+  const t = clone(makeExample()); Object.assign(t, { id:uid('t'), example:false, start:iso(addDays(TODAY, -4)), end:iso(addDays(TODAY, -1)), shared:true, upd:Date.now() - 864e5 });
+  const sk = (t.plan[1] || []).find(x => x.id === 'e14'); if(sk) sk.status = 'skipped';
+  const P = parse, it = (place, s, dur, x={}) => Object.assign({id:uid('i'), place, start:P(s), dur, fixed:false, memo:'', links:[]}, x);
+  const f = newTrip('후쿠오카', addDays(TODAY, -40), addDays(TODAY, -38)); f.record = { at:addDays(TODAY, -37).getTime() };
+  f.plan[0] = [ it('하카타역 도착', '11:00', 30, {fixed:true}), it('캐널시티 점심', '11:30', 90), it('나카스 야타이', '19:00', 90) ];
+  f.plan[1] = [ it('다자이후 텐만구', '10:00', 150), it('텐진 쇼핑', '14:00', 180) ];
+  f.plan[2] = [ it('후쿠오카 공항', '13:00', 60, {fixed:true}) ];
+  return [t, f];
+}
+
 /* 출발 전 준비 카드: 끝낸 줄은 체크, 다 끝내면 사라짐 */
 function readyCard(t, c){
   const ck = '<span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>';
@@ -2186,6 +2315,7 @@ function readyCard(t, c){
 $('homeBody').addEventListener('click', e => {
   if(e.target.closest('[data-goto-create]')){ go('create'); return; }
   const ft = homeTrip(); if(ft && inTrip(ft) && fieldClick(e, ft)) return;
+  if(e.target.closest('[data-opentrip]')){ T.day = null; go('trip'); return; }
   const tp = e.target.closest('[data-tpl]'); if(tp){ go('template?k=' + tp.dataset.tpl); return; }
   const r = e.target.closest('[data-ready]'); if(r){ const k = r.dataset.ready;
     T.tab = k === 'share' ? 'plan' : k; go('trip'); if(k === 'share') setTimeout(() => $('shareBtn').click(), 350); }
@@ -2363,7 +2493,9 @@ const dateRange = t => `${mdw(dayDate(t,0))} – ${mdw(dayDate(t,nDays(t)-1))}`;
 function renderTrip(){
   const t = trip(); if(!t) return;
   document.querySelectorAll('.trip-title').forEach(e => e.textContent = tripTitle(t));
-  $('dMeta').textContent = dateRange(t) + (t.members.length > 1 ? ` · ${t.members.length}명` : '');
+  $('dMeta').textContent = (t.record ? '내 여행 기록 · ' : '') + dateRange(t) + (t.members.length > 1 ? ` · ${t.members.length}명` : '');
+  $('dBack').hidden = !!t.example; if(t.record && T.tab === 'docs') T.tab = 'plan';
+  document.querySelector('#dTabs [data-tab="docs"]').hidden = !!t.record;   // 기록에는 서류를 남기지 않는다
   if(T.detailMsg){ $('dSnackMsg').textContent = T.detailMsg; T.detailMsg = null; const sn = $('dSnack'); sn.classList.add('show'); clearTimeout(sn._t); sn._t = setTimeout(() => sn.classList.remove('show'), 3000); setTimeout(checkNudge, 1600); }
   const n = nDays(t); if(T.day == null || T.day >= n) T.day = inTrip(t) ? todayIdx(t) : 0;   // 여행 중이면 오늘 일차 자동
   const planCnt = Object.values(t.plan).flat().length;
@@ -2371,6 +2503,7 @@ function renderTrip(){
   document.querySelectorAll('#dTabs button').forEach(b => { const k = b.dataset.tab; b.classList.toggle('on', k === T.tab);
     b.innerHTML = b.textContent.replace(/\d+$/,'') + (cnt[k] ? `<span class="cnt">${cnt[k]}</span>` : ''); });
   let h = '';
+  if(!t.example && !t.record && ended(t) && S.loggedIn) h += `<div class="past-bar"><span>지난 여행이에요</span><button data-saverec-d>내 여행 기록에 저장</button></div>`;
   if(t.mateNew && !t.mateSeen) h += `<button class="info-card mate" data-mate><span class="ic">👥</span><span class="tx"><b>일행이 생겼어요</b><p>서류 주인을 확인해 주세요. 누르면 문서 탭으로 가요.</p></span></button>`;
   if(T.tab === 'plan'){
     if(!planCnt && !t.raws.length){
@@ -2453,8 +2586,8 @@ $('waySheet').addEventListener('click', e => {
   const w = e.target.closest('[data-way]'); if(!w) return;
   T.way = w.dataset.way; closeWay();
   // 담을 여행: 예시 여행이면 예시 여행만, 사용자 여행이 2개 이상이면 고르기 (예시 여행은 목록에 안 나옴)
-  if(!T.example && S.trips.length > 1){
-    $('pickList').innerHTML = S.trips.map(x => `<button class="trip" data-pick="${x.id}"><span><b>${esc(tripTitle(x))}</b><small>${dateRange(x)}</small></span>${x.id===S.cur?'<span class="st">지금 여행</span>':''}</button>`).join('');
+  if(!T.example && S.trips.filter(x => !x.record).length > 1){
+    $('pickList').innerHTML = S.trips.filter(x => !x.record).map(x => `<button class="trip" data-pick="${x.id}"><span><b>${esc(tripTitle(x))}</b><small>${dateRange(x)}</small></span>${x.id===S.cur?'<span class="st">지금 여행</span>':''}</button>`).join('');
     openS('pick'); return;
   }
   wayGo(trip());
@@ -2780,8 +2913,10 @@ function renderVweb(){
     <button class="vh-me" data-vwrename>${esc(ro_(me))} 보는 중 <small>· 이름 고치기</small></button></div>`;
   const dd = Math.round((dOf(t.start) - TODAY) / 864e5);
   if(st === 'end'){
-    h += `<div class="vt"><span class="st">지난 여행</span><h1>${esc(tripTitle(t))}</h1><p>${dateRange(t)}</p></div>
-      <div class="vend"><b>확인 필요 · 종료된 여행</b>여행이 끝난 뒤 링크를 열었을 때 무엇을 보여줄지는 아직 정하지 않았어요 (플로우 3-1). 위쪽 프로토타입 줄에서 출발 전 · 여행 중처럼 볼 수 있어요.</div>`;
+    if(T.vwDay == null) T.vwDay = 0;   // 끝난 여행 = 내 여행 기록과 같은 모습 · 서류 없음 (정의서 8-4)
+    h += `<div class="vt"><span class="st" style="color:var(--n-strong1)">지난 여행</span><h1>${esc(tripTitle(t))}</h1><p>${dateRange(t)} · ${t.members.map(vwDisp).map(esc).join(' · ')}</p></div>`
+      + `<h2 class="vs-h">일정</h2>` + vwListHtml(t, T.vwDay, null)
+      + (t.stay.length ? `<h2 class="vs-h">항공 · 숙소</h2><div class="vrec-bk">${t.stay.map(b => `<div><b>${esc(bkTitle(b))}</b><small>예약번호 ${esc(b.ref || '없음')}</small></div>`).join('')}</div>` : '');
   } else if(st === 'during'){
     const now = vwNow(t); if(T.vwDay == null) T.vwDay = now.day;
     h += `<div class="vt"><span class="st">여행 중 · ${now.day+1}일차</span><h1>${esc(tripTitle(t))}</h1><p>${dateRange(t)}</p></div>`
@@ -2798,7 +2933,7 @@ function renderVweb(){
 /* 일정 상세 시트 · 보기 전용 (2-2-1 같은 시트) */
 function openItemView(t, day, item){
   const b = item.bookingId && bkOf(t, item.bookingId);
-  const extra = b ? { label:'예약 보기', sub:`예약번호 ${b.ref || '없음'} · 원본 ${(b.orig||[]).length}개`, onTap:() => openBkOrig(t, b) } : null;
+  const extra = b && vwState(t) !== 'end' ? { label:'예약 보기', sub:`예약번호 ${b.ref || '없음'} · 원본 ${(b.orig||[]).length}개`, onTap:() => openBkOrig(t, b) } : null;   // 끝난 여행은 원본(서류)을 보여주지 않음
   ItemSheet.open({ host:$('frame'), mode:'view', days:dayLabels(t), day, item, getList:k => plan(t, k), extra, onChange:() => {} });
 }
 /* 예약 원본 열기: 내 이름의 e-티켓부터 */
@@ -2843,9 +2978,8 @@ function renderMy(){
   const u = userTrip();
   $('myBody').innerHTML = `<h1 class="q" style="margin-top:8px">마이</h1>
     <div class="my-card">${S.loggedIn ? '<b>로그인했어요</b><p>여행이 계정에 저장돼요.</p>' : '<b>로그인 전이에요</b><p>이 기기에만 저장돼 있어요. 로그인하면 폰을 바꿔도 남아요.</p><button class="btn-primary my-login" data-my-login>로그인하기</button>'}</div>
-    <h3 class="my-h">여행 바꾸기</h3>
-    <div class="trips">${S.trips.length ? S.trips.map(x => `<button class="trip" data-switch="${x.id}"><span><b>${esc(tripTitle(x))}</b><small>${dateRange(x)}</small></span>${u&&x.id===u.id&&!T.example?'<span class="st">지금 여행</span>':''}</button>`).join('') : '<p class="q-sub" style="margin:0">아직 만든 여행이 없어요.</p>'}
-      <button class="trip add" data-goto-create><b>+ 새 여행 만들기</b></button></div>
+    <h3 class="my-h">여행</h3>
+    <div class="my-list"><button data-my-go="trips">내 여행<small>여행 중 · 다가오는 · 지난 여행</small></button><button data-my-go="records">내 여행 기록<small>저장한 지난 여행 ${S.trips.filter(x => x.record).length}개</small></button></div>
     <h3 class="my-h">프로토타입 설정 <small>실제 앱에는 없어요</small></h3>
     <div class="proto-set"><p>인식 결과</p>${SWITCHES}<p>로그인하는 사람은</p>${USERSW}<p>현장 모드의 '지금' 시각</p>${CLOCKSW}<p>지금 여행의 일행</p>${mateCtl()}<p>동행자 화면 (공유 링크를 연 것처럼)</p>${trip() ? `<button class="da-paste" style="margin:0" data-vwopen>${esc(tripTitle(trip()))}${T.example?' · 예시 여행':''}을 동행자 화면으로 열기</button>` : '<p class="da-hint" style="margin:0">여행을 먼저 만들어 주세요</p>'}<p>예시 여행 (일행 4명 · 서류 주인 화면 보기)</p><button class="da-paste" style="margin:0" data-goto="example">예시 여행 열기 · 저장되지 않아요</button></div>
     <h3 class="my-h">설정</h3>
@@ -2866,6 +3000,7 @@ $('myBody').addEventListener('click', e => {
     u.docs.forEach(d => { d.owners = d.owners.filter(o => o === '나' || o === '*'); if(!d.owners.length) d.owners = ['나']; }); save(); renderMy(); toast('일행을 나뿐으로 되돌렸어요'); return; }
   if(e.target.closest('[data-my-login]')){ openLogin('my'); return; }
   if(e.target.closest('[data-vwopen]')){ openVweb('my'); return; }
+  const mg = e.target.closest('[data-my-go]'); if(mg){ go(mg.dataset.myGo); return; }
   const sw = e.target.closest('[data-switch]'); if(sw){ T.example = null; S.cur = sw.dataset.switch; T.day = null; save(); toast('지금 여행을 바꿨어요'); go('home'); return; }
   if(e.target.closest('[data-goto-create]')){ go('create'); return; }
 });
