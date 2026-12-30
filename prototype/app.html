@@ -711,6 +711,11 @@ button.dthumb{display:block;text-align:left}
 .fm-money .tx small + b{margin-top:-4px}
 .fm-money .add{flex:none;min-width:72px;border-radius:16px;border:1px solid var(--primary-weak2);color:var(--primary);font-size:14px;font-weight:700;background:var(--white)}
 /* 가계부 페이지 */
+.tl-card.bc .bc-tot{display:block;font-size:20px;font-weight:800;margin-top:8px}
+.tl-card.bc .bc-sub{display:block;font-size:13px;color:var(--n-strong1);margin-top:2px}
+.tl-card.bc .bc-sub.none{margin-top:8px}
+.tl-card.bc .op{align-items:flex-start}
+#budgetsBody{padding-bottom:120px}
 .mp-tt{flex:1;min-width:0;display:flex;flex-direction:column;padding-left:4px}
 .mp-tt b{font-size:17px;font-weight:700;line-height:22px}
 .mp-tt small{font-size:12px;color:var(--n-strong1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -722,7 +727,6 @@ button.dthumb{display:block;text-align:left}
 .mp-chips .daychip.solo.on{background:var(--n-main);border-color:var(--n-main)}
 .mp-body{padding-bottom:16px}
 .mp-foot{flex:none;margin-bottom:80px;display:flex;gap:8px;align-items:center;padding:10px 16px 12px;border-top:1px solid var(--n-weak3);background:var(--white);box-shadow:0 -4px 12px rgba(0,0,0,.04)}
-.mp-foot[hidden]{display:none}
 .mp-sum{flex:1;min-width:0;text-align:left;min-height:52px;display:grid;grid-template-columns:1fr auto;align-items:center;padding:0 4px}
 .mp-sum small{grid-column:1;font-size:12px;color:var(--n-strong1);font-weight:600}
 .mp-sum b{grid-column:1;font-size:19px;font-weight:800}
@@ -1210,7 +1214,11 @@ button.dthumb{display:block;text-align:left}
         <div class="body" id="recBody"></div>
       </section>
 
-      <!-- 2-2-2 가계부 페이지 (여행 상세 한 뎁스 아래 · 하단 [가계부], 정의서 8-5) -->
+      <!-- 2-2-2 여행별 가계부 목록 (하단 [가계부] 첫 화면, 정의서 8-5) -->
+      <section class="screen" id="budgetsScr" data-tag="2-2-2 가계부 · 여행별 목록">
+        <div class="body" id="budgetsBody"></div>
+      </section>
+      <!-- 2-2-2 가계부 페이지 (여행 하나 · 목록 · 여행 상세 가계부 띠 · 현장 홈에서 들어옴, 정의서 8-5) -->
       <section class="screen" id="moneyScr" data-tag="2-2-2 가계부">
         <div class="bar"><button class="back" data-back aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><div class="mp-tt"><b>가계부</b><small id="mpTrip"></small></div><button class="mp-st" id="mpSettle">정산</button></div>
         <div class="mp-chips" id="mpChips"></div>
@@ -2051,9 +2059,9 @@ function startScene(k){
 }
 
 /* ---------- 화면 전환 (해시) ---------- */
-const ROUTES = { trips:'tripsScr', records:'recScr', viewer:'vweb', splash:'splash', onboarding:'onb', create:'dest', 'create-date':'date', home:'home', template:'tpl', trip:'trip', money:'moneyScr', my:'my',
+const ROUTES = { trips:'tripsScr', records:'recScr', viewer:'vweb', splash:'splash', onboarding:'onb', create:'dest', 'create-date':'date', home:'home', template:'tpl', trip:'trip', money:'moneyScr', budgets:'budgetsScr', my:'my',
   add:'trip', 'add-paste':'paste', 'add-photo':'photo', reading:'loading', result:'result', fail:'fail', neterr:'neterr', terms:'terms', example:'home' };
-const NAV_ON = { home:'home', trip:'trip', tripsScr:'trip', recScr:'trip', moneyScr:'money', my:'my' };
+const NAV_ON = { home:'home', trip:'trip', tripsScr:'trip', recScr:'trip', moneyScr:'money', budgetsScr:'money', my:'my' };
 const NEEDS_TRIP = ['viewer','trip','add','add-paste','add-photo','reading','result','fail','neterr'];
 function go(h){ location.hash = h; }
 let lastH = null;
@@ -2081,7 +2089,7 @@ function route(){
   document.querySelectorAll('.qa.on, .qa-dim.on, .is.on, .is-dim.on').forEach(n => n.classList.remove('on'));
   document.querySelectorAll('.is-dlg, .cf-dim').forEach(n => n.remove());
   ({ splash:enterSplash, onb:enterOnb, dest:renderDest, date:renderCal, home:renderHome, trip:()=>renderTrip(),
-     my:renderMy, vweb:renderVweb, tripsScr:renderTrips, recScr:renderRecords, moneyScr:renderMoney, tpl:renderTpl, paste:enterPaste, photo:enterPhoto, loading:runReading, result:renderResult, fail:renderFail, terms:renderTerms }[id] || (()=>{}))();
+     my:renderMy, vweb:renderVweb, tripsScr:renderTrips, recScr:renderRecords, moneyScr:renderMoney, budgetsScr:renderBudgets, tpl:renderTpl, paste:enterPaste, photo:enterPhoto, loading:runReading, result:renderResult, fail:renderFail, terms:renderTerms }[id] || (()=>{}))();
   if(h === 'add') setTimeout(openWay, 60);
 }
 /* 장면 바 표시: 지금 화면이 어느 장면 흐름에 있는지 */
@@ -2094,7 +2102,8 @@ function sceneOf(h){
   if(h === 'terms' || h === 'viewer') return 'share';   // 조회자 웹 = 공유 링크를 받은 쪽
   if(h === 'add-paste' || (['reading','result','fail','neterr'].includes(h) && (T.source === 'paste' || T.shot === 'eticket' && T.source === 'shot'))) return 'docs';   // 예약 메일 붙여넣기
   if(['add','add-photo','reading','result','fail','neterr'].includes(h)) return 'collect';
-  if(h === 'money'){ const t = T.mp && T.mp.none ? null : trip(); if(!t) return 'create'; return !t.example && ended(t) ? 'after' : inTrip(t) ? 'field' : 'docs'; }   // 가계부: 여행 중 = A7-5, 출발 전 = A5-8, 끝난 뒤 = A8-2 · A8-3
+  if(h === 'budgets'){ const t = homeTrip(); return t ? (inTrip(t) ? 'field' : 'docs') : S.trips.length ? 'after' : 'create'; }   // 여행별 가계부 목록
+  if(h === 'money'){ const t = trip(); if(!t) return ''; return !t.example && ended(t) ? 'after' : inTrip(t) ? 'field' : 'docs'; }   // 가계부: 여행 중 = A7-5, 출발 전 = A5-8, 끝난 뒤 = A8-2 · A8-3
   if(h === 'trip'){ const t = trip(); if(!t) return ''; if(!t.example && ended(t)) return 'after';
     if(['loginSheet','shareSheet'].some(id => $(id).classList.contains('on'))) return 'share';   // 공유 · 로그인 · 저장 권유
     if($('exSheet').classList.contains('on')) return inTrip(t) ? 'field' : 'docs';   // 가계부: 여행 중 = A7-5 지출 적기, 출발 전 = A5-8 여행 준비 비용
@@ -2118,7 +2127,7 @@ document.addEventListener('click', e => {
   if(nv){ const k = nv.dataset.nav;
     if(k === 'add'){ if(!trip()){ toast('먼저 여행을 만들어 주세요'); go('create'); } else openWay(); return; }
     if(k === 'trip'){ go('trips'); return; }   // 하단 [내 여행] = 항상 목록 (정의서 8-4)
-    if(k === 'money'){ const t = homeTrip(); if(t){ if(!t.example){ S.cur = t.id; persist(); } openMoney(t); } else { T.mp = { none:true }; go('money'); } return; }   // 하단 [가계부] = 지금 여행(홈과 같은 규칙)의 가계부
+    if(k === 'money'){ go('budgets'); return; }   // 하단 [가계부] = 여행별 가계부 목록 (카드에 돈 정보)
     go(k); return; }
   const td = t.closest('[data-todo]'); if(td){ toast(`${td.dataset.todo} — 아직 만들지 않은 화면이에요`); return; }
   const gt = t.closest('[data-goto]'); if(gt){ noteGoto(gt.dataset.goto); return; }
@@ -2589,7 +2598,7 @@ function openViewer(t, ids, i, bk, ro){ if(!ids.length) return; T.vw = {t, ids, 
 const bkOf = (t, id) => t.stay.find(s => s.id === id);
 const poolOf = (t, bk) => bk ? ((bkOf(t, bk) || {}).orig || []) : t.docs;
 function closeViewer(){ $('viewer').classList.remove('on'); T.vw = null; }
-function reDraw(){ if($('trip').classList.contains('on')) renderTrip(); if($('moneyScr').classList.contains('on')) renderMoney(); }
+function reDraw(){ if($('trip').classList.contains('on')) renderTrip(); if($('moneyScr').classList.contains('on')) renderMoney(); if($('budgetsScr').classList.contains('on')) renderBudgets(); }
 function renderViewer(){
   const V = T.vw; if(!V) return; const t = V.t;
   const pool = poolOf(t, V.bk);
@@ -2836,11 +2845,7 @@ const mpDef = t => inTrip(t) ? todayIdx(t) : 'all';
 const mpName = (t, d) => d === 'all' ? '전체' : dayName(t, d);
 function mpList(t){ const M = T.mp; return exps(t).filter(x => (M.day === 'all' || x.day === M.day) && (!M.solo || x.solo)); }
 function renderMoney(){
-  const t = T.mp && T.mp.none ? null : trip();
-  if(!t){ $('mpTrip').textContent = ''; $('mpSettle').hidden = true; $('mpChips').innerHTML = ''; $('mpFoot').innerHTML = ''; $('mpFoot').hidden = true;
-    $('mpBody').innerHTML = `<div class="empty"><div class="ill">💰</div><h3>지금 여행이 없어요</h3><p>여행 중이거나 다가오는 여행의 가계부가 여기 열려요.<br>지난 여행의 가계부는 내 여행에서 그 여행을 열면 볼 수 있어요.</p><button class="btn-primary" data-mpnew>새 여행 만들기</button></div>`;
-    paintScene(); return; }
-  $('mpFoot').hidden = false;
+  const t = trip(); if(!t){ go('budgets'); return; }
   if(!T.mp || T.mp.id !== t.id) T.mp = { id:t.id, day:mpDef(t), solo:false };
   const M = T.mp, n = nDays(t), all = exps(t), multi = people(t).length > 1, today = inTrip(t) ? todayIdx(t) : null;
   if(M.day !== 'all' && (M.day < -1 || M.day >= n)) M.day = 'all';
@@ -2861,8 +2866,7 @@ function renderMoney(){
   $('mpFoot').innerHTML = `<button class="mp-sum" data-mpsum ${L.length ? '' : 'disabled'}><small>${mpName(t, M.day)}${M.solo ? ' · 나만 보기' : ''} 합계</small><b>${won(sumK(L))}</b><span class="up">︿</span></button><button class="btn-primary" data-mpadd>+ 지출 적기</button>`;
   paintScene();
 }
-$('moneyScr').addEventListener('click', e => { if(e.target.closest('[data-mpnew]')){ go('create'); return; }
-  const t = trip(); if(!t || !T.mp || T.mp.none) return; const M = T.mp;
+$('moneyScr').addEventListener('click', e => { const t = trip(); if(!t || !T.mp) return; const M = T.mp;
   const d = e.target.closest('[data-mpday]'); if(d){ M.day = d.dataset.mpday === 'all' ? 'all' : +d.dataset.mpday; renderMoney(); $('mpBody').scrollTop = 0; return; }
   if(e.target.closest('[data-mpsolo]')){ M.solo = !M.solo; renderMoney(); return; }
   if(e.target.closest('[data-mpadd]')){ openExp(t, null, { day:M.day === 'all' ? defDay(t) : M.day, solo:M.solo }, renderMoney); return; }
@@ -2870,6 +2874,30 @@ $('moneyScr').addEventListener('click', e => { if(e.target.closest('[data-mpnew]
   if(e.target.closest('#mpSettle')){ openSettle(t); return; }
   const r = e.target.closest('[data-exp]'); if(r){ openExp(t, exps(t).find(x => x.id === r.dataset.exp), null, renderMoney); return; }
 });
+/* 여행별 가계부 목록 (하단 [가계부]) · 내 여행과 같은 묶음, 카드에는 돈 정보만 */
+function bCard(t){ const L = exps(t), multi = people(t).length > 1, tx = multi && L.length ? settle(t).tx.length : 0, k = todayIdx(t);
+  const bd = t.record ? '<span class="bd past">기록</span>' : ended(t) ? '<span class="bd past">지난 여행</span>' : inTrip(t) ? `<span class="bd on">여행 중 · ${k+1}일차</span>` : `<span class="bd">D-${Math.round((dOf(t.start) - TODAY) / 864e5)}</span>`;
+  const today = inTrip(t) ? sumK(L.filter(x => x.day === k)) : 0;
+  return `<div class="tl-card bc"><button class="op" data-bopen="${t.id}"><span class="tx"><b>${esc(tripTitle(t))}</b><small>${dateRange(t)}${t.members.length > 1 ? ` · ${t.members.length}명` : ''}</small>`
+    + (L.length ? `<span class="bc-tot">${won(sumK(L))}</span><span class="bc-sub">${[`지출 ${L.length}건`, inTrip(t) ? `오늘 ${won(today)}` : '', tx ? `정산 ${tx}건` : ''].filter(Boolean).join(' · ')}</span>`
+      : '<span class="bc-sub none">아직 적은 지출이 없어요</span>') + `</span>${bd}</button>`
+    + (!t.record && !ended(t) ? `<button class="sv" data-badd="${t.id}">+ 지출 적기</button>` : '') + '</div>'; }
+function renderBudgets(){
+  let h = '<h1 class="q" style="margin-top:8px">가계부</h1><p class="q-sub">여행마다 쓴 돈과 정산을 모아 봐요.</p>';
+  if(T.example){ h += `<h2 class="tl-sec">예시 여행</h2><div class="tl-cards">${bCard(T.example)}</div>`; $('budgetsBody').innerHTML = h; paintScene(); return; }
+  const mine = S.trips, act = byStartT(mine.filter(t => !t.record && !ended(t))), past = mine.filter(t => !t.record && ended(t)).sort((a,b) => dOf(b.end) - dOf(a.end)), rec = mine.filter(t => t.record).sort((a,b) => dOf(b.end) - dOf(a.end));
+  if(!mine.length) h += `<div class="empty"><div class="ill">💰</div><h3>아직 여행이 없어요</h3><p>여행을 만들면 여행마다 가계부가 생겨요.</p><button class="btn-primary" data-bnew>새 여행 만들기</button></div>`;
+  else {
+    h += `<h2 class="tl-sec">여행 중 · 다가오는 여행</h2>` + (act.length ? `<div class="tl-cards">${act.map(bCard).join('')}</div>` : '<p class="tl-none">다가오는 여행이 없어요.</p>');
+    if(past.length) h += `<h2 class="tl-sec">지난 여행</h2><div class="tl-cards">${past.map(bCard).join('')}</div>`;
+    if(rec.length) h += `<h2 class="tl-sec">내 여행 기록</h2><div class="tl-cards">${rec.map(bCard).join('')}</div>`;
+  }
+  $('budgetsBody').innerHTML = h; paintScene(); }
+$('budgetsBody').addEventListener('click', e => {
+  if(e.target.closest('[data-bnew]')){ go('create'); return; }
+  const pick = id => { if(T.example && T.example.id === id) return T.example; T.example = null; S.cur = id; persist(); return S.trips.find(t => t.id === id); };
+  const a = e.target.closest('[data-badd]'); if(a){ const t = pick(a.dataset.badd); openExp(t, null, { day:defDay(t) }, renderBudgets); return; }
+  const o = e.target.closest('[data-bopen]'); if(o) openMoney(pick(o.dataset.bopen)); });
 /* 지출 요약 시트 · 고른 기간 */
 function openSum(t){ const L = mpList(t), tot = sumK(L), M = T.mp;
   const byCat = CATS.map(c => [c, sumK(L.filter(x => x.cat === c[0]))]).filter(([,v]) => v > 0).sort((a,b) => b[1] - a[1]);
