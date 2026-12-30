@@ -136,19 +136,41 @@ body:not(:has(input[name=step])) .asteps { display: none; }
   .astory dd { margin-bottom: 8px; }
 }
 
-#tab-research:checked ~ .asteps label[for=tab-research]{color:var(--text);border-bottom-color:var(--text)}#tab-research:checked ~ .asteps label[for=tab-research] .num{background:var(--text);color:#fff}#tab-research:checked ~ .panels #panel-research{display:block}
+/* 왼쪽 사이드바 (넓은 화면): 지금 단계의 문서 목록 + 목차. 스크롤해도 늘 보인다 */
+.aside { display: none; }
+@media (min-width: 1100px) {
+  body.has-aside .alayout { display: flex; align-items: flex-start; }
+  body.has-aside .aside { display: block; position: sticky; flex: none; width: 248px; overflow-y: auto; padding: 16px 12px 40px; background: var(--side); border-right: 1px solid var(--line); z-index: 5; font-size: 13px; }
+  body.has-aside .panels { flex: 1; min-width: 0; }
+  body.has-aside .subtabs > input + label { display: none; }
+  body.has-aside .usm > input + label { display: none; }
+  body.has-aside .usm .subpanels { border-top: 0; padding-top: 0; }
+  body.has-aside .toc { display: none; }
+  .as-step { margin: 0 8px 8px; font-size: 12px; font-weight: 700; color: var(--sub); }
+  .as-docs, .as-toc ul { list-style: none; margin: 0; padding: 0; }
+  .as-docs > li > label, .as-docs > li > span { display: block; padding: 7px 10px; border-radius: 6px; cursor: pointer; font-weight: 600; color: var(--sub); line-height: 1.4; }
+  .as-docs > li > label:hover { background: var(--hover); color: var(--text); }
+  .as-docs > li > .on { background: var(--hover); color: var(--text); }
+  .as-toc { margin: 2px 0 8px 8px; border-left: 1px solid var(--line); }
+  .as-toc ul ul { padding-left: 10px; list-style: none; }
+  .as-toc a, .as-toc label { display: block; text-decoration: none !important; padding: 4px 10px; color: var(--sub); text-decoration: none; line-height: 1.45; cursor: pointer; border-left: 2px solid transparent; margin-left: -1px; }
+  .as-toc a:hover, .as-toc label:hover { color: var(--text); }
+  .as-toc a.on, .as-toc label.on { color: var(--text); font-weight: 600; border-left-color: var(--text); }
+}
+
+#tab-research:checked ~ .asteps label[for=tab-research]{color:var(--text);border-bottom-color:var(--text)}#tab-research:checked ~ .asteps label[for=tab-research] .num{background:var(--text);color:#fff}#tab-research:checked ~ .alayout .panels #panel-research{display:block}
 #doc-competitor-user-voice:checked + label{background:var(--text);color:#fff;border-color:var(--text)}#doc-competitor-user-voice:checked ~ .subpanels #docp-competitor-user-voice{display:block}
 #doc-app-teardown:checked + label{background:var(--text);color:#fff;border-color:var(--text)}#doc-app-teardown:checked ~ .subpanels #docp-app-teardown{display:block}
-#tab-persona:checked ~ .asteps label[for=tab-persona]{color:var(--text);border-bottom-color:var(--text)}#tab-persona:checked ~ .asteps label[for=tab-persona] .num{background:var(--text);color:#fff}#tab-persona:checked ~ .panels #panel-persona{display:block}
+#tab-persona:checked ~ .asteps label[for=tab-persona]{color:var(--text);border-bottom-color:var(--text)}#tab-persona:checked ~ .asteps label[for=tab-persona] .num{background:var(--text);color:#fff}#tab-persona:checked ~ .alayout .panels #panel-persona{display:block}
 #doc-persona-journey:checked + label{background:var(--text);color:#fff;border-color:var(--text)}#doc-persona-journey:checked ~ .subpanels #docp-persona-journey{display:block}
 #doc-customer-journey:checked + label{background:var(--text);color:#fff;border-color:var(--text)}#doc-customer-journey:checked ~ .subpanels #docp-customer-journey{display:block}
-#tab-definition:checked ~ .asteps label[for=tab-definition]{color:var(--text);border-bottom-color:var(--text)}#tab-definition:checked ~ .asteps label[for=tab-definition] .num{background:var(--text);color:#fff}#tab-definition:checked ~ .panels #panel-definition{display:block}
+#tab-definition:checked ~ .asteps label[for=tab-definition]{color:var(--text);border-bottom-color:var(--text)}#tab-definition:checked ~ .asteps label[for=tab-definition] .num{background:var(--text);color:#fff}#tab-definition:checked ~ .alayout .panels #panel-definition{display:block}
 #doc-service-definition:checked + label{background:var(--text);color:#fff;border-color:var(--text)}#doc-service-definition:checked ~ .subpanels #docp-service-definition{display:block}
-#tab-storymap:checked ~ .asteps label[for=tab-storymap]{color:var(--text);border-bottom-color:var(--text)}#tab-storymap:checked ~ .asteps label[for=tab-storymap] .num{background:var(--text);color:#fff}#tab-storymap:checked ~ .panels #panel-storymap{display:block}
+#tab-storymap:checked ~ .asteps label[for=tab-storymap]{color:var(--text);border-bottom-color:var(--text)}#tab-storymap:checked ~ .asteps label[for=tab-storymap] .num{background:var(--text);color:#fff}#tab-storymap:checked ~ .alayout .panels #panel-storymap{display:block}
 #doc-user-story-map:checked + label{background:var(--text);color:#fff;border-color:var(--text)}#doc-user-story-map:checked ~ .subpanels #docp-user-story-map{display:block}
-#tab-flow:checked ~ .asteps label[for=tab-flow]{color:var(--text);border-bottom-color:var(--text)}#tab-flow:checked ~ .asteps label[for=tab-flow] .num{background:var(--text);color:#fff}#tab-flow:checked ~ .panels #panel-flow{display:block}
+#tab-flow:checked ~ .asteps label[for=tab-flow]{color:var(--text);border-bottom-color:var(--text)}#tab-flow:checked ~ .asteps label[for=tab-flow] .num{background:var(--text);color:#fff}#tab-flow:checked ~ .alayout .panels #panel-flow{display:block}
 #doc-flowchart:checked + label{background:var(--text);color:#fff;border-color:var(--text)}#doc-flowchart:checked ~ .subpanels #docp-flowchart{display:block}
-#tab-prototype:checked ~ .asteps label[for=tab-prototype]{color:var(--text);border-bottom-color:var(--text)}#tab-prototype:checked ~ .asteps label[for=tab-prototype] .num{background:var(--text);color:#fff}#tab-prototype:checked ~ .panels #panel-prototype{display:block}
+#tab-prototype:checked ~ .asteps label[for=tab-prototype]{color:var(--text);border-bottom-color:var(--text)}#tab-prototype:checked ~ .asteps label[for=tab-prototype] .num{background:var(--text);color:#fff}#tab-prototype:checked ~ .alayout .panels #panel-prototype{display:block}
 #usm-A:checked + label{color:var(--text);border-bottom-color:var(--text);font-weight:600}#usm-A:checked ~ .subpanels #usmp-A{display:block}
 #usm-B:checked + label{color:var(--text);border-bottom-color:var(--text);font-weight:600}#usm-B:checked ~ .subpanels #usmp-B{display:block}
 #usm-C:checked + label{color:var(--text);border-bottom-color:var(--text);font-weight:600}#usm-C:checked ~ .subpanels #usmp-C{display:block}
@@ -174,6 +196,48 @@ document.addEventListener('change', e => {
   if (r.name === 'step' || r.name.startsWith('sub-') || r.name === 'usm') window.scrollTo(0, 0);
   if (r.name === 'step') { try { history.replaceState(null, '', '#' + r.id.slice(4)); } catch (err) {} }
 });
+// 왼쪽 사이드바: 지금 단계의 문서 목록 + 지금 문서의 목차를 늘 보이게 (넓은 화면). 스크립트가 없으면 본문 위 탭 · 목차를 그대로 쓴다.
+function buildAside() {
+  const A = document.getElementById('aside'); if (!A) return;
+  const panel = [...document.querySelectorAll('.panel')].find(p => getComputedStyle(p).display !== 'none');
+  if (!panel) { A.innerHTML = ''; return; }
+  const stepLab = document.querySelector('.asteps label[for=' + document.querySelector('input[name=step]:checked').id + ']');
+  let h = '<p class="as-step">' + (stepLab ? stepLab.childNodes[1].textContent : '') + '</p>';
+  const subs = panel.querySelector(':scope > .subtabs');
+  const docs = subs ? [...subs.querySelectorAll(':scope > input')] : [];
+  const cur = docs.find(r => r.checked);
+  const visible = (cur ? panel.querySelector('#docp-' + cur.id.slice(4)) : panel);
+  const tocOf = el => { const t = el && el.querySelector('.toc > ul'); return t ? '<div class="as-toc"><ul>' + t.innerHTML + '</ul></div>' : ''; };
+  const usmOf = el => { const u = el && el.querySelector('.usm'); if (!u) return '';
+    return '<div class="as-toc"><ul>' + [...u.querySelectorAll(':scope > input')].map(r => '<li><label for="' + r.id + '" class="' + (r.checked ? 'on' : '') + '">' + u.querySelector('label[for=' + r.id + ']').textContent + '</label></li>').join('') + '</ul></div>'; };
+  if (docs.length) {
+    h += '<ul class="as-docs">' + docs.map(r => { const lab = subs.querySelector('label[for=' + r.id + ']').textContent;
+      return '<li><label for="' + r.id + '" class="' + (r.checked ? 'on' : '') + '">' + lab + '</label>' + (r.checked ? tocOf(visible) + usmOf(visible) : '') + '</li>'; }).join('') + '</ul>';
+  } else {
+    const t = panel.querySelector('.doc-head h1');
+    h += '<ul class="as-docs"><li><span class="on">' + (t ? t.textContent : '') + '</span>' + tocOf(panel) + usmOf(panel) + '</li></ul>';
+  }
+  A.innerHTML = h;
+  document.body.classList.toggle('has-aside', !!h);
+  const top = document.querySelector('.asteps').offsetHeight;
+  A.style.top = top + 'px'; A.style.height = 'calc(100vh - ' + top + 'px)';
+  markToc();
+}
+// 스크롤 위치에 맞춰 목차의 지금 제목에 불 켜기
+function markToc() {
+  const A = document.getElementById('aside'); if (!A) return;
+  const links = [...A.querySelectorAll('.as-toc a')]; if (!links.length) return;
+  let on = null;
+  for (const a of links) { const el = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+    if (el && el.offsetParent && el.getBoundingClientRect().top < 140) on = a; }
+  links.forEach(a => a.classList.toggle('on', a === on));
+  if (on) { const r = on.getBoundingClientRect(), ar = A.getBoundingClientRect(); if (r.top < ar.top + 40 || r.bottom > ar.bottom - 20) on.scrollIntoView({ block: 'nearest' }); }
+}
+document.addEventListener('DOMContentLoaded', buildAside);
+document.addEventListener('change', () => setTimeout(buildAside, 0));
+window.addEventListener('hashchange', () => setTimeout(buildAside, 0));
+window.addEventListener('resize', buildAside);
+window.addEventListener('scroll', () => { if (!window._mt) window._mt = requestAnimationFrame(() => { window._mt = 0; markToc(); }); }, { passive: true });
 // 다이어그램: 인터넷에서 도구를 불러와 그린다. 못 불러오면 원문이 그대로 보인다.
 document.addEventListener('DOMContentLoaded', function () {
   if (!document.querySelector('pre.mermaid')) return;
@@ -195,6 +259,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </header>
 <input type="radio" name="step" id="tab-research" checked><input type="radio" name="step" id="tab-persona" ><input type="radio" name="step" id="tab-definition" ><input type="radio" name="step" id="tab-storymap" ><input type="radio" name="step" id="tab-flow" ><input type="radio" name="step" id="tab-prototype" >
 <nav class="asteps" aria-label="기획 단계"><label for="tab-research"><span class="num">1</span>조사<small>시장과 사용자의 실제 목소리</small></label><label for="tab-persona"><span class="num">2</span>페르소나 · 여정<small>누가, 어디서 막히는가</small></label><label for="tab-definition"><span class="num">3</span>서비스 정의<small>무엇을 만들고 무엇을 안 만드는가</small></label><label for="tab-storymap"><span class="num">4</span>유저 스토리 맵<small>페르소나별 활동 · 스토리 · MVP 선</small></label><label for="tab-flow"><span class="num">5</span>서비스 플로우<small>화면 목록과 흐름</small></label><label for="tab-prototype"><span class="num">6</span>프로토타입<small>플로우를 화면으로 확인</small></label></nav>
+<div class="alayout"><aside class="aside" id="aside" aria-label="문서 · 목차"></aside>
 <main class="panels"><section class="panel" id="panel-persona"><div class="subtabs"><input type="radio" name="sub-persona" id="doc-persona-journey" checked><label for="doc-persona-journey">페르소나와 여정 지도</label><input type="radio" name="sub-persona" id="doc-customer-journey" ><label for="doc-customer-journey">고객 여정 지도</label><div class="subpanels"><div class="subpanel" id="docp-persona-journey"><div class="apage wide"><div class="narrow"><div class="doc-head"><h1>페르소나와 여정 지도</h1><dl class="props"><dt>설명</dt><dd>A 일정 담당자 · B-1 친구 · B-2 부모님 · C 혼자 여행자</dd><dt>종류</dt><dd>조사 자료 (HTML)</dd><dt>원본</dt><dd><code>docs/research/persona-journey.html</code></dd><dt>최종 수정</dt><dd>2026-12-11</dd></dl></div></div><style>.rs-persona-journey{
     --bg: #101010; --panel: #1b1b1b; --line: #2b2b2b; --line-strong: #3a3a3a;
     --text: #f2f2f2; --sub: #9a9a9a; --dim: #6f6f6f;
@@ -2336,6 +2401,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
 <p class="src"></p>
 </main>
-</div></div></div></div></div></section></main>
+</div></div></div></div></div></section></main></div>
 </body>
 </html>
