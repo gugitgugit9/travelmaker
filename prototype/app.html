@@ -475,6 +475,46 @@ button:disabled{cursor:default}
 .my-list button{min-height:52px;text-align:left;font-size:15px;font-weight:600;border-bottom:1px solid var(--n-weak1);padding:8px 0}
 .my-list button small{display:block;font-size:12px;font-weight:400;color:var(--n-strong1);margin-top:2px}
 .my-list .danger{color:var(--accent)}
+.my-list button{display:flex;align-items:center;gap:8px;min-height:56px}
+.my-list button .t{flex:1;min-width:0}
+.my-list button .ch{color:var(--n-strong1);font-size:18px}
+.my-list button .r{font-size:14px;font-weight:500;color:var(--n-strong1)}
+.my-acct{display:flex;align-items:center;gap:12px;margin-top:16px;padding:16px;border-radius:16px;border:1px solid var(--n-weak3)}
+.my-acct .av{width:48px;height:48px;border-radius:50%;background:var(--primary-weak1);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;flex:none}
+.my-acct .tx{flex:1;min-width:0}
+.my-acct b{display:block;font-size:18px;font-weight:800}
+.my-acct small{display:block;font-size:12px;color:var(--n-strong1);margin-top:2px;line-height:17px}
+.my-nm{flex:none;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--n-weak3);font-size:13px;font-weight:700}
+.my-out{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:24px}
+.my-out button{min-height:44px;padding:0 8px;font-size:13px;color:var(--n-strong1);text-decoration:underline}
+.my-out span{width:1px;height:12px;background:var(--n-weak3)}
+.proto-set .danger{color:var(--accent)}
+.bar-t{font-size:17px;font-weight:700}
+.nm-in{display:flex;align-items:center;gap:8px;margin-top:16px;border-bottom:2px solid var(--primary);padding-bottom:4px}
+.nm-in input{flex:1;min-width:0;font-size:22px;font-weight:700;border:0;outline:none;background:none;height:44px}
+.nm-in span{font-size:13px;color:var(--n-strong1)}
+.nm-pv{margin:12px 0 20px;font-size:14px;color:var(--n-strong1)}
+.nm-pv b{color:var(--n-main)}
+.al-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:72px;padding:12px 0;border-bottom:1px solid var(--n-weak1)}
+.al-row .tx{flex:1;min-width:0}
+.al-row b{display:block;font-size:16px;font-weight:700}
+.al-row small{display:block;font-size:13px;color:var(--n-strong1);margin-top:3px;line-height:18px}
+.al-row .ex-tg.on{background:var(--primary)}.al-row .ex-tg.on::after{left:21px}
+.al-off{display:flex;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;background:var(--n-weak);font-size:13px;font-weight:600;margin-bottom:8px}
+.al-off span{flex:1}
+.al-off button{flex:none;min-height:40px;padding:0 12px;border-radius:10px;background:var(--n-main);color:var(--white);font-size:13px;font-weight:700}
+.lv-list{margin-top:20px;border-radius:16px;background:var(--n-weak);padding:4px 16px}
+.lv-list li{list-style:none;display:flex;justify-content:space-between;min-height:48px;align-items:center;font-size:15px;border-bottom:1px solid var(--n-weak2)}
+.lv-list li:last-child{border-bottom:0}
+.lv-list b{font-weight:600}
+.lv-warn{margin-top:16px;padding:14px 16px;border-radius:16px;border:1px solid var(--accent);font-size:14px}
+.lv-warn b{color:var(--accent)}
+.lv-warn p{margin-top:4px;font-size:13px;color:var(--n-strong1);line-height:19px}
+.lv-ck{display:flex;align-items:center;gap:10px;width:100%;text-align:left;min-height:56px;margin-top:20px;font-size:14px;font-weight:600}
+.lv-ck i{width:24px;height:24px;border-radius:6px;border:1.5px solid var(--n-weak4);display:flex;align-items:center;justify-content:center;font-style:normal;color:transparent;flex:none}
+.lv-ck.on i{background:var(--n-main);border-color:var(--n-main);color:var(--white)}
+.lv-go{margin-top:8px;background:var(--accent)}
+.lv-go:disabled{background:var(--n-weak3)}
 .cf-dim{position:absolute;inset:0;z-index:95;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;padding:24px}
 .cf{background:var(--white);border-radius:20px;padding:22px 20px 16px;width:100%;max-width:300px}
 .cf b{display:block;font-size:17px}.cf p{font-size:14px;color:var(--n-strong1);margin-top:6px;line-height:20px}
@@ -1227,8 +1267,18 @@ button.dthumb{display:block;text-align:left}
       </section>
 
       <!-- 2-4 마이 (최소) -->
-      <section class="screen" id="my" data-tag="2-4 마이 (최소)">
+      <section class="screen" id="my" data-tag="2-4 마이">
         <div class="body my-body" id="myBody"></div>
+      </section>
+      <!-- 2-4 알림 설정 (정의서 8-6) -->
+      <section class="screen" id="alertScr" data-tag="2-4 마이 · 알림 설정">
+        <div class="bar"><button class="back" data-back aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><b class="bar-t">알림 설정</b></div>
+        <div class="body" id="alertBody"></div>
+      </section>
+      <!-- 2-4 회원 탈퇴 (정의서 8-6) -->
+      <section class="screen" id="leaveScr" data-tag="2-4 마이 · 회원 탈퇴">
+        <div class="bar"><button class="back" data-back aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><b class="bar-t">회원 탈퇴</b></div>
+        <div class="body" id="leaveBody"></div>
       </section>
 
       <!-- 2-3 붙여넣기 (페이지) -->
@@ -1411,6 +1461,15 @@ button.dthumb{display:block;text-align:left}
       <div class="login-dim" id="stDim"></div>
       <div class="login-sheet tall" id="stSheet" role="dialog" aria-label="정산">
         <div class="grab"></div><button class="x" data-st-close aria-label="닫기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="stBody"></div>
+      </div>
+      <!-- 2-4 이름 바꾸기 (동행자에게 보일 이름) -->
+      <div class="login-dim" id="nmDim"></div>
+      <div class="login-sheet" id="nmSheet" role="dialog" aria-label="이름 바꾸기">
+        <div class="grab"></div><button class="x" data-nm-close aria-label="닫기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <h2>동행자에게 보일 이름</h2><p class="s">공유 링크를 연 일행에게 이 이름으로 보여요. 앱 안에서 나는 계속 "나"예요.</p>
+        <div class="nm-in"><input id="nmIn" maxlength="10" autocomplete="off" aria-label="이름"><span id="nmCnt"></span></div>
+        <p class="nm-pv" id="nmPv"></p>
+        <button class="btn-primary" id="nmSave" disabled>저장</button>
       </div>
       <!-- 정산 인원을 일행과 잇기 -->
       <div class="login-dim" id="lkDim"></div>
@@ -2059,7 +2118,7 @@ function startScene(k){
 }
 
 /* ---------- 화면 전환 (해시) ---------- */
-const ROUTES = { trips:'tripsScr', records:'recScr', viewer:'vweb', splash:'splash', onboarding:'onb', create:'dest', 'create-date':'date', home:'home', template:'tpl', trip:'trip', money:'moneyScr', budgets:'budgetsScr', my:'my',
+const ROUTES = { trips:'tripsScr', records:'recScr', viewer:'vweb', splash:'splash', onboarding:'onb', create:'dest', 'create-date':'date', home:'home', template:'tpl', trip:'trip', 'my-alert':'alertScr', 'my-leave':'leaveScr', money:'moneyScr', budgets:'budgetsScr', my:'my',
   add:'trip', 'add-paste':'paste', 'add-photo':'photo', reading:'loading', result:'result', fail:'fail', neterr:'neterr', terms:'terms', example:'home' };
 const NAV_ON = { home:'home', trip:'trip', tripsScr:'trip', recScr:'trip', moneyScr:'money', budgetsScr:'money', my:'my' };
 const NEEDS_TRIP = ['viewer','trip','add','add-paste','add-photo','reading','result','fail','neterr'];
@@ -2089,7 +2148,7 @@ function route(){
   document.querySelectorAll('.qa.on, .qa-dim.on, .is.on, .is-dim.on').forEach(n => n.classList.remove('on'));
   document.querySelectorAll('.is-dlg, .cf-dim').forEach(n => n.remove());
   ({ splash:enterSplash, onb:enterOnb, dest:renderDest, date:renderCal, home:renderHome, trip:()=>renderTrip(),
-     my:renderMy, vweb:renderVweb, tripsScr:renderTrips, recScr:renderRecords, moneyScr:renderMoney, budgetsScr:renderBudgets, tpl:renderTpl, paste:enterPaste, photo:enterPhoto, loading:runReading, result:renderResult, fail:renderFail, terms:renderTerms }[id] || (()=>{}))();
+     my:renderMy, vweb:renderVweb, tripsScr:renderTrips, recScr:renderRecords, moneyScr:renderMoney, alertScr:renderAlert, leaveScr:() => { T.lvOk = false; renderLeave(); }, budgetsScr:renderBudgets, tpl:renderTpl, paste:enterPaste, photo:enterPhoto, loading:runReading, result:renderResult, fail:renderFail, terms:renderTerms }[id] || (()=>{}))();
   if(h === 'add') setTimeout(openWay, 60);
 }
 /* 장면 바 표시: 지금 화면이 어느 장면 흐름에 있는지 */
@@ -2134,7 +2193,7 @@ document.addEventListener('click', e => {
 });
 
 /* ---------- 시트 공통 ---------- */
-const SHEETS = { way:['wayDim','waySheet'], pick:['pickDim','pickSheet'], share:['shareDim','shareSheet'], vwn:['vwnDim','vwnSheet'], end:['endDim','endSheet'], login:['loginDim','loginSheet'], bk:['bkDim','bkSheet'], da:['daDim','daSheet'], di:['diDim','diSheet'], ex:['exDim','exSheet'], lk:['lkDim','lkSheet'], sm:['smDim','smSheet'], st:['stDim','stSheet'] };
+const SHEETS = { way:['wayDim','waySheet'], pick:['pickDim','pickSheet'], share:['shareDim','shareSheet'], vwn:['vwnDim','vwnSheet'], end:['endDim','endSheet'], login:['loginDim','loginSheet'], bk:['bkDim','bkSheet'], da:['daDim','daSheet'], di:['diDim','diSheet'], ex:['exDim','exSheet'], lk:['lkDim','lkSheet'], sm:['smDim','smSheet'], st:['stDim','stSheet'], nm:['nmDim','nmSheet'] };
 function openS(k){ SHEETS[k].forEach(id => $(id).classList.add('on')); paintScene(); }
 function closeS(k){ SHEETS[k].forEach(id => $(id).classList.remove('on')); $('frame').scrollTop = 0; paintScene(); }
 function closeAllSheets(){ Object.keys(SHEETS).forEach(closeS); const v = document.getElementById('viewer'); if(v){ v.classList.remove('on'); T.vw = null; } }
@@ -3251,8 +3310,10 @@ function openLogin(mode){
 }
 function dismissLogin(){ closeS('login'); if(T.loginMode && T.loginMode.startsWith('nudge')){ S.nudgeDone = true; save(); toast('이 기기에서는 다시 묻지 않을게요'); } }
 function finishLogin(isNew, via){
-  S.loggedIn = true; S.nudgeDone = true; save(); closeS('login');
-  const back = T.loginMode === 'my' ? '#my' : '#trip', moved = userTrip() ? ' · 여행을 계정에 옮겼어요' : '';
+  S.loggedIn = true; S.nudgeDone = true; S.via = via || T.loginVia || S.via || '카카오';
+  const back0 = S.stash && S.stash.length ? S.stash.length : 0; if(back0){ S.trips = S.trips.concat(S.stash); if(!S.cur) S.cur = S.stash[0].id; } S.stash = null;   // 로그아웃 전 여행이 계정에서 돌아온다
+  save(); closeS('login');
+  const back = T.loginMode === 'my' ? '#my' : '#trip', moved = back0 ? ` · 계정의 여행 ${back0}개를 불러왔어요` : userTrip() ? ' · 여행을 계정에 옮겼어요' : '';
   if(location.hash !== back) location.replace(back); else if(back === '#my') renderMy();
   toast(isNew ? '가입했어요' + moved : `${via} 계정으로 로그인했어요` + moved);
   if(T.loginMode === 'share') setTimeout(() => openS('share'), 450);
@@ -3291,7 +3352,7 @@ $('shareDim').onclick = () => closeS('share');
  *  - 예약(항공 · 숙소)은 📌 예약 일정의 일정 상세 시트 [예약 보기]로 원본(e-티켓 · 확인서)을 연다
  *  - 웹은 오프라인을 지원하지 않는다 (정의서 8-2)
  * ===================================================================== */
-const OWNER = '서연';   // 담당자 계정 이름 (예시). 조회자 화면에서 담당자('나')는 계정 이름으로 보인다
+Object.defineProperty(window, 'OWNER', { get:() => S.name || '서연' });   // 담당자 계정 이름(예시 서연) · 마이에서 바꿀 수 있다(정의서 8-6). 조회자 화면에서 담당자('나')는 이 이름으로 보인다
 const vwDisp = n => n === '나' ? OWNER : n;
 const ro_ = n => { const c = String(n).slice(-1).charCodeAt(0) - 0xAC00; const j = c >= 0 && c < 11172 ? c % 28 : 0; return n + (j && j !== 8 ? '으로' : '로'); };   // 엄마로 · 민준으로
 const vwMe = t => t.example ? T.vwExName : (S.vwNames || {})[t.id];
@@ -3439,19 +3500,61 @@ $('vwnSheet').addEventListener('click', e => { if(e.target.closest('[data-vwn-cl
 const SWITCHES = `<div class="switch" data-sw="ai"><button data-ai="ok">성공</button><button data-ai="fail">실패</button><button data-ai="net">네트워크 오류</button></div>`;
 const CLOCKSW = `<div class="switch" data-sw="clock"><button data-clock="">실제 시각</button><button data-clock="480">아침 8:00</button><button data-clock="780">낮 1:00</button><button data-clock="1380">밤 11:00</button></div>`;
 const USERSW = `<div class="switch" data-sw="user"><button data-user="new">신규 회원</button><button data-user="old">기존 회원</button></div>`;
+/* 2-4 마이 (정의서 8-6 · 플로우 2-4) */
+const NTF = () => (S.ntf = S.ntf || { trip:true, mate:true });
 function renderMy(){
-  const u = userTrip();
-  $('myBody').innerHTML = `<h1 class="q" style="margin-top:8px">마이</h1>
-    <div class="my-card">${S.loggedIn ? '<b>로그인했어요</b><p>여행이 계정에 저장돼요.</p>' : '<b>로그인 전이에요</b><p>이 기기에만 저장돼 있어요. 로그인하면 폰을 바꿔도 남아요.</p><button class="btn-primary my-login" data-my-login>로그인하기</button>'}</div>
+  const recN = S.trips.filter(x => x.record).length, n = NTF();
+  const acct = S.loggedIn
+    ? `<div class="my-acct"><span class="av">${esc(OWNER.slice(0,1))}</span><span class="tx"><b>${esc(OWNER)}</b><small>${esc(S.via || '카카오')}로 로그인 · 동행자에게 이 이름으로 보여요</small></span><button class="my-nm" data-my-name>이름 바꾸기</button></div>`
+    : '<div class="my-card"><b>이 기기에만 저장돼 있어요</b><p>로그인하면 폰을 바꿔도 여행이 남아요.</p><button class="btn-primary my-login" data-my-login>로그인하기</button></div>';
+  const row = (attr, t, sub, right) => `<button ${attr}><span class="t">${t}${sub ? `<small>${sub}</small>` : ''}</span>${right != null ? `<span class="r">${right}</span>` : '<span class="ch">›</span>'}</button>`;
+  $('myBody').innerHTML = `<h1 class="q" style="margin-top:8px">마이</h1>${acct}
     <h3 class="my-h">여행</h3>
-    <div class="my-list"><button data-my-go="trips">내 여행<small>여행 중 · 다가오는 · 지난 여행</small></button><button data-my-go="records">내 여행 기록<small>저장한 지난 여행 ${S.trips.filter(x => x.record).length}개</small></button></div>
-    <h3 class="my-h">프로토타입 설정 <small>실제 앱에는 없어요</small></h3>
-    <div class="proto-set"><p>인식 결과</p>${SWITCHES}<p>로그인하는 사람은</p>${USERSW}<p>현장 모드의 '지금' 시각</p>${CLOCKSW}<p>지금 여행의 일행</p>${mateCtl()}<p>동행자 화면 (공유 링크를 연 것처럼)</p>${trip() ? `<button class="da-paste" style="margin:0" data-vwopen>${esc(tripTitle(trip()))}${T.example?' · 예시 여행':''}을 동행자 화면으로 열기</button>` : '<p class="da-hint" style="margin:0">여행을 먼저 만들어 주세요</p>'}<p>예시 여행 (일행 4명 · 서류 주인 화면 보기)</p><button class="da-paste" style="margin:0" data-goto="example">예시 여행 열기 · 저장되지 않아요</button></div>
+    <div class="my-list">${row('data-my-go="records"', '내 여행 기록', `저장한 지난 여행 ${recN}개`)}</div>
     <h3 class="my-h">설정</h3>
-    <div class="my-list"><button data-todo="2-4 알림 설정">알림 설정</button><button data-todo="2-4 계정 · 로그인 연결">계정 · 로그인 연결</button><button data-todo="2-4 회원 탈퇴">회원 탈퇴</button>
-      <button class="danger" data-goto="reset">처음부터 다시 하기<small>저장한 여행과 설정을 모두 지우고 앱 소개부터</small></button></div>`;
+    <div class="my-list">${row('data-my-go="my-alert"', '알림 설정', n.trip || n.mate ? [n.trip ? '여행 알림' : '', n.mate ? '일행 알림' : ''].filter(Boolean).join(' · ') + ' 켜짐' : '모두 꺼짐')}</div>
+    <h3 class="my-h">정보</h3>
+    <div class="my-list">${row('data-todo="2-4 이용약관"', '이용약관')}${row('data-todo="2-4 개인정보 처리방침"', '개인정보 처리방침')}${row('data-todo="2-4 문의하기"', '문의하기')}${row('class="ver"', '앱 버전', '', '1.0.0')}</div>
+    ${S.loggedIn ? '<div class="my-out"><button data-my-logout>로그아웃</button><span></span><button data-my-go="my-leave">회원 탈퇴</button></div>' : ''}
+    <h3 class="my-h">프로토타입 설정 <small>실제 앱에는 없어요</small></h3>
+    <div class="proto-set"><p>인식 결과</p>${SWITCHES}<p>로그인하는 사람은</p>${USERSW}<p>현장 모드의 '지금' 시각</p>${CLOCKSW}<p>지금 여행의 일행</p>${mateCtl()}<p>동행자 화면 (공유 링크를 연 것처럼)</p>${trip() ? `<button class="da-paste" style="margin:0" data-vwopen>${esc(tripTitle(trip()))}${T.example?' · 예시 여행':''}을 동행자 화면으로 열기</button>` : '<p class="da-hint" style="margin:0">여행을 먼저 만들어 주세요</p>'}<p>예시 여행 (일행 4명 · 서류 주인 화면 보기)</p><button class="da-paste" style="margin:0" data-goto="example">예시 여행 열기 · 저장되지 않아요</button>
+      <p>처음부터</p><button class="da-paste danger" style="margin:0" data-goto="reset">처음부터 다시 하기 · 저장한 여행과 설정을 모두 지우고 앱 소개부터</button></div>`;
   paintSwitch();
 }
+/* 이름 바꾸기 시트 */
+function updName(){ const v = $('nmIn').value.trim(); $('nmCnt').textContent = `${$('nmIn').value.length}/10`;
+  $('nmPv').innerHTML = `동행자 화면에는 <b>${esc(v || '…')}</b>님으로 보여요`; $('nmSave').disabled = !v || v === OWNER; }
+$('nmIn').addEventListener('input', updName);
+$('nmSave').onclick = () => { const v = $('nmIn').value.trim(); if(!v) return; S.name = v; save(); closeS('nm'); renderMy(); toast('이름을 바꿨어요 · 동행자 화면에 바로 보여요'); };
+$('nmSheet').addEventListener('click', e => { if(e.target.closest('[data-nm-close]')) closeS('nm'); });
+$('nmDim').onclick = () => closeS('nm');
+/* 로그아웃: 여행은 계정에 남고 이 기기에서만 사라진다 (프로토타입은 S.stash에 보관 → 다시 로그인하면 돌아옴) */
+function doLogout(){ T.example = null; S.stash = (S.stash || []).concat(S.trips); S.trips = []; S.cur = null; S.loggedIn = false; S.nudgeDone = false; save(); toast('로그아웃했어요 · 다시 로그인하면 여행이 돌아와요'); go('home'); }
+/* 알림 설정 페이지 */
+function renderAlert(){ const n = NTF();
+  const sw = (k, t, sub) => `<button class="al-row" data-al="${k}" role="switch" aria-checked="${n[k]}"><span class="tx"><b>${t}</b><small>${sub}</small></span><span class="ex-tg ${n[k] ? 'on' : ''}"></span></button>`;
+  $('alertBody').innerHTML = (S.ntfOff ? '<div class="al-off"><span>휴대폰 설정에서 트래블메이커 알림이 꺼져 있어요</span><button data-al-os>설정 열기</button></div>' : '')
+    + sw('trip', '여행 알림', '출발 전날 "내일 출발이에요 · 서류를 확인해 보세요" · 여행 중 다음 일정 30분 전')
+    + sw('mate', '일행 알림', '일행이 공유 링크로 처음 들어왔을 때')
+    + '<p class="da-hint" style="margin-top:16px">광고 · 마케팅 알림은 보내지 않아요. 동행자는 앱이 없어 알림을 받지 않아요.</p>'
+    + `<div class="proto-set" style="margin-top:24px"><p>프로토타입</p><button class="da-paste" style="margin:0" data-al-sim>${S.ntfOff ? '휴대폰 알림을 다시 켠 것처럼 하기' : '휴대폰 알림이 꺼진 것처럼 하기'}</button></div>`; }
+$('alertBody').addEventListener('click', e => { const n = NTF();
+  const a = e.target.closest('[data-al]'); if(a){ n[a.dataset.al] = !n[a.dataset.al]; save(); renderAlert(); toast(`${a.dataset.al === 'trip' ? '여행' : '일행'} 알림을 ${n[a.dataset.al] ? '켰어요' : '껐어요'}`); return; }
+  if(e.target.closest('[data-al-os]')){ toast('휴대폰 설정 앱이 열려요 (프로토타입)'); return; }
+  if(e.target.closest('[data-al-sim]')){ S.ntfOff = !S.ntfOff; save(); renderAlert(); } });
+/* 회원 탈퇴 페이지 */
+function renderLeave(){ const L = S.trips.concat(S.stash || []), act = L.filter(t => !t.record), rec = L.filter(t => t.record);
+  const docs = L.reduce((a,t) => a + t.docs.length, 0), ex = L.reduce((a,t) => a + (t.exp || []).length, 0), sh = L.filter(t => t.shared || t.members.length > 1).length;
+  $('leaveBody').innerHTML = `<h1 class="q">탈퇴하면 모두 지워져요</h1><p class="q-sub">지운 정보는 되돌릴 수 없어요.</p>
+    <ul class="lv-list"><li><b>여행</b><span>${act.length}개</span></li><li><b>내 여행 기록</b><span>${rec.length}개</span></li><li><b>서류</b><span>${docs}개</span></li><li><b>가계부 지출</b><span>${ex}건</span></li></ul>
+    <div class="lv-warn"><b>공유한 여행 ${sh}개의 링크도 닫혀요</b><p>일행이 링크를 열면 "더 이상 볼 수 없는 여행이에요"가 보여요. 필요한 서류는 일행이 미리 저장해 두도록 알려 주세요.</p></div>
+    <button class="lv-ck ${T.lvOk ? 'on' : ''}" data-lv-ck><i>✓</i>위 내용을 확인했고, 모두 지우는 데 동의해요</button>
+    <button class="btn-primary lv-go" data-lv-go ${T.lvOk ? '' : 'disabled'}>탈퇴하기</button>`; }
+$('leaveBody').addEventListener('click', e => {
+  if(e.target.closest('[data-lv-ck]')){ T.lvOk = !T.lvOk; renderLeave(); return; }
+  if(e.target.closest('[data-lv-go]') && T.lvOk){ T.lvOk = false; T.example = null;
+    Object.assign(S, { trips:[], cur:null, stash:null, loggedIn:false, nudgeDone:false, onboarded:false, name:null, via:null, ntf:null }); save();
+    toast('탈퇴했어요 · 모든 정보를 지웠어요'); location.replace('#onboarding'); route(); } });
 /* 일행이 링크로 들어온 것처럼 하기: 실제로는 동행자가 공유 링크에서 이름을 적고 들어온다 (정의서 8-1) */
 const MATES = ['엄마','아빠','민지'];
 function mateCtl(){ const u = userTrip(); if(!u) return '<p class="da-hint" style="margin:0">여행을 먼저 만들어 주세요</p>';
@@ -3464,6 +3567,8 @@ $('myBody').addEventListener('click', e => {
   if(e.target.closest('[data-unjoin]')){ const u = userTrip(); u.members = ['나']; u.mateNew = false;
     u.docs.forEach(d => { d.owners = d.owners.filter(o => o === '나' || o === '*'); if(!d.owners.length) d.owners = ['나']; }); save(); renderMy(); toast('일행을 나뿐으로 되돌렸어요'); return; }
   if(e.target.closest('[data-my-login]')){ openLogin('my'); return; }
+  if(e.target.closest('[data-my-name]')){ $('nmIn').value = OWNER; updName(); openS('nm'); setTimeout(() => $('nmIn').focus(), 300); return; }
+  if(e.target.closest('[data-my-logout]')){ confirmDlg('로그아웃할까요?', '여행은 계정에 남아 있어요. 다시 로그인하면 이 기기에 돌아와요.', '로그아웃', doLogout); return; }
   if(e.target.closest('[data-vwopen]')){ openVweb('my'); return; }
   const mg = e.target.closest('[data-my-go]'); if(mg){ go(mg.dataset.myGo); return; }
   const sw = e.target.closest('[data-switch]'); if(sw){ T.example = null; S.cur = sw.dataset.switch; T.day = null; save(); toast('지금 여행을 바꿨어요'); go('home'); return; }
