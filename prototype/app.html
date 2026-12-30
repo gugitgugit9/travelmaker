@@ -306,7 +306,7 @@ button:disabled{cursor:default}
 .grp h4.all::before{content:"모두";font-size:11px;background:var(--primary);color:var(--white);border-radius:9999px;padding:2px 8px}
 .grp h4.all{gap:8px}
 .grp .row-docs{display:flex;gap:10px;margin-top:10px}
-.dthumb{width:104px;flex:none}
+.dthumb{width:104px;flex:none;align-self:flex-start}   /* 이름이 두 줄이어도 썸네일 위치가 같게 */
 .dthumb .im{height:104px;border-radius:14px;background:var(--n-weak);border:1px solid var(--n-weak2);display:flex;align-items:center;justify-content:center;color:var(--n-strong1)}
 .dthumb b{display:block;font-size:13px;line-height:17px;margin-top:6px;word-break:keep-all}
 .grp .none{margin-top:8px;font-size:13px;color:var(--n-weak4)}
@@ -642,7 +642,33 @@ button.dthumb{display:block;text-align:left}
 .hdocs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .hdocs span{font-size:13px;font-weight:600;border:1px solid var(--n-weak3);border-radius:10px;padding:8px 10px}
 .home-body{padding-bottom:120px}
+#tripsBody,#recBody,#docsBody{padding-bottom:120px}   /* 하단 내비에 가리지 않게 */
 .hdocs small{font-weight:500;color:var(--n-strong1)}
+
+/* ---------- 2-5 서류 탭 (하단 내비) ---------- */
+.ds-off{margin-top:6px;font-size:13px;color:var(--n-strong1);display:flex;align-items:center;gap:6px}
+.ds-off::before{content:"";width:8px;height:8px;border-radius:50%;background:#1fa463}
+.ds-trip{margin-top:20px;border:1px solid var(--n-weak3);border-radius:18px;padding:16px 0 4px 16px;background:var(--white)}
+.ds-trip .hd{display:flex;align-items:flex-start;gap:8px;padding-right:8px}
+.ds-trip .hd .tx{flex:1;min-width:0}
+.ds-trip .hd b{display:block;font-size:17px;font-weight:700}
+.ds-trip .hd small{display:block;font-size:13px;color:var(--n-strong1);margin-top:2px}
+.ds-trip .hd .bd{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;border-radius:9999px;padding:3px 8px;background:var(--primary-weak);color:var(--primary)}
+.ds-trip .hd .bd.on{background:var(--primary);color:#fff}
+.ds-trip .hd .bd.past{background:var(--n-weak1);color:var(--n-strong1)}
+.ds-open{flex:none;min-height:44px;padding:0 8px;font-size:14px;font-weight:600;color:var(--n-strong1)}
+.ds-trip .grp{margin-top:16px;padding-right:0}
+.ds-trip .grp .row-docs{margin-right:0;padding-right:16px}
+.ds-bk{display:flex;align-items:center;gap:8px;width:calc(100% - 16px);min-height:52px;margin:14px 0 8px;padding:0 14px;border-radius:14px;background:var(--n-weak);font-size:15px;font-weight:600;text-align:left}
+.ds-bk span{flex:1}
+.ds-bk small{font-size:13px;font-weight:500;color:var(--n-strong1)}
+.ds-none{margin:14px 16px 12px 0;padding:14px;border-radius:14px;background:var(--n-weak);font-size:14px;line-height:21px;color:var(--n-strong1);word-break:keep-all}
+.ds-none button{display:block;margin-top:10px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--white);border:1px solid var(--n-weak3);font-size:14px;font-weight:700;color:var(--primary)}
+.ds-past{margin-top:12px;width:100%;min-height:60px;border-radius:16px;border:1px solid var(--n-weak3);background:var(--white);display:flex;align-items:center;gap:8px;padding:0 16px;text-align:left;font-size:15px}
+.ds-past span{flex:1;min-width:0}
+.ds-past small{color:var(--n-strong1);font-size:13px;margin-left:4px}
+.ds-past i{font-style:normal;font-size:12px;font-weight:700;color:var(--n-strong1);background:var(--n-weak1);border-radius:9999px;padding:3px 8px;flex:none}
+.ds-sec{font-size:15px;font-weight:700;margin:28px 0 0}
 
 /* ---------- 2-2 내 여행 목록 · 내 여행 기록 · 여행 끝 저장 안내 (정의서 8-4) ---------- */
 .tl-sec{font-size:15px;font-weight:700;margin:24px 0 0;display:flex;align-items:baseline;gap:6px}
@@ -1069,6 +1095,10 @@ button.dthumb{display:block;text-align:left}
         <div class="body" id="recBody"></div>
       </section>
 
+      <!-- 2-5 서류 탭 (하단 내비) -->
+      <section class="screen" id="docsScr" data-tag="2-5 서류">
+        <div class="body" id="docsBody"></div>
+      </section>
       <!-- 2-4 마이 (최소) -->
       <section class="screen" id="my" data-tag="2-4 마이 (최소)">
         <div class="body my-body" id="myBody"></div>
@@ -1164,7 +1194,7 @@ button.dthumb{display:block;text-align:left}
         <button data-nav="home"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 10.2V21h6.5v-6h5v6H21V10.2z"/></svg>홈</button>
         <button data-nav="trip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="6" width="16" height="14" rx="3"/><path d="M9 6V4h6v2M4 11h16"/></svg>내 여행</button>
         <button class="add" data-nav="add" aria-label="담기"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" width="28" height="28"><path d="M12 5v14M5 12h14"/></svg></span></button>
-        <button data-todo="2-5 서류 탭 (다음 순서)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>서류</button>
+        <button data-nav="docs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>서류</button>
         <button data-nav="my"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg>마이</button>
       </nav>
 
@@ -1865,9 +1895,9 @@ function startScene(k){
 }
 
 /* ---------- 화면 전환 (해시) ---------- */
-const ROUTES = { trips:'tripsScr', records:'recScr', viewer:'vweb', splash:'splash', onboarding:'onb', create:'dest', 'create-date':'date', home:'home', template:'tpl', trip:'trip', my:'my',
+const ROUTES = { docs:'docsScr', trips:'tripsScr', records:'recScr', viewer:'vweb', splash:'splash', onboarding:'onb', create:'dest', 'create-date':'date', home:'home', template:'tpl', trip:'trip', my:'my',
   add:'trip', 'add-paste':'paste', 'add-photo':'photo', reading:'loading', result:'result', fail:'fail', neterr:'neterr', terms:'terms', example:'home' };
-const NAV_ON = { home:'home', trip:'trip', tripsScr:'trip', recScr:'trip', my:'my' };
+const NAV_ON = { home:'home', trip:'trip', tripsScr:'trip', recScr:'trip', docsScr:'docs', my:'my' };
 const NEEDS_TRIP = ['viewer','trip','add','add-paste','add-photo','reading','result','fail','neterr'];
 function go(h){ location.hash = h; }
 let lastH = null;
@@ -1895,7 +1925,7 @@ function route(){
   document.querySelectorAll('.qa.on, .qa-dim.on, .is.on, .is-dim.on').forEach(n => n.classList.remove('on'));
   document.querySelectorAll('.is-dlg, .cf-dim').forEach(n => n.remove());
   ({ splash:enterSplash, onb:enterOnb, dest:renderDest, date:renderCal, home:renderHome, trip:()=>renderTrip(),
-     my:renderMy, vweb:renderVweb, tripsScr:renderTrips, recScr:renderRecords, tpl:renderTpl, paste:enterPaste, photo:enterPhoto, loading:runReading, result:renderResult, fail:renderFail, terms:renderTerms }[id] || (()=>{}))();
+     my:renderMy, vweb:renderVweb, tripsScr:renderTrips, recScr:renderRecords, docsScr:renderDocs, tpl:renderTpl, paste:enterPaste, photo:enterPhoto, loading:runReading, result:renderResult, fail:renderFail, terms:renderTerms }[id] || (()=>{}))();
   if(h === 'add') setTimeout(openWay, 60);
 }
 /* 장면 바 표시: 지금 화면이 어느 장면 흐름에 있는지 */
@@ -1904,7 +1934,8 @@ function sceneOf(h){
   if(h === 'records' || $('endSheet').classList.contains('on')) return 'after';   // 여행 후 · 저장 안내 · 내 여행 기록
   if(['create','create-date','template'].includes(h) || (h === 'home' && !homeTrip())) return 'create';   // 홈 '여행 없음' = 건너뛰기 · 예시 일정(A2-3)
   if(h === 'home' && inTrip(homeTrip())) return 'field';   // 여행 중 홈 = 현장 모드
-  if(h === 'trips') return 'plan';   // A4-4 여러 여행 관리
+  if(h === 'trips') return 'plan';
+  if(h === 'docs') return S.trips.some(t => !t.record && inTrip(t)) ? 'field' : 'docs';   // A5-6 · A7-3 서류 꺼내기   // A4-4 여러 여행 관리
   if(h === 'terms' || h === 'viewer') return 'share';   // 조회자 웹 = 공유 링크를 받은 쪽
   if(h === 'add-paste' || (['reading','result','fail','neterr'].includes(h) && (T.source === 'paste' || T.shot === 'eticket' && T.source === 'shot'))) return 'docs';   // 예약 메일 붙여넣기
   if(['add','add-photo','reading','result','fail','neterr'].includes(h)) return 'collect';
@@ -2227,6 +2258,55 @@ function fieldTrip(){
 }
 
 /* =====================================================================
+ * 2-5 서류 탭 (하단 내비) · 플로우 2-5 (2026-12-30 결정)
+ *  - 모든 여행의 서류를 여행별로: 여행 중 · 다가오는 여행 펼침 / 지난 여행 접힘 / 기록 · 예시 여행 없음
+ *  - 여행 안에서 내 서류(나 · 모두) 먼저, 일행 서류는 이름별 · 예약 원본은 맨 아래 한 줄로
+ *  - 추가 버튼 없음 → [여행 열기 ›]로 문서 탭
+ * ===================================================================== */
+const dsMine = t => t.docs.filter(d => d.owners.includes('나') || d.owners.includes('*'));
+function dsTripHtml(t){
+  const k = todayIdx(t), dd = Math.round((dOf(t.start) - TODAY) / 864e5);
+  const bd = ended(t) ? '<span class="bd past">지난 여행</span>' : inTrip(t) ? `<span class="bd on">여행 중 · ${k+1}일차</span>` : `<span class="bd">D-${dd}</span>`;
+  const th = (d, g) => `<button class="dthumb" data-dsdoc="${d.id}" data-dstrip="${t.id}" data-grp="${esc(g)}">${docThumb(d)}<b>${esc(d.name)}</b></button>`;
+  let h = `<div class="ds-trip"><div class="hd"><span class="tx"><b>${esc(tripTitle(t))}</b><small>${dateRange(t)}</small>${bd}</span><button class="ds-open" data-dsopen="${t.id}">여행 열기 ›</button></div>`;
+  if(!t.docs.length) h += `<div class="ds-none">현장에서 보여줄 QR · 입장권 · 여권 사본을 넣어 두면 여기서 바로 꺼낼 수 있어요.<button data-dsopen="${t.id}">문서 탭에서 넣기</button></div>`;
+  else if(t.members.length === 1) h += `<div class="grp"><div class="row-docs">${t.docs.map(d => th(d, 'mine')).join('')}</div></div>`;
+  else {
+    const mine = dsMine(t);
+    h += `<div class="grp"><h4>내 서류 <span>${mine.length}</span></h4>${mine.length ? `<div class="row-docs">${mine.map(d => th(d, 'mine')).join('')}</div>` : '<p class="none">아직 없어요</p>'}</div>`;
+    t.members.filter(m => m !== '나').forEach(m => { const l = t.docs.filter(d => !d.owners.includes('*') && !d.owners.includes('나') && d.owners.includes(m)); if(!l.length) return;
+      h += `<div class="grp"><h4>${esc(m)} <span>${l.length}</span></h4><div class="row-docs">${l.map(d => th(d, m)).join('')}</div></div>`; });
+  }
+  const bks = t.stay.filter(b => (b.orig || []).length);
+  if(bks.length) h += `<button class="ds-bk" data-dsbk="${t.id}">✈<span>항공 · 숙소 예약 ${bks.length}개</span><small>원본 보기 ›</small></button>`;
+  return h + '</div>';
+}
+function dsGroupIds(t, g){
+  const l = g === 'mine' ? (t.members.length === 1 ? t.docs : dsMine(t)) : t.docs.filter(d => !d.owners.includes('*') && !d.owners.includes('나') && d.owners.includes(g));
+  return l.map(d => d.id);
+}
+function renderDocs(){
+  const live = S.trips.filter(t => !t.record), act = live.filter(t => !ended(t)).sort((a,b) => (inTrip(b) - inTrip(a)) || dOf(a.start) - dOf(b.start)),
+        past = live.filter(t => ended(t)).sort((a,b) => dOf(b.end) - dOf(a.end));
+  T.dsOpen = T.dsOpen || {};
+  let h = '<h1 class="q" style="margin-top:8px">서류</h1><p class="ds-off">인터넷이 없어도 열려요</p>';
+  if(!live.length) h += `<div class="empty" style="margin-top:32px"><div class="ill">📄</div><h3>아직 서류가 없어요</h3><p>여행을 만들고 QR · 입장권 · 여권 사본을 넣어 두면<br>여기서 한 번에 꺼낼 수 있어요</p><button class="btn-primary" data-dscreate>새 여행 만들기</button></div>`;
+  h += act.map(dsTripHtml).join('');
+  if(past.length) h += '<h2 class="ds-sec">지난 여행</h2>' + past.map(t => T.dsOpen[t.id] ? dsTripHtml(t) : `<button class="ds-past" data-dsfold="${t.id}"><span><b>${esc(tripTitle(t))}</b><small>서류 ${t.docs.length}개</small></span><i>지난 여행</i>›</button>`).join('');
+  $('docsBody').innerHTML = h;
+}
+$('docsBody').addEventListener('click', e => {
+  const tOf = id => S.trips.find(t => t.id === id);
+  const dc = e.target.closest('[data-dsdoc]'); if(dc){ const t = tOf(dc.dataset.dstrip), ids = dsGroupIds(t, dc.dataset.grp); openViewer(t, ids, ids.indexOf(dc.dataset.dsdoc)); return; }
+  const bk = e.target.closest('[data-dsbk]'); if(bk){ const t = tOf(bk.dataset.dsbk), og = t.stay.filter(b => (b.orig || []).length);
+    const fl = og.find(b => b.type === 'flight') || og[0], o = fl.orig, i = o.findIndex(x => /· 나$/.test(x.name));   // 내 e-티켓부터
+    openViewer(t, o.map(x => x.id), Math.max(0, i), fl.id); return; }
+  const op = e.target.closest('[data-dsopen]'); if(op){ T.example = null; S.cur = op.dataset.dsopen; T.tab = 'docs'; T.day = null; persist(); go('trip'); return; }
+  const fd = e.target.closest('[data-dsfold]'); if(fd){ T.dsOpen[fd.dataset.dsfold] = true; renderDocs(); return; }
+  if(e.target.closest('[data-dscreate]')) go('create');
+});
+
+/* =====================================================================
  * 여행이 끝난 뒤 · 내 여행 목록 · 내 여행 기록 (정의서 8-4)
  *  - 마지막 날 다음 날, 로그인한 사용자에게 홈에서 "이 여행을 저장할까요?" 한 번
  *  - 저장하면 내 여행 기록으로 옮김(t.record) · 내 여행 목록에서 빠짐 · 서류는 남기지 않음
@@ -2392,6 +2472,7 @@ function openViewer(t, ids, i, bk, ro){ if(!ids.length) return; T.vw = {t, ids, 
 const bkOf = (t, id) => t.stay.find(s => s.id === id);
 const poolOf = (t, bk) => bk ? ((bkOf(t, bk) || {}).orig || []) : t.docs;
 function closeViewer(){ $('viewer').classList.remove('on'); T.vw = null; }
+function reDraw(){ if($('trip').classList.contains('on')) renderTrip(); if($('docsScr').classList.contains('on')) renderDocs(); }
 function renderViewer(){
   const V = T.vw; if(!V) return; const t = V.t;
   const pool = poolOf(t, V.bk);
@@ -2477,14 +2558,14 @@ $('diSheet').addEventListener('click', e => { if(e.target.closest('[data-di-clos
 $('diDim').onclick = () => closeS('di');
 $('diSave').onclick = () => { const I = T.di, t = I.t, d = poolOf(t, I.bk).find(x => x.id === I.id); if(!d || $('diSave').disabled) return;
   const moved = !I.bk && JSON.stringify(I.owners) !== JSON.stringify(d.owners);
-  d.name = I.name.trim(); if(!I.bk) d.owners = clone(I.owners); save(); closeS('di'); renderViewer(); if($('trip').classList.contains('on')) renderTrip();
+  d.name = I.name.trim(); if(!I.bk) d.owners = clone(I.owners); save(); closeS('di'); renderViewer(); reDraw();
   toast(moved ? `주인을 바꿨어요 · ${docWho(t, d)}` : '서류 이름을 바꿨어요'); };
 $('diDel').onclick = () => { const I = T.di; if(!I) return; const t = I.t;
   confirmDlg(I.bk ? '이 원본을 지울까요?' : '이 서류를 지울까요?', I.bk ? '예약 정보와 일정은 그대로 남아요. 지운 원본은 되돌릴 수 없어요.' : '지운 서류는 되돌릴 수 없어요.', '지우기', () => {
-    if(I.bk){ const b = bkOf(t, I.bk); if(b) b.orig = (b.orig || []).filter(o => o.id !== I.id); save(); closeS('di'); renderViewer(); if($('trip').classList.contains('on')) renderTrip(); toast('원본을 지웠어요'); return; }
+    if(I.bk){ const b = bkOf(t, I.bk); if(b) b.orig = (b.orig || []).filter(o => o.id !== I.id); save(); closeS('di'); renderViewer(); reDraw(); toast('원본을 지웠어요'); return; }
     t.docs = t.docs.filter(d => d.id !== I.id);
     Object.values(t.plan).flat().forEach(x => { if(x.docId === I.id){ delete x.docId; x.tags = (x.tags||[]).filter(g => g !== '서류'); } });
-    save(); closeS('di'); renderViewer(); if($('trip').classList.contains('on')) renderTrip(); toast('서류를 지웠어요'); }); };
+    save(); closeS('di'); renderViewer(); reDraw(); toast('서류를 지웠어요'); }); };
 
 /* =====================================================================
  * 2-2 여행 상세
