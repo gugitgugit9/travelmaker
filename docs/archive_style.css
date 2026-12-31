@@ -127,3 +127,25 @@ body:not(:has(input[name=step])) .asteps { display: none; }
   .astory dl { grid-template-columns: 1fr; gap: 2px; }
   .astory dd { margin-bottom: 8px; }
 }
+
+/* 왼쪽 사이드바 (넓은 화면): 지금 단계의 문서 목록 + 목차. 스크롤해도 늘 보인다 */
+.aside { display: none; }
+@media (min-width: 1100px) {
+  body.has-aside .alayout { display: flex; align-items: flex-start; }
+  body.has-aside .aside { display: block; position: sticky; flex: none; width: 248px; overflow-y: auto; padding: 16px 12px 40px; background: var(--side); border-right: 1px solid var(--line); z-index: 5; font-size: 13px; }
+  body.has-aside .panels { flex: 1; min-width: 0; }
+  body.has-aside .subtabs > input + label { display: none; }
+  body.has-aside .usm > input + label { display: none; }
+  body.has-aside .usm .subpanels { border-top: 0; padding-top: 0; }
+  body.has-aside .toc { display: none; }
+  .as-step { margin: 0 8px 8px; font-size: 12px; font-weight: 700; color: var(--sub); }
+  .as-docs, .as-toc ul { list-style: none; margin: 0; padding: 0; }
+  .as-docs > li > label, .as-docs > li > span { display: block; padding: 7px 10px; border-radius: 6px; cursor: pointer; font-weight: 600; color: var(--sub); line-height: 1.4; }
+  .as-docs > li > label:hover { background: var(--hover); color: var(--text); }
+  .as-docs > li > .on { background: var(--hover); color: var(--text); }
+  .as-toc { margin: 2px 0 8px 8px; border-left: 1px solid var(--line); }
+  .as-toc ul ul { padding-left: 10px; list-style: none; }
+  .as-toc a, .as-toc label { display: block; text-decoration: none !important; padding: 4px 10px; color: var(--sub); text-decoration: none; line-height: 1.45; cursor: pointer; border-left: 2px solid transparent; margin-left: -1px; }
+  .as-toc a:hover, .as-toc label:hover { color: var(--text); }
+  .as-toc a.on, .as-toc label.on { color: var(--text); font-weight: 600; border-left-color: var(--text); }
+}

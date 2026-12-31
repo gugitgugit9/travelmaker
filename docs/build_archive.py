@@ -309,7 +309,7 @@ rules = []
 for sid, _, _, _, docs in STEPS:
     rules.append(f'#tab-{sid}:checked ~ .asteps label[for=tab-{sid}]{{color:var(--text);border-bottom-color:var(--text)}}'
                  f'#tab-{sid}:checked ~ .asteps label[for=tab-{sid}] .num{{background:var(--text);color:#fff}}'
-                 f'#tab-{sid}:checked ~ .panels #panel-{sid}{{display:block}}')
+                 f'#tab-{sid}:checked ~ .alayout .panels #panel-{sid}{{display:block}}')
     for did, *_ in docs:
         rules.append(f'#doc-{did}:checked + label{{background:var(--text);color:#fff;border-color:var(--text)}}'
                      f'#doc-{did}:checked ~ .subpanels #docp-{did}{{display:block}}')
@@ -388,6 +388,48 @@ document.addEventListener('change', e => {{
   if (r.name === 'step' || r.name.startsWith('sub-') || r.name === 'usm') window.scrollTo(0, 0);
   if (r.name === 'step') {{ try {{ history.replaceState(null, '', '#' + r.id.slice(4)); }} catch (err) {{}} }}
 }});
+// 왼쪽 사이드바: 지금 단계의 문서 목록 + 지금 문서의 목차를 늘 보이게 (넓은 화면). 스크립트가 없으면 본문 위 탭 · 목차를 그대로 쓴다.
+function buildAside() {{
+  const A = document.getElementById('aside'); if (!A) return;
+  const panel = [...document.querySelectorAll('.panel')].find(p => getComputedStyle(p).display !== 'none');
+  if (!panel) {{ A.innerHTML = ''; return; }}
+  const stepLab = document.querySelector('.asteps label[for=' + document.querySelector('input[name=step]:checked').id + ']');
+  let h = '<p class="as-step">' + (stepLab ? stepLab.childNodes[1].textContent : '') + '</p>';
+  const subs = panel.querySelector(':scope > .subtabs');
+  const docs = subs ? [...subs.querySelectorAll(':scope > input')] : [];
+  const cur = docs.find(r => r.checked);
+  const visible = (cur ? panel.querySelector('#docp-' + cur.id.slice(4)) : panel);
+  const tocOf = el => {{ const t = el && el.querySelector('.toc > ul'); return t ? '<div class="as-toc"><ul>' + t.innerHTML + '</ul></div>' : ''; }};
+  const usmOf = el => {{ const u = el && el.querySelector('.usm'); if (!u) return '';
+    return '<div class="as-toc"><ul>' + [...u.querySelectorAll(':scope > input')].map(r => '<li><label for="' + r.id + '" class="' + (r.checked ? 'on' : '') + '">' + u.querySelector('label[for=' + r.id + ']').textContent + '</label></li>').join('') + '</ul></div>'; }};
+  if (docs.length) {{
+    h += '<ul class="as-docs">' + docs.map(r => {{ const lab = subs.querySelector('label[for=' + r.id + ']').textContent;
+      return '<li><label for="' + r.id + '" class="' + (r.checked ? 'on' : '') + '">' + lab + '</label>' + (r.checked ? tocOf(visible) + usmOf(visible) : '') + '</li>'; }}).join('') + '</ul>';
+  }} else {{
+    const t = panel.querySelector('.doc-head h1');
+    h += '<ul class="as-docs"><li><span class="on">' + (t ? t.textContent : '') + '</span>' + tocOf(panel) + usmOf(panel) + '</li></ul>';
+  }}
+  A.innerHTML = h;
+  document.body.classList.toggle('has-aside', !!h);
+  const top = document.querySelector('.asteps').offsetHeight;
+  A.style.top = top + 'px'; A.style.height = 'calc(100vh - ' + top + 'px)';
+  markToc();
+}}
+// 스크롤 위치에 맞춰 목차의 지금 제목에 불 켜기
+function markToc() {{
+  const A = document.getElementById('aside'); if (!A) return;
+  const links = [...A.querySelectorAll('.as-toc a')]; if (!links.length) return;
+  let on = null;
+  for (const a of links) {{ const el = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+    if (el && el.offsetParent && el.getBoundingClientRect().top < 140) on = a; }}
+  links.forEach(a => a.classList.toggle('on', a === on));
+  if (on) {{ const r = on.getBoundingClientRect(), ar = A.getBoundingClientRect(); if (r.top < ar.top + 40 || r.bottom > ar.bottom - 20) on.scrollIntoView({{ block: 'nearest' }}); }}
+}}
+document.addEventListener('DOMContentLoaded', buildAside);
+document.addEventListener('change', () => setTimeout(buildAside, 0));
+window.addEventListener('hashchange', () => setTimeout(buildAside, 0));
+window.addEventListener('resize', buildAside);
+window.addEventListener('scroll', () => {{ if (!window._mt) window._mt = requestAnimationFrame(() => {{ window._mt = 0; markToc(); }}); }}, {{ passive: true }});
 // 다이어그램: 인터넷에서 도구를 불러와 그린다. 못 불러오면 원문이 그대로 보인다.
 document.addEventListener('DOMContentLoaded', function () {{
   if (!document.querySelector('pre.mermaid')) return;
@@ -409,7 +451,8 @@ document.addEventListener('DOMContentLoaded', function () {{
 </header>
 {tabs}
 <nav class="asteps" aria-label="기획 단계">{labels}</nav>
-<main class="panels">{panels}</main>
+<div class="alayout"><aside class="aside" id="aside" aria-label="문서 · 목차"></aside>
+<main class="panels">{panels}</main></div>
 </body>
 </html>
 '''
