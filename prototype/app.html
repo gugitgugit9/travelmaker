@@ -680,6 +680,9 @@ button.dthumb{display:block;text-align:left}
 .dday.on{font-size:14px}
 .dday.past{background:var(--n-weak1);color:var(--n-strong1);font-size:14px}
 .drange{font-size:14px;color:var(--n-strong1)}
+.hband{margin-top:12px}
+.fm-chip.first{background:var(--n-weak1);color:var(--n-main)}
+.fm-chip.first::before{display:none}
 .dsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .dsum span{background:var(--n-weak);border-radius:12px;padding:10px 8px;text-align:center;font-size:12px;color:var(--n-strong1)}
 .dsum b{display:block;font-size:20px;color:var(--n-main)}
@@ -2204,8 +2207,9 @@ function route(){
 function sceneOf(h){
   if(['splash','onboarding'].includes(h)) return 'start';
   if(h === 'records' || $('endSheet').classList.contains('on')) return 'after';   // 여행 후 · 저장 안내 · 내 여행 기록
+  if(h === 'home' && !homeTrip() && S.trips.length) return 'after';   // 지난 여행 · 기록이 있는 홈 = 여행 후
   if(['create','create-date','template'].includes(h) || (h === 'home' && !homeTrip())) return 'create';   // 홈 '여행 없음' = 건너뛰기 · 예시 일정(A2-3)
-  if(h === 'home' && inTrip(homeTrip())) return 'field';   // 현장 모드 · [지출]도 여기   // 여행 중 홈 = 현장 모드
+  if(h === 'home' && inTrip(homeTrip())) return 'field';   // 여행 중 홈 = 현장 모드
   if(h === 'trips') return 'plan';
   if(h === 'terms' || h === 'viewer') return 'share';   // 조회자 웹 = 공유 링크를 받은 쪽
   if(h === 'add-paste' || (['reading','result','fail','neterr'].includes(h) && (T.source === 'paste' || T.shot === 'eticket' && T.source === 'shot'))) return 'docs';   // 예약 메일 붙여넣기
@@ -2391,10 +2395,15 @@ function renderHome(){
   setTimeout(checkEnd, 500);   // 여행이 끝난 다음 날 저장 안내 (한 번)
   if(t && inTrip(t)){ renderField(t, b); return; }
   if(!t){
-    b.innerHTML = `<header class="hhead"><p class="day">아직 여행이 없어요</p><h1>어디로 떠나세요?</h1></header>
-      <p class="hnote">여행을 만들면 여기에 출발까지 남은 날과 담아 둔 일정 · 서류가 보여요.</p>
-      <button class="btn-primary home-make" data-goto-create>새 여행 만들기</button>
-      <h2 class="hsec">예시 일정으로 시작하기</h2><p class="hnote" style="margin-top:4px">일정을 가져와서 내 날짜에 맞춰 고쳐 쓸 수 있어요</p>
+    const past = S.trips.filter(x => !x.record && ended(x)).sort((a,c) => dOf(c.end) - dOf(a.end)), recN = S.trips.filter(x => x.record).length, been = past.length || recN;
+    const ago = x => { const d = Math.round((TODAY - dOf(x.end)) / 864e5); return d === 1 ? '어제 끝났어요' : `${d}일 전에 끝났어요`; };
+    b.innerHTML = (been ? `<header class="hhead"><p class="day">다녀온 여행 ${past.length + recN}개</p><h1>다음 여행은 어디로 갈까요?</h1></header>`
+        : `<header class="hhead"><p class="day">아직 여행이 없어요</p><h1>어디로 떠나세요?</h1></header><p class="hnote">여행을 만들면 남은 날 · 일정 · 서류가 여기에 보여요.</p>`)
+      + `<button class="btn-primary home-make" data-goto-create>새 여행 만들기</button>`
+      + (past.length ? `<h2 class="hsec">지난 여행</h2><div class="tl-cards" style="margin-top:8px">${past.slice(0,1).map(x => { const n = Object.values(x.plan).flat().length;
+          return `<div class="tl-card"><button class="op" data-hopen="${x.id}"><span class="tx"><b>${esc(tripTitle(x))}</b><small>${dateRange(x)} · ${ago(x)} · 일정 ${n}개</small></span><i>›</i></button>${S.loggedIn ? `<button class="sv" data-hsave="${x.id}">내 여행 기록에 저장</button>` : ''}</div>`; }).join('')}</div>` : '')
+      + (recN || past.length > 1 ? `<button class="tl-rec" data-hrecs>${recN ? `내 여행 기록<small>${recN}개</small>` : `지난 여행 ${past.length}개 모두 보기<small></small>`}›</button>` : '')
+      + `<h2 class="hsec">예시 일정으로 시작하기</h2><p class="hnote" style="margin-top:4px">일정을 가져와서 내 날짜에 맞춰 고쳐 쓸 수 있어요</p>
       <div class="tpl-cards">${Object.entries(TEMPLATES).map(([k,tp]) => `<button class="tpl-card" data-tpl="${k}"><span class="ic">${tp.ic}</span><span class="tx"><b>${esc(tp.title)}</b><small>${esc(tp.who)} · 일정 ${tplCount(tp)}개<br>${esc(tp.pick)}</small></span><i>›</i></button>`).join('')}</div>`;
     return;
   }
@@ -2406,13 +2415,11 @@ function renderHome(){
   b.innerHTML = `<header class="hhead"><p class="day">${t.example ? '예시 여행' : '다가오는 여행'}</p><h1>${esc(tripTitle(t))}</h1></header>
     <button class="dcard" type="button" data-opentrip>
       <span class="dtop">${badge}<span class="drange">${dateRange(t)}${t.members.length > 1 ? ` · ${t.members.length}명` : ''}</span></span>
-      <span class="dsum"><span><b>${c.plan}</b>일정</span><span><b>${c.docs}</b>서류</span></span>
       ${first ? `<span class="dfirst"><small>첫 일정</small>${dayFull(t, first.i)} ${first.it.fixed?'📌 ':''}${fmt(first.it.start)} · ${esc(first.it.place)}</span>` : `<span class="dfirst"><small>첫 일정</small>아직 없어요 · 여행 상세에서 채워요</span>`}
       <span class="dgo">여행 상세 보기 ›</span>
-    </button>${note}${t.example ? '' : readyCard(t, c)}
-    <h2 class="hsec">서류</h2>
-    ${t.docs.length ? `<div class="hdocs">${t.docs.slice(0,6).map(d => `<span>${esc(d.name)}${t.members.length>1?` <small>${esc(ownerLabel(t,d))}</small>`:''}</span>`).join('')}${t.docs.length>6?`<span>외 ${t.docs.length-6}개</span>`:''}</div>`
-      : `<p class="hnote">아직 서류가 없어요. (+) 담기로 입장권 · 예약 메일을 넣어 보세요.</p>`}
+    </button>${exps(t).length ? `<div class="hband">${bandHtml(t)}</div>` : ''}${note}${t.example ? '' : readyCard(t, c)}
+    ${t.docs.length ? `<h2 class="hsec">서류</h2><div class="hdocs">${t.docs.slice(0,6).map(d => `<span>${esc(d.name)}${t.members.length>1?` <small>${esc(ownerLabel(t,d))}</small>`:''}</span>`).join('')}${t.docs.length>6?`<span>외 ${t.docs.length-6}개</span>`:''}</div>`
+      : ''}
 `;
 }
 /* =====================================================================
@@ -2444,8 +2451,8 @@ function renderField(t, b){
   const k = todayIdx(t), list = plan(t, k), L = liveOf(list), now = nowMin();
   markOverlaps(list);
   const cur = L.find(x => x.start <= now && now < end(x)), nxt = L.find(x => x.start > now);
-  const st = !L.length ? 'none' : cur ? 'now' : now < L[0].start ? 'soon' : nxt ? 'gap' : 'done';
-  const focus = st === 'now' ? cur : st === 'soon' ? L[0] : null;
+  const st = !L.length ? 'none' : cur ? 'now' : now < L[0].start ? (L[0].start - now <= 60 ? 'soon' : 'first') : nxt ? 'gap' : 'done';   // '곧'은 1시간 안일 때만
+  const focus = st === 'now' ? cur : (st === 'soon' || st === 'first') ? L[0] : null;
   const next = focus ? L[L.indexOf(focus) + 1] : st === 'gap' ? nxt : null;
   const tmr = k + 1 < nDays(t) ? liveOf(plan(t, k + 1))[0] : null;
   const tmrBtn = (['done','none'].includes(st)) ? (tmr ? `<button class="fm-tmr" data-fday="${k+1}"><small>내일 첫 일정 · ${dayFull(t, k+1)}</small>${tmr.fixed?'📌 ':''}${fmt(tmr.start)} ${esc(tmr.place)}</button>`
@@ -2453,11 +2460,11 @@ function renderField(t, b){
   let card;
   if(focus){
     const d = focus.docId && t.docs.find(x => x.id === focus.docId), bk = focus.bookingId && bkOf(t, focus.bookingId);
-    card = `<div class="fm-top">${st === 'now' ? '<span class="fm-chip">지금</span>' : '<span class="fm-chip soon">곧</span>'}<span class="fm-time">${focus.fixed?'📌 ':''}${fmt(focus.start)} – ${fmt(end(focus))}</span>${st === 'soon' ? `<span class="fm-left">· ${leftTxt(focus.start - now)}</span>` : ''}</div>
+    card = `<div class="fm-top">${st === 'now' ? '<span class="fm-chip">지금</span>' : st === 'soon' ? '<span class="fm-chip soon">곧</span>' : '<span class="fm-chip first">오늘 첫 일정</span>'}<span class="fm-time">${focus.fixed?'📌 ':''}${fmt(focus.start)} – ${fmt(end(focus))}</span>${st === 'soon' ? `<span class="fm-left">· ${leftTxt(focus.start - now)}</span>` : ''}</div>
       <button class="fm-open" data-fitem="${focus.id}"><h3>${esc(focus.place)}</h3>${focus.memo?`<p class="memo">${esc(focus.memo)}</p>`:''}${(focus.links||[]).length?`<p class="memo">🔗 링크 ${focus.links.length}개</p>`:''}<span class="more">자세히 보기 ›</span></button>
       ${d ? `<button class="btn-primary" data-fdoc="${d.id}">서류 열기 · ${esc(d.name)}</button>` : ''}
       ${bk ? `<button class="btn-primary" data-fbk="${bk.id}">예약 보기 · 예약번호 ${esc(bk.ref || '없음')}</button>` : ''}
-      <div class="fm-acts"><button class="fm-sub" data-fskip="${focus.id}">${ICON_SKIP}건너뛰기</button><button class="fm-sub" data-fdelay="${focus.id}" ${next?'':'disabled'}>${ICON_DELAY}미루기</button><button class="fm-sub" data-fexp="${focus.id}">${ICON_EXP}지출</button></div>`;
+      <div class="fm-acts"><button class="fm-sub" data-fskip="${focus.id}">${ICON_SKIP}건너뛰기</button><button class="fm-sub" data-fdelay="${focus.id}" ${next?'':'disabled'}>${ICON_DELAY}미루기</button></div>`;
   } else card = `<p class="fm-empty">${st === 'gap' ? '<b>다음 일정까지 여유 시간이에요</b>' : st === 'done' ? '<b>오늘 일정을 모두 마쳤어요</b>' : '<b>오늘은 정해진 일정이 없어요</b>내 서류는 아래에서 바로 꺼낼 수 있어요.'}</p>${tmrBtn}`;
   const docs = myDocs(t);
   const doneIds = new Set(L.filter(x => end(x) <= now).map(x => x.id));
@@ -2560,7 +2567,7 @@ function checkEnd(){
   $('endBody').innerHTML = `<h2>${esc(iga(tripTitle(t)))} 끝났어요</h2><p class="s">이 여행을 저장할까요?</p>
     <div class="end-sum"><b>${esc(tripTitle(t))}</b>${dateRange(t)} · 일정 ${n}개${t.members.length > 1 ? ` · 일행 ${t.members.length}명` : ''}</div>
     ${endMoney(t)}
-    <p class="end-note">저장하면 내 여행 기록으로 옮겨지고, 쓰던 일정표는 비워져요. 일정 · 항공·숙소 · 일행 · 가계부는 남고 서류(QR · 입장권 등)는 남지 않아요.</p>
+    <p class="end-note">일정 · 예약 · 일행 · 가계부는 내 여행 기록에 남아요.<br>서류(QR · 입장권)는 지워져요.</p>
     <button class="end-go" data-end-save>내 여행 기록에 저장</button><button class="end-keep" data-end-keep>그대로 두기</button>`;
   openS('end');
 }
@@ -2631,6 +2638,11 @@ $('homeBody').addEventListener('click', e => {
   const ft = homeTrip(); if(ft && inTrip(ft) && fieldClick(e, ft)) return;
   if(e.target.closest('[data-opentrip]')){ T.day = null; go('trip'); return; }
   const tp = e.target.closest('[data-tpl]'); if(tp){ go('template?k=' + tp.dataset.tpl); return; }
+  const ho = e.target.closest('[data-hopen]'); if(ho){ T.example = null; S.cur = ho.dataset.hopen; T.tab = 'plan'; T.day = null; persist(); go('trip'); return; }
+  const hs = e.target.closest('[data-hsave]'); if(hs){ askSave(S.trips.find(x => x.id === hs.dataset.hsave), renderHome); return; }
+  if(e.target.closest('[data-hrecs]')){ go(S.trips.some(x => x.record) ? 'records' : 'trips'); return; }
+  if(e.target.closest('[data-mbadd]')){ const h = homeTrip(); openExp(h, null, { day:defDay(h) }, renderHome); return; }
+  if(e.target.closest('[data-mband]')){ openMoney(homeTrip()); return; }
   const r = e.target.closest('[data-ready]'); if(r){ const k = r.dataset.ready;
     T.tab = k === 'share' ? 'plan' : k; go('trip'); if(k === 'share') setTimeout(() => $('shareBtn').click(), 350); }
 });
